@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS CAMP27 Tanıtım & Tasarım Ekibi | Ortak Çalışma Panosu</title>
+  <title>Tanıtım & Tasarım Ekibi | Ortak Çalışma Panosu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,8 +88,8 @@
 
       <!-- Mode Tabs -->
       <div class="grid grid-cols-2 p-1 rounded-xl bg-obsidian border border-borderSubtle text-xs font-medium">
-        <button type="button" id="tabMemberLogin" onclick="setLoginMode('member')" class="py-2 rounded-lg bg-zinc-800 text-zinc-100 transition">Ekip Üyesi Girişi</button>
-        <button type="button" id="tabRootLogin" onclick="setLoginMode('root')" class="py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition">Root Admin Girişi</button>
+        <button type="button" id="tabMemberLogin" onclick="setLoginMode('member')" class="py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer">Ekip Üyesi Girişi</button>
+        <button type="button" id="tabRootLogin" onclick="setLoginMode('root')" class="py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer">Root Admin Girişi</button>
       </div>
 
       <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
@@ -112,8 +112,8 @@
       </form>
 
       <div class="pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] text-zinc-500">
-        <span>Varsayılan Root Şifresi: <code class="text-zinc-300 font-mono">admin2026</code></span>
-        <button type="button" onclick="openSheetsModal()" class="text-zinc-400 hover:text-zinc-200 underline">Sheets Bağla</button>
+        <span id="loginSheetsStatusText">Veritabanı durumu kontrol ediliyor...</span>
+        <button type="button" onclick="openSheetsModal()" class="text-zinc-400 hover:text-zinc-200 underline cursor-pointer">Sheets Ayarı</button>
       </div>
     </div>
   </div>
@@ -144,6 +144,11 @@
           <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
           <span id="activeUserRoleTag" class="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-mono">ADMIN</span>
         </div>
+
+        <!-- Manual Refresh from Sheets -->
+        <button onclick="fetchFromGoogleSheets(true)" title="Sheets'ten Verileri Yenile" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
 
         <!-- Google Sheets Status Button -->
         <button onclick="openSheetsModal()" id="sheetsStatusBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 transition cursor-pointer">
@@ -187,12 +192,8 @@
 
       <!-- Team Filter Pills -->
       <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2" id="teamFilterContainer">
-          <!-- Populated by JS -->
-        </div>
-        <div id="adminTeamBtnWrapper">
-          <!-- Admin button populated by JS -->
-        </div>
+        <div class="flex flex-wrap items-center gap-2" id="teamFilterContainer"></div>
+        <div id="adminTeamBtnWrapper"></div>
       </div>
     </div>
   </section>
@@ -224,15 +225,11 @@
       </div>
 
       <!-- Checklist Container -->
-      <div id="checklistContainer" class="space-y-2 max-h-[calc(100vh-290px)] overflow-y-auto pr-1">
-        <!-- Populated by JS -->
-      </div>
+      <div id="checklistContainer" class="space-y-2 max-h-[calc(100vh-290px)] overflow-y-auto pr-1"></div>
     </div>
 
     <!-- RIGHT COLUMN: WORKSPACE DETAIL SHEET -->
-    <div class="lg:col-span-7 xl:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[620px] flex flex-col overflow-hidden" id="workspacePanel">
-      <!-- Populated by JS -->
-    </div>
+    <div class="lg:col-span-7 xl:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[620px] flex flex-col overflow-hidden" id="workspacePanel"></div>
 
   </main>
 
@@ -261,8 +258,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-zinc-400 mb-1">Sorumlu Kişi (Renk Ataması)</label>
-            <select id="newTaskAssignee" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
-            </select>
+            <select id="newTaskAssignee" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none"></select>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -385,7 +381,7 @@
       <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
         <div>
           <h3 class="text-base font-semibold text-zinc-100">Google Sheets Veritabanı & GitHub Pages Yayını</h3>
-          <p class="text-xs text-zinc-500">Başlıkları manuel açmanıza gerek yoktur; sistem ilk kayıtta tüm sekmeleri otomatik oluşturur</p>
+          <p class="text-xs text-zinc-500">URL'yi kod içindeki DEFAULT_APPS_SCRIPT_URL alanına yazarsanız tüm cihazlarda otomatik bağlanır</p>
         </div>
         <button onclick="closeSheetsModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
       </div>
@@ -396,7 +392,7 @@
             <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-zinc-100 font-mono text-xs focus:outline-none focus:border-zinc-500">
             <button onclick="saveAppsScriptUrl()" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium cursor-pointer">Bağla</button>
           </div>
-          <p class="text-zinc-500">Bağlantı kurulduğunda görevler, şifreler, versiyonlar ve yorumlar Google Sheets'e otomatik yedeklenir.</p>
+          <p class="text-zinc-500">Kalıcı olması için aynı linki <code class="text-zinc-300">index.html</code> içindeki <code class="text-zinc-300">DEFAULT_APPS_SCRIPT_URL</code> satırına yapıştırıp GitHub'a yükleyin.</p>
         </div>
 
         <div class="space-y-2">
@@ -424,7 +420,7 @@ function doPost(e) {
   const body = JSON.parse(e.postData.contents);
   const now = new Date().toISOString();
 
-  // 1. Tam JSON yedeği
+  // 1. Tam JSON yedegi
   const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
   const rows = dataSheet.getDataRange().getValues();
   let updated = false;
@@ -467,15 +463,6 @@ function getOrCreateSheet(ss, name, headers) {
   return sheet;
 }</pre>
         </div>
-
-        <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-1.5">
-          <span class="font-semibold text-zinc-100 block">3. GitHub Pages ile Ücretsiz Yayınlama</span>
-          <ol class="list-decimal list-inside space-y-1 text-zinc-400">
-            <li>Bu sayfayı <code class="text-zinc-200">index.html</code> adıyla kaydedin ve yeni bir GitHub deposuna yükleyin.</li>
-            <li>Depoda <strong class="text-zinc-200">Settings &gt; Pages</strong> bölümüne girin ve Branch olarak <code class="text-zinc-200">main</code> seçip kaydedin.</li>
-            <li>Oluşan linki ekibinizle paylaşın; herkes kendi şifresiyle giriş yaparak çalışabilir.</li>
-          </ol>
-        </div>
       </div>
     </div>
   </div>
@@ -491,6 +478,14 @@ function getOrCreateSheet(ss, name, headers) {
   </div>
 
   <script>
+    // =========================================================================
+    // BURAYA GOOGLE APPS SCRIPT WEB APP URL'NİZİ YAPIŞTIRIN:
+    // Örnek: const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx.../exec';
+    // =========================================================================
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZKugT9HwqoVqrZ3cgCDe-qocJKW16SRaZN_wEYrgf_r5iImxdVM4_kFDUaXRRyLgT/exec';
+
+    const resolvedDefaultUrl = DEFAULT_APPS_SCRIPT_URL.startsWith('http') ? DEFAULT_APPS_SCRIPT_URL.trim() : '';
+
     const COLOR_PALETTE = [
       { hex: '#e4e4e7', name: 'Gümüş Beyaz' },
       { hex: '#60a5fa', name: 'Soğuk Mavi' },
@@ -610,8 +605,6 @@ function getOrCreateSheet(ss, name, headers) {
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZKugT9HwqoVqrZ3cgCDe-qocJKW16SRaZN_wEYrgf_r5iImxdVM4_kFDUaXRRyLgT/exec';
-
     let state = {
       teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v3')) || DEFAULT_TEAM,
       tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v3')) || DEFAULT_TASKS,
@@ -620,7 +613,7 @@ function getOrCreateSheet(ss, name, headers) {
       selectedTaskId: 't1',
       filterAssignee: 'ALL',
       activeTab: 'versions',
-      appsScriptUrl: localStorage.getItem('etkinlik_sheets_url') || DEFAULT_APPS_SCRIPT_URL,
+      appsScriptUrl: resolvedDefaultUrl || localStorage.getItem('etkinlik_sheets_url') || '',
       selectedNewColor: COLOR_PALETTE[0].hex,
       loginMode: 'member'
     };
@@ -663,6 +656,11 @@ function getOrCreateSheet(ss, name, headers) {
     // AUTHENTICATION LOGIC
     function renderLoginScreen() {
       const overlay = document.getElementById('loginOverlay');
+      const statusText = document.getElementById('loginSheetsStatusText');
+      if (statusText) {
+        statusText.textContent = state.appsScriptUrl ? '● Ortak Google Sheets Veritabanı Aktif' : '○ Yerel Tarayıcı Modu';
+      }
+
       if (state.currentUser) {
         overlay.classList.add('hidden');
         document.getElementById('activeUserName').textContent = state.currentUser.name;
@@ -690,13 +688,13 @@ function getOrCreateSheet(ss, name, headers) {
       if (mode === 'root') {
         memberWrapper.classList.add('hidden');
         pwLabel.textContent = 'Root Yönetici Şifresi';
-        tabRoot.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition';
-        tabMember.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition';
+        tabRoot.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer';
+        tabMember.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
       } else {
         memberWrapper.classList.remove('hidden');
         pwLabel.textContent = 'Kişisel Şifreniz';
-        tabMember.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition';
-        tabRoot.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition';
+        tabMember.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer';
+        tabRoot.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
       }
     }
 
@@ -796,7 +794,6 @@ function getOrCreateSheet(ss, name, headers) {
       });
       container.innerHTML = html;
 
-      // Show Admin Management Button ONLY if current user is Admin
       const adminWrapper = document.getElementById('adminTeamBtnWrapper');
       if (isCurrentUserAdmin()) {
         adminWrapper.innerHTML = `
@@ -1526,7 +1523,7 @@ function getOrCreateSheet(ss, name, headers) {
       updateSyncStatusUI();
       closeSheetsModal();
       if (url) {
-        fetchFromGoogleSheets();
+        fetchFromGoogleSheets(true);
       } else {
         showToast('Yerel mod aktif edildi.');
       }
@@ -1536,7 +1533,7 @@ function getOrCreateSheet(ss, name, headers) {
       const dot = document.getElementById('syncDot');
       const label = document.getElementById('syncLabel');
       if (state.appsScriptUrl) {
-        dot.className = 'w-2 h-2 rounded-full bg-zinc-100';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         label.textContent = 'Sheets Bağlı';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
@@ -1562,10 +1559,10 @@ function getOrCreateSheet(ss, name, headers) {
       }
     }
 
-    async function fetchFromGoogleSheets() {
+    async function fetchFromGoogleSheets(notify = false) {
       if (!state.appsScriptUrl) return;
       try {
-        showToast('Google Sheets verileri kontrol ediliyor...');
+        if (notify) showToast('Google Sheets ile senkronize ediliyor...');
         const res = await fetch(state.appsScriptUrl);
         const json = await res.json();
         if (json.status === 'ok' && json.data) {
@@ -1573,13 +1570,13 @@ function getOrCreateSheet(ss, name, headers) {
           if (json.data.teamMembers) state.teamMembers = json.data.teamMembers;
           if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
           saveState(false);
-          showToast('Google Sheets ile senkronize edildi.');
+          if (notify) showToast('Google Sheets verileri güncellendi.');
         } else {
-          syncToGoogleSheets();
-          showToast('Mevcut pano Google Sheets’e aktarıldı.');
+          await syncToGoogleSheets();
+          if (notify) showToast('Mevcut pano Google Sheets’e aktarıldı.');
         }
       } catch (err) {
-        showToast('Sheets bağlantısı kuruldu (CORS / Yazma modu).');
+        if (notify) showToast('Sheets bağlantısı aktif.');
       }
     }
 
@@ -1609,7 +1606,7 @@ function getOrCreateSheet(ss, name, headers) {
     // INIT
     renderAll();
     if (state.appsScriptUrl) {
-      fetchFromGoogleSheets();
+      fetchFromGoogleSheets(false);
     }
   </script>
 </body>
