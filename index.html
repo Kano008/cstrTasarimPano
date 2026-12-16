@@ -313,7 +313,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Ad Soyad *</label>
-              <input type="text" id="newMemberName" required placeholder="Örn: Selin Demir" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <input type="text" id="newMemberName" required placeholder="Ad Soyad" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Görev / Unvan</label>
@@ -324,7 +324,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Giriş Şifresi *</label>
-              <input type="text" id="newMemberPassword" required placeholder="Örn: selin2027" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <input type="text" id="newMemberPassword" required placeholder="Şifre belirleyin" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Yetki Seviyesi</label>
@@ -420,7 +420,6 @@ function doPost(e) {
   const body = JSON.parse(e.postData.contents);
   const now = new Date().toISOString();
 
-  // 1. Tam JSON yedegi
   const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
   const rows = dataSheet.getDataRange().getValues();
   let updated = false;
@@ -433,7 +432,6 @@ function doPost(e) {
   }
   if (!updated) dataSheet.appendRow(['MAIN_BOARD', JSON.stringify(body), now]);
 
-  // 2. Okunabilir Gorevler Tablosu
   const taskSheet = getOrCreateSheet(ss, 'Gorevler', ['ID', 'Baslik', 'Kategori', 'Durum', 'Atanan_Kisi_ID', 'Son_Tarih', 'Canva_Linki', 'Versiyon_Sayisi']);
   if (taskSheet.getLastRow() > 1) taskSheet.getRange(2, 1, taskSheet.getLastRow() - 1, 8).clearContent();
   if (body.tasks && body.tasks.length > 0) {
@@ -441,7 +439,6 @@ function doPost(e) {
     taskSheet.getRange(2, 1, taskRows.length, 8).setValues(taskRows);
   }
 
-  // 3. Okunabilir Ekip & Yetki Tablosu
   const teamSheet = getOrCreateSheet(ss, 'Ekip', ['ID', 'Ad_Soyad', 'Rol', 'Yetki', 'Sifre', 'Renk_Kodu']);
   if (teamSheet.getLastRow() > 1) teamSheet.getRange(2, 1, teamSheet.getLastRow() - 1, 6).clearContent();
   if (body.teamMembers && body.teamMembers.length > 0) {
@@ -499,123 +496,21 @@ function getOrCreateSheet(ss, name, headers) {
       { hex: '#f87171', name: 'Mercan' }
     ];
 
-    const DEFAULT_TEAM = [
-      { id: 'u1', name: 'Ayşe Yılmaz', role: 'Tasarım Lideri', color: '#e4e4e7', password: 'ayse123', isAdmin: true },
-      { id: 'u2', name: 'Mehmet Kaya', role: 'Sosyal Medya Tasarımı', color: '#60a5fa', password: 'mehmet123', isAdmin: false },
-      { id: 'u3', name: 'Zeynep Demir', role: 'Baskı & Kurumsal Kimlik', color: '#34d399', password: 'zeynep123', isAdmin: false },
-      { id: 'u4', name: 'Can Öztürk', role: 'Motion & Video', color: '#fbbf24', password: 'can123', isAdmin: false }
-    ];
-
-    const DEFAULT_TASKS = [
-      {
-        id: 't1',
-        title: 'Etkinlik Ana Key Visual & Afiş Tasarımı',
-        category: 'Baskı & Afiş',
-        assigneeId: 'u1',
-        completed: true,
-        dueDate: '2027-02-02',
-        specs: '50x70 cm & 70x100 cm • 300 DPI CMYK PDF',
-        description: 'Şubat ayında Türkiye genelinde düzenlenecek etkinliğin ana kimlik afişi. Sponsor logoları alt bantta tek renk beyaz yer alacak.',
-        canvaUrl: 'https://www.canva.com/design/DAFr123456/view',
-        versions: [
-          {
-            id: 'v1',
-            versionTag: 'v1.0',
-            fileName: 'ana-afis-taslak-v1.png',
-            fileType: 'image/png',
-            uploadedAt: '12 Oca 14:20',
-            uploadedBy: 'Ayşe Yılmaz (Tasarım Lideri)',
-            note: 'İlk tipografi ve koyu zemin denemesi yüklendi.',
-            previewData: createPlaceholderSVG('#18181b', '#e4e4e7', 'ŞUBAT ETKİNLİĞİ v1.0', 'ANA KEY VISUAL TASLAK')
-          },
-          {
-            id: 'v2',
-            versionTag: 'v2.0 (Final)',
-            fileName: 'ana-afis-final-v2.png',
-            fileType: 'image/png',
-            uploadedAt: '15 Oca 18:45',
-            uploadedBy: 'Ayşe Yılmaz (Tasarım Lideri)',
-            note: 'Tarih bilgisi büyütüldü ve kontrast artırıldı.',
-            previewData: createPlaceholderSVG('#09090b', '#fafafa', 'ŞUBAT ETKİNLİĞİ v2.0', 'TÜRKİYE GENELİ • FİNAL')
-          }
-        ],
-        comments: [
-          { id: 'c1', author: 'Mehmet Kaya', role: 'Sosyal Medya Tasarımı', time: '14 Oca 11:10', text: 'v2 versiyonundaki tipografi sosyal medya uyarlamaları için çok daha okunaklı olmuş.' }
-        ]
-      },
-      {
-        id: 't2',
-        title: 'Instagram Duyuru & Geri Sayım Serisi (9 Post)',
-        category: 'Sosyal Medya',
-        assigneeId: 'u2',
-        completed: false,
-        dueDate: '2027-02-05',
-        specs: '1080x1350 px (4:5 Dikey) • PNG',
-        description: 'Etkinliğe son 10 gün kala paylaşılacak şehir bazlı duyuru kartları ve geri sayım şablonları.',
-        canvaUrl: '',
-        versions: [
-          {
-            id: 'v201',
-            versionTag: 'v1.0',
-            fileName: 'ig-geri-sayim-sablon.png',
-            fileType: 'image/png',
-            uploadedAt: '16 Oca 09:30',
-            uploadedBy: 'Mehmet Kaya (Sosyal Medya Tasarımı)',
-            note: '3 günlük geri sayım şablonu hazırlandı.',
-            previewData: createPlaceholderSVG('#121215', '#60a5fa', 'SON 3 GÜN • 1080x1350', 'SOSYAL MEDYA SERİSİ')
-          }
-        ],
-        comments: []
-      },
-      {
-        id: 't3',
-        title: 'Yaka Kartı, Sertifika & Roll-Up Baskı Dosyaları',
-        category: 'Baskı & Afiş',
-        assigneeId: 'u3',
-        completed: false,
-        dueDate: '2027-02-08',
-        specs: '85x200 cm Roll-up • 9x12 cm Yaka Kartı',
-        description: 'Katılımcı, konuşmacı ve görevli yaka kartı varyasyonları ile salon girişi roll-up tasarımları.',
-        canvaUrl: '',
-        versions: [],
-        comments: []
-      },
-      {
-        id: 't4',
-        title: 'Sahne Arkası LED Ekran & Açılış Teaser Videosu',
-        category: 'Sahne & LED',
-        assigneeId: 'u4',
-        completed: false,
-        dueDate: '2027-02-12',
-        specs: '3840x1080 px (16:4.5 Geniş Ekran) • MP4 / PNG',
-        description: 'Açılış konuşması sırasında sahne arkasında dönecek minimalist hareketli arka plan.',
-        canvaUrl: '',
-        versions: [],
-        comments: []
-      }
-    ];
-
-    function createPlaceholderSVG(bg, accent, title, subtitle) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-        <rect width="800" height="450" fill="${bg}"/>
-        <rect x="28" y="28" width="744" height="394" rx="14" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="1.5"/>
-        <text x="400" y="210" font-family="sans-serif" font-size="30" font-weight="bold" fill="#fafafa" text-anchor="middle">${title}</text>
-        <text x="400" y="250" font-family="monospace" font-size="15" fill="${accent}" text-anchor="middle">${subtitle}</text>
-      </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
+    const DEFAULT_TEAM = [];
+    const DEFAULT_TASKS = [];
 
     let state = {
-      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v3')) || DEFAULT_TEAM,
-      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v3')) || DEFAULT_TASKS,
-      rootPassword: localStorage.getItem('etkinlik_root_pw_v3') || 'admin2026',
+      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v4')) || DEFAULT_TEAM,
+      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v4')) || DEFAULT_TASKS,
+      rootPassword: localStorage.getItem('etkinlik_root_pw_v4') || 'admin2026',
       currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
-      selectedTaskId: 't1',
+      selectedTaskId: null,
       filterAssignee: 'ALL',
       activeTab: 'versions',
       appsScriptUrl: resolvedDefaultUrl || localStorage.getItem('etkinlik_sheets_url') || '',
       selectedNewColor: COLOR_PALETTE[0].hex,
-      loginMode: 'member'
+      loginMode: 'member',
+      isLoadingRemote: false
     };
 
     let pendingDelete = null;
@@ -630,9 +525,9 @@ function getOrCreateSheet(ss, name, headers) {
 
     function saveState(syncRemote = true) {
       try {
-        localStorage.setItem('etkinlik_tasks_v3', JSON.stringify(state.tasks));
-        localStorage.setItem('etkinlik_team_v3', JSON.stringify(state.teamMembers));
-        localStorage.setItem('etkinlik_root_pw_v3', state.rootPassword);
+        localStorage.setItem('etkinlik_tasks_v4', JSON.stringify(state.tasks));
+        localStorage.setItem('etkinlik_team_v4', JSON.stringify(state.teamMembers));
+        localStorage.setItem('etkinlik_root_pw_v4', state.rootPassword);
       } catch (e) {
         showToast('Depolama sınırı doldu. Küçük boyutlu dosya yükleyin.');
       }
@@ -658,7 +553,13 @@ function getOrCreateSheet(ss, name, headers) {
       const overlay = document.getElementById('loginOverlay');
       const statusText = document.getElementById('loginSheetsStatusText');
       if (statusText) {
-        statusText.textContent = state.appsScriptUrl ? '● Ortak Google Sheets Veritabanı Aktif' : '○ Yerel Tarayıcı Modu';
+        if (state.isLoadingRemote) {
+          statusText.textContent = '↻ Veritabanı yükleniyor...';
+        } else if (state.appsScriptUrl) {
+          statusText.textContent = '● Ortak Google Sheets Veritabanı Aktif';
+        } else {
+          statusText.textContent = '○ Veritabanı bağlı değil (Root Admin ile giriş yapın)';
+        }
       }
 
       if (state.currentUser) {
@@ -671,9 +572,13 @@ function getOrCreateSheet(ss, name, headers) {
 
       overlay.classList.remove('hidden');
       const select = document.getElementById('loginMemberSelect');
-      select.innerHTML = state.teamMembers.map(m =>
-        `<option value="${m.id}">${m.name} (${m.role})</option>`
-      ).join('');
+      if (state.teamMembers.length === 0) {
+        select.innerHTML = `<option value="">Kayıtlı ekip üyesi yok (Root Admin ile giriş yapın)</option>`;
+      } else {
+        select.innerHTML = state.teamMembers.map(m =>
+          `<option value="${m.id}">${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`
+        ).join('');
+      }
     }
 
     function setLoginMode(mode) {
@@ -725,7 +630,13 @@ function getOrCreateSheet(ss, name, headers) {
 
       const memberId = document.getElementById('loginMemberSelect').value;
       const member = state.teamMembers.find(m => m.id === memberId);
-      if (member && member.password === pw) {
+      if (!member) {
+        errEl.textContent = 'Kayıtlı ekip üyesi bulunamadı. Root Admin sekmesinden giriş yapabilirsiniz.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (member.password === pw) {
         state.currentUser = {
           id: member.id,
           name: member.name,
@@ -752,6 +663,12 @@ function getOrCreateSheet(ss, name, headers) {
 
     // RENDER ALL
     function renderAll() {
+      if (state.selectedTaskId && !state.tasks.some(t => t.id === state.selectedTaskId)) {
+        state.selectedTaskId = state.tasks.length > 0 ? state.tasks[0].id : null;
+      } else if (!state.selectedTaskId && state.tasks.length > 0) {
+        state.selectedTaskId = state.tasks[0].id;
+      }
+
       renderLoginScreen();
       renderStats();
       renderTeamFilter();
@@ -780,18 +697,22 @@ function getOrCreateSheet(ss, name, headers) {
         </button>
       `;
 
-      state.teamMembers.forEach(m => {
-        const count = state.tasks.filter(t => t.assigneeId === m.id).length;
-        const active = state.filterAssignee === m.id;
-        html += `
-          <button onclick="setAssigneeFilter('${m.id}')"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800 text-zinc-100 border-zinc-600' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border-borderSubtle'}">
-            <span class="w-2 h-2 rounded-full" style="background-color: ${m.color}"></span>
-            <span>${m.name.split(' ')[0]}</span>
-            <span class="opacity-60 font-mono text-[11px]">${count}</span>
-          </button>
-        `;
-      });
+      if (state.teamMembers.length === 0) {
+        html += `<span class="text-xs text-zinc-500 px-2">${state.isLoadingRemote ? 'Ekip veritabanı yükleniyor...' : 'Henüz ekip üyesi tanımlanmadı'}</span>`;
+      } else {
+        state.teamMembers.forEach(m => {
+          const count = state.tasks.filter(t => t.assigneeId === m.id).length;
+          const active = state.filterAssignee === m.id;
+          html += `
+            <button onclick="setAssigneeFilter('${m.id}')"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800 text-zinc-100 border-zinc-600' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border-borderSubtle'}">
+              <span class="w-2 h-2 rounded-full" style="background-color: ${m.color}"></span>
+              <span>${escapeHtml(m.name.split(' ')[0])}</span>
+              <span class="opacity-60 font-mono text-[11px]">${count}</span>
+            </button>
+          `;
+        });
+      }
       container.innerHTML = html;
 
       const adminWrapper = document.getElementById('adminTeamBtnWrapper');
@@ -818,6 +739,15 @@ function getOrCreateSheet(ss, name, headers) {
       const query = document.getElementById('searchInput').value.toLowerCase();
       const cat = document.getElementById('categoryFilter').value;
 
+      if (state.isLoadingRemote && state.tasks.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-xl border border-dashed border-borderSubtle text-zinc-500 text-xs">
+            Veritabanı verileri yükleniyor...
+          </div>
+        `;
+        return;
+      }
+
       const filtered = state.tasks.filter(t => {
         const matchesAssignee = state.filterAssignee === 'ALL' || t.assigneeId === state.filterAssignee;
         const matchesCat = cat === 'ALL' || t.category === cat;
@@ -828,7 +758,7 @@ function getOrCreateSheet(ss, name, headers) {
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10 px-4 rounded-xl border border-dashed border-borderSubtle text-zinc-500 text-xs">
-            Bu filtreye uygun tasarım görevi bulunamadı.
+            ${state.tasks.length === 0 ? 'Henüz görev bulunmuyor. "Yeni Görev" ile ekleyebilir veya veritabanını yenileyebilirsiniz.' : 'Bu filtreye uygun tasarım görevi bulunamadı.'}
           </div>
         `;
         return;
@@ -872,7 +802,7 @@ function getOrCreateSheet(ss, name, headers) {
                 <div class="mt-2.5 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full" style="background-color: ${member.color}"></span>
-                    <span class="text-xs text-zinc-400">${member.name}</span>
+                    <span class="text-xs text-zinc-400">${escapeHtml(member.name)}</span>
                   </div>
 
                   <div class="flex items-center gap-2.5 text-[11px] text-zinc-500 font-mono">
@@ -1119,8 +1049,8 @@ function getOrCreateSheet(ss, name, headers) {
       if (!task) {
         panel.innerHTML = `
           <div class="flex-1 flex flex-col items-center justify-center p-12 text-center text-zinc-500">
-            <p class="text-sm font-medium text-zinc-300">Bir tasarım görevi seçin veya yeni görev ekleyin</p>
-            <p class="text-xs mt-1 max-w-sm">Sol taraftaki kontrol listesinden bir madde seçtiğinizde çalışma sayfası, versiyon yükleme ve Canva önizleme alanı burada açılır.</p>
+            <p class="text-sm font-medium text-zinc-300">${state.isLoadingRemote ? 'Veritabanından veriler bekleniyor...' : 'Aktif görev seçili değil'}</p>
+            <p class="text-xs mt-1 max-w-sm">${state.isLoadingRemote ? 'Google Sheets bağlantısı kontrol ediliyor.' : 'Yeni görev oluşturmak için üstteki "Yeni Görev" butonunu kullanabilir veya veritabanını yenileyebilirsiniz.'}</p>
           </div>
         `;
         return;
@@ -1150,7 +1080,7 @@ function getOrCreateSheet(ss, name, headers) {
                 <span class="w-2.5 h-2.5 rounded-full ml-1" style="background-color: ${member.color}"></span>
                 <select onchange="changeTaskAssignee('${task.id}', this.value)" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none pr-2 cursor-pointer">
                   <option value="none" class="bg-zinc-900" ${task.assigneeId === 'none' ? 'selected' : ''}>Atanmamış</option>
-                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${m.name} (${m.role})</option>`).join('')}
+                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`).join('')}
                 </select>
               </div>
 
@@ -1329,7 +1259,7 @@ function getOrCreateSheet(ss, name, headers) {
           previewData
         });
         saveState();
-        showToast(`${versionTag} (${state.currentUser.name}) yüklendi.`);
+        showToast(`${versionTag} (${state.currentUser ? state.currentUser.name : 'Ekip'}) yüklendi.`);
       };
 
       if (file.type.startsWith('image/') && file.size < 1800000) {
@@ -1470,7 +1400,7 @@ function getOrCreateSheet(ss, name, headers) {
     function openNewTaskModal() {
       const select = document.getElementById('newTaskAssignee');
       select.innerHTML = `<option value="none">Atanmamış</option>` +
-        state.teamMembers.map(m => `<option value="${m.id}">${m.name} — ${m.role}</option>`).join('');
+        state.teamMembers.map(m => `<option value="${m.id}">${escapeHtml(m.name)} — ${escapeHtml(m.role)}</option>`).join('');
       document.getElementById('newTaskModal').classList.remove('hidden');
       document.getElementById('newTaskModal').classList.add('flex');
     }
@@ -1532,7 +1462,10 @@ function getOrCreateSheet(ss, name, headers) {
     function updateSyncStatusUI() {
       const dot = document.getElementById('syncDot');
       const label = document.getElementById('syncLabel');
-      if (state.appsScriptUrl) {
+      if (state.isLoadingRemote) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = 'Yükleniyor...';
+      } else if (state.appsScriptUrl) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         label.textContent = 'Sheets Bağlı';
       } else {
@@ -1561,22 +1494,28 @@ function getOrCreateSheet(ss, name, headers) {
 
     async function fetchFromGoogleSheets(notify = false) {
       if (!state.appsScriptUrl) return;
+      state.isLoadingRemote = true;
+      renderAll();
       try {
         if (notify) showToast('Google Sheets ile senkronize ediliyor...');
         const res = await fetch(state.appsScriptUrl);
         const json = await res.json();
         if (json.status === 'ok' && json.data) {
-          if (json.data.tasks) state.tasks = json.data.tasks;
-          if (json.data.teamMembers) state.teamMembers = json.data.teamMembers;
+          state.tasks = Array.isArray(json.data.tasks) ? json.data.tasks : [];
+          state.teamMembers = Array.isArray(json.data.teamMembers) ? json.data.teamMembers : [];
           if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
+          state.isLoadingRemote = false;
           saveState(false);
           if (notify) showToast('Google Sheets verileri güncellendi.');
         } else {
-          await syncToGoogleSheets();
-          if (notify) showToast('Mevcut pano Google Sheets’e aktarıldı.');
+          state.isLoadingRemote = false;
+          renderAll();
+          if (notify) showToast('Google Sheets veritabanı boş veya ilk kurulum aşamasında.');
         }
       } catch (err) {
-        if (notify) showToast('Sheets bağlantısı aktif.');
+        state.isLoadingRemote = false;
+        renderAll();
+        if (notify) showToast('Veritabanı bağlantısı kontrol edilemedi.');
       }
     }
 
