@@ -138,31 +138,26 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Active User Pill -->
         <div id="activeUserBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs">
           <span id="activeUserDot" class="w-2 h-2 rounded-full bg-zinc-100"></span>
           <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
           <span id="activeUserRoleTag" class="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-mono">ADMIN</span>
         </div>
 
-        <!-- Manual Refresh from Sheets -->
         <button onclick="fetchFromGoogleSheets(true)" title="Sheets'ten Verileri Yenile" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
 
-        <!-- Google Sheets Status Button -->
         <button onclick="openSheetsModal()" id="sheetsStatusBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 transition cursor-pointer">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
           <span class="hidden md:inline" id="syncLabel">Sheets & Kurulum</span>
         </button>
 
-        <!-- New Task Button -->
         <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span>Yeni Görev</span>
         </button>
 
-        <!-- Logout -->
         <button onclick="logoutUser()" title="Çıkış Yap" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
         </button>
@@ -173,7 +168,6 @@
   <!-- PROGRESS & TEAM FILTER BAR -->
   <section class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-      <!-- Progress Card -->
       <div class="lg:col-span-4 bg-surface border border-borderSubtle rounded-xl p-4 flex items-center justify-between gap-4">
         <div class="space-y-1 flex-1">
           <div class="flex items-center justify-between text-xs">
@@ -190,7 +184,6 @@
         </div>
       </div>
 
-      <!-- Team Filter Pills -->
       <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2" id="teamFilterContainer"></div>
         <div id="adminTeamBtnWrapper"></div>
@@ -200,15 +193,12 @@
 
   <!-- MAIN SPLIT WORKSPACE -->
   <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-    <!-- LEFT COLUMN: CHECKLIST -->
     <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-3">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Tasarım Kontrol Listesi</h2>
         <span class="text-[11px] text-zinc-500">Detay için görevi seçin</span>
       </div>
 
-      <!-- Search & Category Filter -->
       <div class="flex gap-2">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -224,13 +214,10 @@
         </select>
       </div>
 
-      <!-- Checklist Container -->
       <div id="checklistContainer" class="space-y-2 max-h-[calc(100vh-290px)] overflow-y-auto pr-1"></div>
     </div>
 
-    <!-- RIGHT COLUMN: WORKSPACE DETAIL SHEET -->
     <div class="lg:col-span-7 xl:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[620px] flex flex-col overflow-hidden" id="workspacePanel"></div>
-
   </main>
 
   <!-- NEW TASK MODAL -->
@@ -295,7 +282,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6 text-xs text-zinc-300">
-        <!-- Root Password Update -->
         <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="font-semibold text-zinc-100 block">Root Yönetici Şifresi</span>
@@ -307,7 +293,6 @@
           </div>
         </div>
 
-        <!-- Add New Member Form -->
         <form onsubmit="handleAddMember(event)" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
           <h4 class="font-semibold text-zinc-100">Yeni Ekip Üyesi Tanımla</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -347,7 +332,6 @@
           </div>
         </form>
 
-        <!-- Existing Members List -->
         <div class="space-y-2">
           <h4 class="font-semibold text-zinc-100">Kayıtlı Ekip Üyeleri (<span id="teamCountBadge">0</span>)</h4>
           <div id="teamMembersListModal" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
@@ -375,13 +359,13 @@
     </div>
   </div>
 
-  <!-- GOOGLE SHEETS & GITHUB PAGES SETUP MODAL -->
+  <!-- GOOGLE SHEETS & DRIVE SETUP MODAL -->
   <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
         <div>
-          <h3 class="text-base font-semibold text-zinc-100">Google Sheets Veritabanı & GitHub Pages Yayını</h3>
-          <p class="text-xs text-zinc-500">URL'yi kod içindeki DEFAULT_APPS_SCRIPT_URL alanına yazarsanız tüm cihazlarda otomatik bağlanır</p>
+          <h3 class="text-base font-semibold text-zinc-100">Google Sheets & Drive Entegrasyonu</h3>
+          <p class="text-xs text-zinc-500">Dosyalar Google Drive klasörüne yüklenir, pano verileri Google Sheets'te tutulur</p>
         </div>
         <button onclick="closeSheetsModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
       </div>
@@ -394,79 +378,25 @@
           </div>
           <p class="text-zinc-500">Kalıcı olması için aynı linki <code class="text-zinc-300">index.html</code> içindeki <code class="text-zinc-300">DEFAULT_APPS_SCRIPT_URL</code> satırına yapıştırıp GitHub'a yükleyin.</p>
         </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-semibold text-zinc-100">2. Google Apps Script Kodu (Otomatik Sekme & Başlık Oluşturuculu)</span>
-            <button onclick="copyAppsScript()" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] cursor-pointer">Kodu Kopyala</button>
-          </div>
-          <pre id="appsScriptCodeBlock" class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 font-mono text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">function doGet(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
-  const rows = dataSheet.getDataRange().getValues();
-  let payload = null;
-  for (let i = 1; i < rows.length; i++) {
-    if (rows[i][0] === 'MAIN_BOARD') {
-      payload = JSON.parse(rows[i][1]);
-      break;
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data: payload }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const body = JSON.parse(e.postData.contents);
-  const now = new Date().toISOString();
-
-  const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
-  const rows = dataSheet.getDataRange().getValues();
-  let updated = false;
-  for (let i = 1; i < rows.length; i++) {
-    if (rows[i][0] === 'MAIN_BOARD') {
-      dataSheet.getRange(i + 1, 2, 1, 2).setValues([[JSON.stringify(body), now]]);
-      updated = true;
-      break;
-    }
-  }
-  if (!updated) dataSheet.appendRow(['MAIN_BOARD', JSON.stringify(body), now]);
-
-  const taskSheet = getOrCreateSheet(ss, 'Gorevler', ['ID', 'Baslik', 'Kategori', 'Durum', 'Atanan_Kisi_ID', 'Son_Tarih', 'Canva_Linki', 'Versiyon_Sayisi']);
-  if (taskSheet.getLastRow() > 1) taskSheet.getRange(2, 1, taskSheet.getLastRow() - 1, 8).clearContent();
-  if (body.tasks && body.tasks.length > 0) {
-    const taskRows = body.tasks.map(t => [t.id, t.title, t.category, t.completed ? 'Tamamlandi' : 'Devam Ediyor', t.assigneeId, t.dueDate, t.canvaUrl || '', (t.versions || []).length]);
-    taskSheet.getRange(2, 1, taskRows.length, 8).setValues(taskRows);
-  }
-
-  const teamSheet = getOrCreateSheet(ss, 'Ekip', ['ID', 'Ad_Soyad', 'Rol', 'Yetki', 'Sifre', 'Renk_Kodu']);
-  if (teamSheet.getLastRow() > 1) teamSheet.getRange(2, 1, teamSheet.getLastRow() - 1, 6).clearContent();
-  if (body.teamMembers && body.teamMembers.length > 0) {
-    const teamRows = body.teamMembers.map(m => [m.id, m.name, m.role, m.isAdmin ? 'ADMIN' : 'UYE', m.password, m.color]);
-    teamSheet.getRange(2, 1, teamRows.length, 6).setValues(teamRows);
-  }
-
-  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function getOrCreateSheet(ss, name, headers) {
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
-  }
-  return sheet;
-}</pre>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX PREVIEW MODAL -->
-  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 cursor-zoom-out">
-    <img id="lightboxImg" src="" alt="Önizleme" class="max-w-full max-h-[90vh] rounded-xl border border-zinc-800 shadow-2xl">
+  <!-- FILE PREVIEW MODAL (IMAGE & DRIVE EMBED) -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-borderSubtle">
+        <div class="flex items-center gap-3 min-w-0">
+          <h3 id="previewModalTitle" class="text-sm font-semibold text-zinc-100 truncate">Dosya Önizleme</h3>
+          <a id="previewModalDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium shrink-0">
+            İndir ↓
+          </a>
+        </div>
+        <button onclick="closePreviewModal()" class="text-zinc-400 hover:text-zinc-100 px-2 py-1 cursor-pointer">✕</button>
+      </div>
+      <div id="previewModalBody" class="p-4 flex-1 overflow-auto flex items-center justify-center bg-obsidian min-h-[380px]"></div>
+    </div>
   </div>
 
   <!-- TOAST -->
@@ -500,9 +430,9 @@ function getOrCreateSheet(ss, name, headers) {
     const DEFAULT_TASKS = [];
 
     let state = {
-      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v4')) || DEFAULT_TEAM,
-      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v4')) || DEFAULT_TASKS,
-      rootPassword: localStorage.getItem('etkinlik_root_pw_v4') || 'admin2026',
+      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v5')) || DEFAULT_TEAM,
+      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v5')) || DEFAULT_TASKS,
+      rootPassword: localStorage.getItem('etkinlik_root_pw_v5') || 'admin2026',
       currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
       selectedTaskId: null,
       filterAssignee: 'ALL',
@@ -510,7 +440,8 @@ function getOrCreateSheet(ss, name, headers) {
       appsScriptUrl: resolvedDefaultUrl || localStorage.getItem('etkinlik_sheets_url') || '',
       selectedNewColor: COLOR_PALETTE[0].hex,
       loginMode: 'member',
-      isLoadingRemote: false
+      isLoadingRemote: false,
+      isUploadingFile: false
     };
 
     let pendingDelete = null;
@@ -525,11 +456,11 @@ function getOrCreateSheet(ss, name, headers) {
 
     function saveState(syncRemote = true) {
       try {
-        localStorage.setItem('etkinlik_tasks_v4', JSON.stringify(state.tasks));
-        localStorage.setItem('etkinlik_team_v4', JSON.stringify(state.teamMembers));
-        localStorage.setItem('etkinlik_root_pw_v4', state.rootPassword);
+        localStorage.setItem('etkinlik_tasks_v5', JSON.stringify(state.tasks));
+        localStorage.setItem('etkinlik_team_v5', JSON.stringify(state.teamMembers));
+        localStorage.setItem('etkinlik_root_pw_v5', state.rootPassword);
       } catch (e) {
-        showToast('Depolama sınırı doldu. Küçük boyutlu dosya yükleyin.');
+        showToast('Yerel önbellek uyarısı: Veriler Google Sheets ile eşitleniyor.');
       }
       renderAll();
       if (syncRemote && state.appsScriptUrl) {
@@ -545,7 +476,7 @@ function getOrCreateSheet(ss, name, headers) {
       setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 2800);
+      }, 3000);
     }
 
     // AUTHENTICATION LOGIC
@@ -556,7 +487,7 @@ function getOrCreateSheet(ss, name, headers) {
         if (state.isLoadingRemote) {
           statusText.textContent = '↻ Veritabanı yükleniyor...';
         } else if (state.appsScriptUrl) {
-          statusText.textContent = '● Ortak Google Sheets Veritabanı Aktif';
+          statusText.textContent = '● Ortak Google Sheets & Drive Aktif';
         } else {
           statusText.textContent = '○ Veritabanı bağlı değil (Root Admin ile giriş yapın)';
         }
@@ -1059,7 +990,6 @@ function getOrCreateSheet(ss, name, headers) {
       const member = getMember(task.assigneeId);
 
       panel.innerHTML = `
-        <!-- Workspace Header -->
         <div class="p-5 sm:p-6 border-b border-borderSubtle bg-obsidian/40" style="border-top: 3px solid ${member.color}">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1.5 flex-1 min-w-[240px]">
@@ -1074,7 +1004,6 @@ function getOrCreateSheet(ss, name, headers) {
               <p class="text-xs text-zinc-500 font-mono">${escapeHtml(task.specs || 'Standart Tasarım Ölçüsü')}</p>
             </div>
 
-            <!-- Assignee Switcher & Delete -->
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex items-center gap-2 bg-obsidian p-2 rounded-xl border border-borderSubtle">
                 <span class="w-2.5 h-2.5 rounded-full ml-1" style="background-color: ${member.color}"></span>
@@ -1092,7 +1021,6 @@ function getOrCreateSheet(ss, name, headers) {
             </div>
           </div>
 
-          <!-- Editable Brief -->
           <div class="mt-4">
             <label class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1">Tasarım Detayları & Brief</label>
             <textarea onchange="updateTaskDescription('${task.id}', this.value)" rows="2"
@@ -1100,7 +1028,6 @@ function getOrCreateSheet(ss, name, headers) {
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="flex items-center gap-1 px-5 pt-3 border-b border-borderSubtle bg-surface">
           <button onclick="switchTab('versions')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'versions' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
             Dosyalar & Versiyonlar (${task.versions ? task.versions.length : 0})
@@ -1113,7 +1040,6 @@ function getOrCreateSheet(ss, name, headers) {
           </button>
         </div>
 
-        <!-- Tab Content -->
         <div class="p-5 sm:p-6 flex-1 overflow-y-auto">
           ${state.activeTab === 'versions' ? renderVersionsTab(task) : ''}
           ${state.activeTab === 'canva' ? renderCanvaTab(task) : ''}
@@ -1143,7 +1069,7 @@ function getOrCreateSheet(ss, name, headers) {
       showToast('Brief güncellendi.');
     }
 
-    // VERSIONS TAB
+    // VERSIONS TAB (GOOGLE DRIVE STORAGE + PREVIEW & DOWNLOAD)
     function renderVersionsTab(task) {
       const versions = task.versions || [];
       const nextVersionNum = `v${versions.length + 1}.0`;
@@ -1151,10 +1077,9 @@ function getOrCreateSheet(ss, name, headers) {
 
       return `
         <div class="space-y-6">
-          <!-- Upload New Version Box -->
           <form onsubmit="handleUploadVersion(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-zinc-200">Yeni Tasarım Dosyası / Revize Yükle</span>
+              <span class="text-xs font-semibold text-zinc-200">Yeni Tasarım Dosyasını Google Drive'a Yükle</span>
               <span class="text-[11px] font-mono text-zinc-400">Yükleyen: <strong class="text-zinc-200">${escapeHtml(uploaderDisplay)}</strong></span>
             </div>
 
@@ -1170,71 +1095,101 @@ function getOrCreateSheet(ss, name, headers) {
             </div>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-              <input type="file" id="versionFileInput" accept="image/*,.pdf,.ai,.psd,.fig,.zip" required
+              <input type="file" id="versionFileInput" accept="image/*,.pdf,.ai,.psd,.fig,.zip,.svg,.webp" required
                 class="text-xs text-zinc-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-borderSubtle file:text-xs file:font-medium file:bg-zinc-900 file:text-zinc-200 hover:file:bg-zinc-800 cursor-pointer">
-              <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition cursor-pointer shrink-0">
-                + Versiyonu Yükle
+              <button type="submit" ${state.isUploadingFile ? 'disabled' : ''}
+                class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white disabled:opacity-50 text-zinc-950 text-xs font-medium transition cursor-pointer shrink-0">
+                ${state.isUploadingFile ? "Drive'a Yükleniyor..." : "+ Drive'a Yükle"}
               </button>
             </div>
           </form>
 
-          <!-- Version History Timeline -->
           <div class="space-y-3">
             <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Versiyon Geçmişi (${versions.length})</h4>
             ${versions.length === 0 ? `
               <div class="text-center py-8 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
-                Henüz bu tasarım için dosya yüklenmedi. Yukarıdan ilk versiyonu (v1.0) yükleyebilirsiniz.
+                Henüz bu tasarım için Drive'a dosya yüklenmedi. Yukarıdan ilk versiyonu (v1.0) yükleyebilirsiniz.
               </div>
-            ` : [...versions].reverse().map((v, idx) => `
-              <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start">
-                <!-- Preview Thumbnail -->
-                <div class="w-full sm:w-44 h-28 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group">
-                  ${v.previewData ? `
-                    <img src="${v.previewData}" alt="${escapeHtml(v.fileName)}" onclick="openLightbox('${v.previewData}')" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition">
-                  ` : `
-                    <div class="text-center p-2">
-                      <span class="text-xs font-mono text-zinc-300 block">${escapeHtml(v.fileName)}</span>
-                      <span class="text-[10px] text-zinc-500">Belge Dosyası</span>
-                    </div>
-                  `}
-                  ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[10px] font-bold">GÜNCEL</span>' : ''}
-                </div>
+            ` : [...versions].reverse().map((v, idx) => {
+              const isImage = (v.fileType || '').startsWith('image/');
+              const thumbSrc = v.imageThumbUrl || v.previewUrl || '';
+              const previewSrc = isImage ? (v.imageThumbUrl || v.viewUrl || v.previewUrl) : (v.previewUrl || v.viewUrl);
+              const downloadHref = v.downloadUrl || v.viewUrl || '#';
 
-                <!-- Version Info -->
-                <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-xs font-semibold">${escapeHtml(v.versionTag)}</span>
-                      <span class="text-xs font-medium text-zinc-300 truncate">${escapeHtml(v.fileName)}</span>
-                    </div>
-                    <span class="text-[11px] font-mono text-zinc-500">${v.uploadedAt}</span>
+              return `
+                <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start">
+                  <div class="w-full sm:w-44 h-28 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group">
+                    ${isImage && thumbSrc ? `
+                      <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(v.fileName)}"
+                        onclick="openFilePreview('${escapeHtml(v.fileName)}', '${escapeHtml(previewSrc)}', '${escapeHtml(downloadHref)}', true)"
+                        class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition">
+                    ` : `
+                      <div class="text-center p-2 space-y-1">
+                        <span class="text-[11px] font-mono text-zinc-200 block truncate max-w-[150px]">${escapeHtml(v.fileName)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-borderSubtle inline-block">Google Drive</span>
+                      </div>
+                    `}
+                    ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[10px] font-bold">GÜNCEL</span>' : ''}
                   </div>
 
-                  <div class="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    <span><strong class="text-zinc-200">${escapeHtml(v.uploadedBy || 'Ekip Üyesi')}</strong> tarafından yüklendi</span>
-                  </div>
-
-                  <p class="text-xs text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(v.note)}</p>
-
-                  ${v.previewData ? `
-                    <div class="pt-1 flex items-center gap-3">
-                      <button onclick="openLightbox('${v.previewData}')" class="text-[11px] text-zinc-200 hover:underline cursor-pointer">Büyük Önizleme</button>
-                      <a href="${v.previewData}" download="${escapeHtml(v.fileName)}" class="text-[11px] text-zinc-400 hover:text-zinc-200">Dosyayı İndir</a>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-xs font-semibold">${escapeHtml(v.versionTag)}</span>
+                        <span class="text-xs font-medium text-zinc-300 truncate">${escapeHtml(v.fileName)}</span>
+                      </div>
+                      <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(v.uploadedAt)}</span>
                     </div>
-                  ` : ''}
+
+                    <div class="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                      <span><strong class="text-zinc-200">${escapeHtml(v.uploadedBy || 'Ekip Üyesi')}</strong> tarafından yüklendi</span>
+                    </div>
+
+                    <p class="text-xs text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(v.note)}</p>
+
+                    <div class="pt-1.5 flex flex-wrap items-center gap-2.5">
+                      ${previewSrc ? `
+                        <button type="button"
+                          onclick="openFilePreview('${escapeHtml(v.fileName)}', '${escapeHtml(previewSrc)}', '${escapeHtml(downloadHref)}', ${isImage})"
+                          class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-medium transition cursor-pointer">
+                          Önizle
+                        </button>
+                      ` : ''}
+                      ${v.driveStored && downloadHref !== '#' ? `
+                        <a href="${escapeHtml(downloadHref)}" target="_blank" rel="noopener noreferrer"
+                          class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-[11px] font-medium transition">
+                          İndir ↓
+                        </a>
+                      ` : `
+                        <span class="text-[11px] text-zinc-500">Drive bağlantısı için Apps Script URL'sini bağlayın</span>
+                      `}
+                      ${v.viewUrl ? `
+                        <a href="${escapeHtml(v.viewUrl)}" target="_blank" rel="noopener noreferrer"
+                          class="text-[11px] text-zinc-400 hover:text-zinc-200 underline">
+                          Drive'da Aç ↗
+                        </a>
+                      ` : ''}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
       `;
     }
 
-    function handleUploadVersion(e, taskId) {
+    async function handleUploadVersion(e, taskId) {
       e.preventDefault();
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
+
+      if (!state.appsScriptUrl) {
+        showToast('Önce Google Apps Script Web App URL\'sini bağlayın.');
+        openSheetsModal();
+        return;
+      }
 
       const versionTag = document.getElementById('versionTagInput').value.trim();
       const note = document.getElementById('versionNoteInput').value.trim();
@@ -1242,33 +1197,75 @@ function getOrCreateSheet(ss, name, headers) {
       const file = fileInput.files[0];
       if (!file) return;
 
-      const now = new Date();
-      const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      const uploaderName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
+      if (file.size > 25 * 1024 * 1024) {
+        showToast('Dosya 25 MB sınırını aşıyor. Daha küçük bir dosya seçin.');
+        return;
+      }
 
-      const pushVersion = (previewData) => {
+      state.isUploadingFile = true;
+      renderWorkspace();
+      showToast('Dosya Google Drive\'a yükleniyor...');
+
+      try {
+        const base64Data = await fileToBase64(file);
+        const res = await fetch(state.appsScriptUrl, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'uploadDriveFile',
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64Data
+          })
+        });
+
+        const uploadResult = await res.json();
+        if (uploadResult.status !== 'uploaded') {
+          throw new Error('Drive yükleme yanıtı alınamadı');
+        }
+
+        const now = new Date();
+        const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const uploaderName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
+
         if (!task.versions) task.versions = [];
         task.versions.push({
           id: 'v' + Date.now(),
           versionTag,
-          fileName: file.name,
-          fileType: file.type,
+          fileName: uploadResult.fileName || file.name,
+          fileType: file.type || 'application/octet-stream',
+          driveStored: true,
+          fileId: uploadResult.fileId,
+          viewUrl: uploadResult.viewUrl,
+          previewUrl: uploadResult.previewUrl,
+          downloadUrl: uploadResult.downloadUrl,
+          imageThumbUrl: uploadResult.imageThumbUrl,
           uploadedAt: formattedDate,
           uploadedBy: uploaderName,
-          note,
-          previewData
+          note
         });
-        saveState();
-        showToast(`${versionTag} (${state.currentUser ? state.currentUser.name : 'Ekip'}) yüklendi.`);
-      };
 
-      if (file.type.startsWith('image/') && file.size < 1800000) {
-        const reader = new FileReader();
-        reader.onload = (ev) => pushVersion(ev.target.result);
-        reader.readAsDataURL(file);
-      } else {
-        pushVersion(null);
+        state.isUploadingFile = false;
+        saveState(true);
+        showToast(`${versionTag} Google Drive'a yüklendi.`);
+      } catch (err) {
+        console.error(err);
+        state.isUploadingFile = false;
+        renderWorkspace();
+        showToast('Drive yüklemesi başarısız. Apps Script dağıtım izinlerini kontrol edin.');
       }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const commaIndex = result.indexOf(',');
+          resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     // CANVA TAB
@@ -1355,7 +1352,7 @@ function getOrCreateSheet(ss, name, headers) {
                     <span class="text-xs font-semibold text-zinc-200">${escapeHtml(c.author)}</span>
                     ${c.role ? `<span class="text-[10px] text-zinc-500">• ${escapeHtml(c.role)}</span>` : ''}
                   </div>
-                  <span class="text-[11px] font-mono text-zinc-500">${c.time}</span>
+                  <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(c.time)}</span>
                 </div>
                 <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(c.text)}</p>
               </div>
@@ -1434,7 +1431,7 @@ function getOrCreateSheet(ss, name, headers) {
       showToast('Yeni tasarım görevi ve çalışma sayfası oluşturuldu.');
     }
 
-    // GOOGLE SHEETS SYNC
+    // GOOGLE SHEETS & DRIVE SYNC
     function openSheetsModal() {
       document.getElementById('appsScriptUrlInput').value = state.appsScriptUrl;
       document.getElementById('sheetsModal').classList.remove('hidden');
@@ -1462,12 +1459,12 @@ function getOrCreateSheet(ss, name, headers) {
     function updateSyncStatusUI() {
       const dot = document.getElementById('syncDot');
       const label = document.getElementById('syncLabel');
-      if (state.isLoadingRemote) {
+      if (state.isLoadingRemote || state.isUploadingFile) {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        label.textContent = 'Yükleniyor...';
+        label.textContent = state.isUploadingFile ? 'Drive\'a Yükleniyor...' : 'Yükleniyor...';
       } else if (state.appsScriptUrl) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = 'Sheets Bağlı';
+        label.textContent = 'Sheets & Drive Bağlı';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
         label.textContent = 'Sheets & Kurulum';
@@ -1479,9 +1476,8 @@ function getOrCreateSheet(ss, name, headers) {
       try {
         await fetch(state.appsScriptUrl, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            action: 'saveBoard',
             tasks: state.tasks,
             teamMembers: state.teamMembers,
             rootPassword: state.rootPassword
@@ -1519,27 +1515,34 @@ function getOrCreateSheet(ss, name, headers) {
       }
     }
 
-    function copyAppsScript() {
-      const code = document.getElementById('appsScriptCodeBlock').textContent;
-      navigator.clipboard.writeText(code);
-      showToast('Apps Script kodu panoya kopyalandı.');
+    // PREVIEW MODAL & UTILS
+    function openFilePreview(fileName, previewSrc, downloadHref, isImage) {
+      document.getElementById('previewModalTitle').textContent = fileName || 'Dosya Önizleme';
+      const dlBtn = document.getElementById('previewModalDownloadBtn');
+      dlBtn.href = downloadHref && downloadHref !== '#' ? downloadHref : previewSrc;
+
+      const body = document.getElementById('previewModalBody');
+      if (isImage) {
+        body.innerHTML = `<img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(fileName)}" class="max-w-full max-h-[72vh] rounded-xl border border-zinc-800 shadow-xl">`;
+      } else {
+        body.innerHTML = `<iframe src="${escapeHtml(previewSrc)}" class="w-full h-[68vh] rounded-xl border border-borderSubtle bg-zinc-950" allow="autoplay"></iframe>`;
+      }
+
+      const modal = document.getElementById('previewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    // LIGHTBOX & UTILS
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxModal').classList.remove('hidden');
-      document.getElementById('lightboxModal').classList.add('flex');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
-      document.getElementById('lightboxModal').classList.remove('flex');
+    function closePreviewModal() {
+      const modal = document.getElementById('previewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('previewModalBody').innerHTML = '';
     }
 
     function escapeHtml(str) {
       if (!str) return '';
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     // INIT
