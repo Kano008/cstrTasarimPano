@@ -610,6 +610,8 @@ function getOrCreateSheet(ss, name, headers) {
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZKugT9HwqoVqrZ3cgCDe-qocJKW16SRaZN_wEYrgf_r5iImxdVM4_kFDUaXRRyLgT/exec';
+
     let state = {
       teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v3')) || DEFAULT_TEAM,
       tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v3')) || DEFAULT_TASKS,
@@ -618,7 +620,7 @@ function getOrCreateSheet(ss, name, headers) {
       selectedTaskId: 't1',
       filterAssignee: 'ALL',
       activeTab: 'versions',
-      appsScriptUrl: localStorage.getItem('etkinlik_sheets_url') || '',
+      appsScriptUrl: localStorage.getItem('etkinlik_sheets_url') || DEFAULT_APPS_SCRIPT_URL,
       selectedNewColor: COLOR_PALETTE[0].hex,
       loginMode: 'member'
     };
