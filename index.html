@@ -1,1216 +1,1614 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CS CAMP'27 | Tanıtım & Tasarım Ekibi Panosu</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #09090b;
-            color: #fafafa;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS CAMP27 Tanıtım & Tasarım Ekibi | Ortak Çalışma Panosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121215',
+            surfaceHover: '#18181b',
+            borderSubtle: '#27272a',
+          }
         }
-        /* Özel karanlık kaydırma çubuğu */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    .custom-checkbox {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid #52525b;
+      background: #09090b;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+    .custom-checkbox:checked {
+      background: #fafafa;
+      border-color: #fafafa;
+    }
+    .custom-checkbox:checked::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #09090b;
+    }
+  </style>
 </head>
-<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-zinc-700 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-zinc-700 selection:text-white">
 
-    <!-- Bildirim Toast Kutusu -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- Üst Navigasyon Barı -->
-    <header class="bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800/90 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Sol: Logo & Başlık -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-white shrink-0">
-                    <i data-lucide="layers" class="w-4 h-4 text-zinc-200"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-semibold text-white text-sm sm:text-base tracking-tight">Şubat Türkiye Zirvesi</h1>
-                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-zinc-800">
-                            Tanıtım & Tasarım
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-zinc-500 hidden sm:block">Minimalist Ortak Çalışma & Versiyon Panosu</p>
-                </div>
-            </div>
-
-            <!-- Sağ: Aksiyonlar & Google Sheets Durumu -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Google Sheets & GitHub Pages Bağlantı Butonu -->
-                <button onclick="openSheetsModal()" id="sheets-status-btn" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/80 transition-all cursor-pointer">
-                    <span id="sheets-status-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-                    <i data-lucide="database" class="w-3.5 h-3.5 text-zinc-400"></i>
-                    <span id="sheets-status-text">Sheets & Yayın Ayarı</span>
-                </button>
-
-                <!-- Yeni Tasarım Ekle Butonu -->
-                <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all cursor-pointer">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                    <span>Yeni Görev</span>
-                </button>
-            </div>
+  <!-- LOGIN OVERLAY -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-obsidian flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-borderSubtle rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold shadow-lg mb-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
         </div>
-    </header>
+        <h1 class="text-lg font-semibold text-zinc-100 tracking-tight">Tanıtım & Tasarım Çalışma Panosu</h1>
+        <p class="text-xs text-zinc-500">Şubat Türkiye Geneli Etkinliği • Ekip Girişi</p>
+      </div>
 
-    <!-- Ana İçerik Alanı -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        <!-- Üst İstatistik ve Ekip Filtre Kartları -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
-            
-            <!-- İlerleme Özeti (Sol 5 Kolon) -->
-            <div class="lg:col-span-5 bg-[#121215] p-5 rounded-2xl border border-zinc-800/80 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div>
-                        <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Genel İlerleme</span>
-                        <h2 class="text-2xl font-bold text-white mt-0.5 tracking-tight" id="progress-text">%0 Tamamlandı</h2>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-xs font-semibold text-zinc-200 bg-zinc-900 px-2.5 py-1 rounded-lg border border-zinc-800" id="task-count-badge">0 / 0 Tasarım</span>
-                        <p class="text-[11px] text-zinc-500 mt-1.5">Hedef: 15 Şubat</p>
-                    </div>
-                </div>
-                <div class="w-full bg-zinc-900 rounded-full h-2 overflow-hidden border border-zinc-800/80">
-                    <div id="progress-bar" class="bg-white h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-            </div>
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-obsidian border border-borderSubtle text-xs font-medium">
+        <button type="button" id="tabMemberLogin" onclick="setLoginMode('member')" class="py-2 rounded-lg bg-zinc-800 text-zinc-100 transition">Ekip Üyesi Girişi</button>
+        <button type="button" id="tabRootLogin" onclick="setLoginMode('root')" class="py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition">Root Admin Girişi</button>
+      </div>
 
-            <!-- Ekip Üyeleri & İnce Renk Şeritleri Filtresi (Sağ 7 Kolon) -->
-            <div class="lg:col-span-7 bg-[#121215] p-5 rounded-2xl border border-zinc-800/80 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Ekip Üyeleri & Kart Şerit Kodları</span>
-                    <button onclick="filterByAssignee('all')" id="filter-all-btn" class="text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer">Tümünü Göster</button>
-                </div>
-                <div id="team-filters" class="flex flex-wrap gap-2">
-                    <!-- JS ile dinamik dolacak -->
-                </div>
-            </div>
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div id="memberSelectWrapper">
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Adınız / Ekip Üyesi</label>
+          <select id="loginMemberSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          </select>
         </div>
 
-        <!-- İki Sütunlu Çalışma Alanı: Sol Taraf Checklist, Sağ Taraf Çalışma Sayfası (Workspace) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            <!-- SOL SÜTUN: Tasarım Kontrol Listesi (Checklist) -->
-            <div class="lg:col-span-5 flex flex-col gap-3">
-                <div class="flex items-center justify-between px-1">
-                    <h3 class="font-semibold text-sm text-zinc-200 flex items-center gap-2">
-                        <i data-lucide="check-square" class="w-4 h-4 text-zinc-400"></i>
-                        Tasarım Kontrol Listesi
-                    </h3>
-                    <div class="flex items-center gap-1 bg-[#121215] border border-zinc-800 p-1 rounded-xl text-xs">
-                        <button onclick="setStatusFilter('all')" id="tab-all" class="px-2.5 py-1 rounded-lg font-medium bg-zinc-800 text-white transition cursor-pointer">Tümü</button>
-                        <button onclick="setStatusFilter('pending')" id="tab-pending" class="px-2.5 py-1 rounded-lg font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer">Bekleyen</button>
-                        <button onclick="setStatusFilter('completed')" id="tab-completed" class="px-2.5 py-1 rounded-lg font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer">Biten</button>
-                    </div>
-                </div>
-
-                <!-- Bilgi Notu -->
-                <div class="bg-[#121215] border border-zinc-800/80 rounded-xl p-3 text-xs text-zinc-400 flex items-start gap-2.5">
-                    <i data-lucide="info" class="w-4 h-4 text-zinc-500 shrink-0 mt-0.5"></i>
-                    <p>Görevi <strong class="text-zinc-200">işaretlediğinizde</strong> sağda <strong class="text-zinc-200">Çalışma Sayfası</strong> açılır. Kartların solundaki renk şeridi sorumlu kişiye göre değişir.</p>
-                </div>
-
-                <!-- Checklist Öğeleri Konteyneri -->
-                <div id="checklist-container" class="flex flex-col gap-2.5">
-                    <!-- JS ile doldurulacak -->
-                </div>
-            </div>
-
-            <!-- SAĞ SÜTUN: Seçili Tasarım Çalışma Sayfası (Workspace) -->
-            <div class="lg:col-span-7 bg-[#121215] rounded-2xl border border-zinc-800/90 overflow-hidden min-h-[600px] flex flex-col" id="workspace-panel">
-                <!-- Boş Durum (Hiçbir görev seçili değilse) -->
-                <div id="workspace-empty" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-500 flex items-center justify-center mb-4">
-                        <i data-lucide="layout" class="w-7 h-7"></i>
-                    </div>
-                    <h4 class="text-base font-semibold text-zinc-200">Çalışma Sayfası Bekleniyor</h4>
-                    <p class="text-xs sm:text-sm text-zinc-500 max-w-md mt-1.5 leading-relaxed">
-                        Detayları görmek, yeni dosya versiyonu yüklemek, Canva önizlemesini açmak veya yorum bırakmak için sol listeden bir tasarım seçin.
-                    </p>
-                </div>
-
-                <!-- Aktif Çalışma Sayfası İçeriği (JS ile gösterilir) -->
-                <div id="workspace-content" class="hidden flex-col h-full">
-                    <!-- Üst Başlık ve Atama Alanı -->
-                    <div id="ws-header" class="p-5 sm:p-6 border-b border-zinc-800 bg-[#151519] transition-colors">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div class="flex items-center gap-2">
-                                <span id="ws-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800">Sosyal Medya</span>
-                                <span id="ws-deadline-badge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-400 border border-zinc-800 flex items-center gap-1.5">
-                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 10 Şubat
-                                </span>
-                            </div>
-                            
-                            <!-- Kişi Atama Seçici -->
-                            <div class="flex items-center gap-2 bg-zinc-900 px-3 py-1.5 rounded-xl border border-zinc-800">
-                                <span id="ws-assignee-dot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
-                                <span class="text-xs text-zinc-500">Sorumlu:</span>
-                                <select id="ws-assignee-select" onchange="changeTaskAssignee(this.value)" class="text-xs font-semibold text-zinc-100 bg-transparent focus:outline-none cursor-pointer">
-                                    <!-- JS ile dolacak -->
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                            <div>
-                                <h2 id="ws-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">Tasarım Başlığı</h2>
-                                <p id="ws-desc" class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">Tasarım açıklaması burada yer alacak.</p>
-                            </div>
-                            <button onclick="toggleCurrentTaskComplete()" id="ws-complete-btn" class="shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-                                <!-- JS ile dolacak -->
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Çalışma Sayfası Sekmeleri -->
-                    <div class="flex border-b border-zinc-800 px-5 bg-[#0f0f12] overflow-x-auto">
-                        <button onclick="switchWsTab('versions')" id="ws-tab-versions" class="ws-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-white text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-                            <i data-lucide="history" class="w-4 h-4"></i> Versiyonlar (<span id="ws-version-count">0</span>)
-                        </button>
-                        <button onclick="switchWsTab('canva')" id="ws-tab-canva" class="ws-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-                            <i data-lucide="monitor-play" class="w-4 h-4"></i> Canva Linki & Önizleme
-                        </button>
-                        <button onclick="switchWsTab('comments')" id="ws-tab-comments" class="ws-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-                            <i data-lucide="message-square" class="w-4 h-4"></i> Yorumlar (<span id="ws-comment-count">0</span>)
-                        </button>
-                    </div>
-
-                    <!-- SEKME 1: Versiyonlar ve Dosya Yükleme -->
-                    <div id="ws-pane-versions" class="p-5 sm:p-6 flex-1 flex flex-col gap-5">
-                        <!-- Yeni Versiyon Yükleme Formu -->
-                        <div class="bg-[#09090b] border border-dashed border-zinc-700 hover:border-zinc-500 rounded-2xl p-4 transition-colors">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center justify-center shrink-0">
-                                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xs sm:text-sm font-semibold text-zinc-100">Yeni Tasarım Versiyonu Yükle</h4>
-                                        <p class="text-[11px] text-zinc-500">Düzenleme yaptıkça v1.0, v2.0 olarak tüm geçmişi saklayın.</p>
-                                    </div>
-                                </div>
-                                <label class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 cursor-pointer transition">
-                                    <i data-lucide="file-plus" class="w-3.5 h-3.5 text-zinc-400"></i>
-                                    <span id="selected-file-label">Dosya Seç (PNG, JPG, PDF)</span>
-                                    <input type="file" id="version-file-input" class="hidden" accept="image/*,.pdf,.ai,.psd,.zip" onchange="handleFileSelect(event)">
-                                </label>
-                            </div>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="text" id="version-note-input" placeholder="Bu versiyonda neler değişti? (Örn: Tipografi güncellendi...)" class="flex-1 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900/90 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600">
-                                <button onclick="uploadNewVersion()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition cursor-pointer shrink-0">
-                                    Versiyonu Kaydet
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Yüklenen Versiyonların Listesi -->
-                        <div>
-                            <h5 class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-3">Versiyon Geçmişi</h5>
-                            <div id="versions-list" class="flex flex-col gap-3">
-                                <!-- JS ile doldurulacak -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SEKME 2: Canva Linki ve Canlı Önizleme -->
-                    <div id="ws-pane-canva" class="hidden p-5 sm:p-6 flex-1 flex-col gap-4">
-                        <div class="bg-[#09090b] border border-zinc-800 rounded-2xl p-4">
-                            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Canva Tasarım / Paylaşım Bağlantısı</label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="url" id="canva-url-input" placeholder="https://www.canva.com/design/..." class="flex-1 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-600">
-                                <button onclick="saveCanvaLink()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition cursor-pointer shrink-0">
-                                    Linki Kaydet & Önizle
-                                </button>
-                            </div>
-                            <p class="text-[11px] text-zinc-500 mt-2">
-                                Canva'da <em class="text-zinc-400">Paylaş &gt; Herkese açık görüntüleme bağlantısı</em> linkini yapıştırdığınızda tasarım aşağıda önizlenir.
-                            </p>
-                        </div>
-
-                        <!-- Önizleme Çerçevesi -->
-                        <div class="flex-1 flex flex-col">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-medium text-zinc-400">Canlı Canva Önizleme Penceresi</span>
-                                <a id="canva-external-link" href="#" target="_blank" class="hidden text-xs font-medium text-zinc-200 hover:underline flex items-center gap-1">
-                                    Canva'da Tam Ekran Aç <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
-                            <div id="canva-preview-box" class="w-full h-80 sm:h-96 rounded-2xl border border-zinc-800 bg-[#09090b] overflow-hidden flex flex-col items-center justify-center text-center p-6 relative">
-                                <!-- JS ile iframe veya placeholder gösterilecek -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- SEKME 3: Ekip Yorumları -->
-                    <div id="ws-pane-comments" class="hidden p-5 sm:p-6 flex-1 flex-col justify-between gap-4">
-                        <div id="comments-list" class="flex flex-col gap-3 max-h-80 overflow-y-auto pr-1">
-                            <!-- JS ile dolacak -->
-                        </div>
-
-                        <!-- Yorum Yazma Alanı -->
-                        <div class="pt-3 border-t border-zinc-800">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="text-xs text-zinc-500">Yorum Yapan:</span>
-                                <select id="comment-author-select" class="text-xs font-medium text-zinc-200 bg-zinc-900 px-2.5 py-1 rounded-lg border border-zinc-800 focus:outline-none">
-                                    <!-- Ekip üyeleri -->
-                                </select>
-                            </div>
-                            <div class="flex gap-2">
-                                <input type="text" id="comment-text-input" placeholder="Tasarım hakkında geri bildirim veya revize notu yazın..." class="flex-1 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-600" onkeypress="if(event.key==='Enter') addComment()">
-                                <button onclick="addComment()" class="px-4 py-2.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
-                                    <i data-lucide="send" class="w-3.5 h-3.5"></i> Gönder
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <label id="loginPasswordLabel" class="block text-xs font-medium text-zinc-400 mb-1.5">Kişisel Şifreniz</label>
+          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
         </div>
-    </main>
 
-    <!-- MODAL 1: Yeni Görev Ekleme Modalı -->
-    <div id="new-task-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-        <div class="bg-[#121215] rounded-2xl max-w-md w-full p-6 border border-zinc-800 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-bold text-white">Yeni Tasarım Görevi Ekle</h3>
-                <button onclick="closeNewTaskModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="flex flex-col gap-3.5">
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Tasarım Başlığı *</label>
-                    <input type="text" id="new-task-title" placeholder="Örn: Konuşmacı Duyuru Postu (Instagram)" class="w-full text-sm px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-600">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-400 mb-1">Kategori</label>
-                        <select id="new-task-category" class="w-full text-sm px-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-white focus:outline-none focus:border-zinc-600">
-                            <option value="Sosyal Medya">Sosyal Medya</option>
-                            <option value="Basılı Materyal">Basılı Materyal</option>
-                            <option value="Sahne & Mekan">Sahne & Mekan</option>
-                            <option value="Video & Reels">Video & Reels</option>
-                            <option value="Sponsorluk">Sponsorluk</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-400 mb-1">Teslim Tarihi</label>
-                        <input type="text" id="new-task-deadline" value="12 Şubat" class="w-full text-sm px-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-white focus:outline-none focus:border-zinc-600">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Sorumlu Kişi (Kart Kenar Şeridini Belirler)</label>
-                    <select id="new-task-assignee" class="w-full text-sm px-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-white focus:outline-none focus:border-zinc-600">
-                        <!-- JS ile doldurulacak -->
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1">Brief / Tasarım Detayları</label>
-                    <textarea id="new-task-desc" rows="3" placeholder="Ölçüler (1080x1350), kullanılacak slogan, logo yerleşimi vb..." class="w-full text-sm px-3.5 py-2 rounded-xl border border-zinc-800 bg-zinc-900 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-600"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 mt-2">
-                    <button onclick="closeNewTaskModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:bg-zinc-900 cursor-pointer">İptal</button>
-                    <button onclick="createNewTask()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 cursor-pointer">Panoya Ekle</button>
-                </div>
-            </div>
+        <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/30 border border-rose-900/50 px-3 py-2 rounded-lg"></p>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition cursor-pointer">
+          Panoya Giriş Yap
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] text-zinc-500">
+        <span>Varsayılan Root Şifresi: <code class="text-zinc-300 font-mono">admin2026</code></span>
+        <button type="button" onclick="openSheetsModal()" class="text-zinc-400 hover:text-zinc-200 underline">Sheets Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 4v-4m0 0h4m-4 0l4 4"/>
+          </svg>
         </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-zinc-100">Tanıtım & Tasarım Panosu</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-borderSubtle">Şubat Etkinliği</span>
+          </div>
+          <p class="text-xs text-zinc-500 hidden md:block">Türkiye Geneli Organizasyon • Ortak Çalışma Alanı</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Active User Pill -->
+        <div id="activeUserBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs">
+          <span id="activeUserDot" class="w-2 h-2 rounded-full bg-zinc-100"></span>
+          <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
+          <span id="activeUserRoleTag" class="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-mono">ADMIN</span>
+        </div>
+
+        <!-- Google Sheets Status Button -->
+        <button onclick="openSheetsModal()" id="sheetsStatusBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 transition cursor-pointer">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span class="hidden md:inline" id="syncLabel">Sheets & Kurulum</span>
+        </button>
+
+        <!-- New Task Button -->
+        <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Yeni Görev</span>
+        </button>
+
+        <!-- Logout -->
+        <button onclick="logoutUser()" title="Çıkış Yap" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROGRESS & TEAM FILTER BAR -->
+  <section class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+      <!-- Progress Card -->
+      <div class="lg:col-span-4 bg-surface border border-borderSubtle rounded-xl p-4 flex items-center justify-between gap-4">
+        <div class="space-y-1 flex-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-400 font-medium">Genel Tamamlanma</span>
+            <span class="font-mono font-semibold text-zinc-100" id="progressText">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-zinc-100 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="text-right pl-3 border-l border-borderSubtle">
+          <div class="text-lg font-bold text-zinc-100 font-mono" id="totalVersionsCount">0</div>
+          <div class="text-[11px] text-zinc-500">Dosya Sürümü</div>
+        </div>
+      </div>
+
+      <!-- Team Filter Pills -->
+      <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2" id="teamFilterContainer">
+          <!-- Populated by JS -->
+        </div>
+        <div id="adminTeamBtnWrapper">
+          <!-- Admin button populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT COLUMN: CHECKLIST -->
+    <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Tasarım Kontrol Listesi</h2>
+        <span class="text-[11px] text-zinc-500">Detay için görevi seçin</span>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="flex gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" oninput="renderChecklist()" placeholder="Tasarım ara..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
+        </div>
+        <select id="categoryFilter" onchange="renderChecklist()" class="px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-300 focus:outline-none focus:border-zinc-500">
+          <option value="ALL">Tüm Kategoriler</option>
+          <option value="Sosyal Medya">Sosyal Medya</option>
+          <option value="Baskı & Afiş">Baskı & Afiş</option>
+          <option value="Sahne & LED">Sahne & LED</option>
+          <option value="Sponsorluk">Sponsorluk</option>
+          <option value="Video & Motion">Video & Motion</option>
+        </select>
+      </div>
+
+      <!-- Checklist Container -->
+      <div id="checklistContainer" class="space-y-2 max-h-[calc(100vh-290px)] overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
     </div>
 
-    <!-- MODAL 2: Google Sheets & GitHub Pages Yayın Rehberi -->
-    <div id="sheets-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-        <div class="bg-[#121215] rounded-2xl max-w-2xl w-full p-6 border border-zinc-800 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700 text-white flex items-center justify-center">
-                        <i data-lucide="globe" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white">GitHub Pages & Google Sheets Kurulumu</h3>
-                        <p class="text-xs text-zinc-500">Sitenizi ücretsiz yayınlayın ve verileri Google Sheets'te tutun</p>
-                    </div>
-                </div>
-                <button onclick="closeSheetsModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+    <!-- RIGHT COLUMN: WORKSPACE DETAIL SHEET -->
+    <div class="lg:col-span-7 xl:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[620px] flex flex-col overflow-hidden" id="workspacePanel">
+      <!-- Populated by JS -->
+    </div>
+
+  </main>
+
+  <!-- NEW TASK MODAL -->
+  <div id="newTaskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+        <h3 class="text-base font-semibold text-zinc-100">Yeni Tasarım Görevi Ekle</h3>
+        <button onclick="closeNewTaskModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleCreateTask(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Tasarım / Çalışma Başlığı *</label>
+          <input type="text" id="newTaskTitle" required placeholder="Örn: Konuşmacı Duyuru Postu (Instagram)" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Kategori</label>
+            <select id="newTaskCategory" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+              <option value="Sosyal Medya">Sosyal Medya</option>
+              <option value="Baskı & Afiş">Baskı & Afiş</option>
+              <option value="Sahne & LED">Sahne & LED</option>
+              <option value="Sponsorluk">Sponsorluk</option>
+              <option value="Video & Motion">Video & Motion</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Sorumlu Kişi (Renk Ataması)</label>
+            <select id="newTaskAssignee" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Teslim Tarihi</label>
+            <input type="date" id="newTaskDueDate" value="2027-02-10" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Ölçü / Format Notu</label>
+            <input type="text" id="newTaskSpecs" placeholder="Örn: 1080x1350px, CMYK PDF" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Tasarım Detayları & Brief</label>
+          <textarea id="newTaskDesc" rows="3" placeholder="Metin içeriği, kullanılacak logolar ve tasarım beklentileri..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNewTaskModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 cursor-pointer">Çalışma Sayfası Oluştur</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN TEAM & PASSWORD MANAGEMENT MODAL -->
+  <div id="teamModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <div>
+          <h3 class="text-base font-semibold text-zinc-100">Ekip, Şifre & Root Yetki Yönetimi</h3>
+          <p class="text-xs text-zinc-500">Yalnızca Admin yetkisine sahip kullanıcılar kişi ve şifre düzenleyebilir</p>
+        </div>
+        <button onclick="closeTeamModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-xs text-zinc-300">
+        <!-- Root Password Update -->
+        <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-semibold text-zinc-100 block">Root Yönetici Şifresi</span>
+            <span class="text-[11px] text-zinc-500">Acil durum ve tam yönetici girişi için kullanılan ana şifre</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="rootPasswordEditInput" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 w-36 focus:outline-none">
+            <button type="button" onclick="updateRootPassword()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium transition cursor-pointer">Güncelle</button>
+          </div>
+        </div>
+
+        <!-- Add New Member Form -->
+        <form onsubmit="handleAddMember(event)" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+          <h4 class="font-semibold text-zinc-100">Yeni Ekip Üyesi Tanımla</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">Ad Soyad *</label>
+              <input type="text" id="newMemberName" required placeholder="Örn: Selin Demir" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">Görev / Unvan</label>
+              <input type="text" id="newMemberRole" placeholder="Örn: Sosyal Medya Tasarımcısı" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
+            </div>
+          </div>
 
-            <div class="flex flex-col gap-4 text-xs text-zinc-400">
-                <!-- GitHub Pages Adımı -->
-                <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-4">
-                    <h4 class="text-xs font-bold text-white mb-1.5 flex items-center gap-1.5">
-                        <i data-lucide="github" class="w-3.5 h-3.5"></i> 1. GitHub Pages ile Nasıl Yayınlanır?
-                    </h4>
-                    <ol class="list-decimal list-inside space-y-1 text-zinc-400 leading-relaxed">
-                        <li>GitHub'da yeni bir depo (Repository) oluşturun (Örn: <code class="text-zinc-200">subat-tasarim-panosu</code>).</li>
-                        <li>Bu sayfanın kodunu <code class="text-zinc-200">index.html</code> adıyla depoya yükleyin.</li>
-                        <li>Depoda <strong class="text-zinc-200">Settings &gt; Pages</strong> sekmesine girin, Branch olarak <code class="text-zinc-200">main</code> seçip kaydedin. Size özel <code class="text-zinc-200">kullaniciadi.github.io/subat-tasarim-panosu</code> linki 1 dakikada aktif olur.</li>
-                    </ol>
-                </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">Giriş Şifresi *</label>
+              <input type="text" id="newMemberPassword" required placeholder="Örn: selin2027" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-500 mb-1">Yetki Seviyesi</label>
+              <select id="newMemberIsAdmin" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
+                <option value="false">Standart Üye (Tasarım & Yorum)</option>
+                <option value="true">Admin (Kişi & Şifre Yönetimi Dahil)</option>
+              </select>
+            </div>
+          </div>
 
-                <!-- Google Sheets Bağlantısı -->
-                <div>
-                    <label class="block text-xs font-bold text-white mb-1.5">2. Google Apps Script Web App URL (Ortak Veritabanı)</label>
-                    <div class="flex gap-2">
-                        <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-900 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-600">
-                        <button onclick="saveAppsScriptUrl()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 cursor-pointer shrink-0">Bağlan</button>
-                    </div>
-                    <p class="text-[11px] text-zinc-500 mt-1">Ekip arkadaşlarınız GitHub linkine girdiğinde aynı görevleri görmesi için Google E-Tablo'dan aldığınız Web App URL'sini buraya yapıştırın.</p>
-                </div>
+          <div>
+            <label class="block text-[11px] text-zinc-500 mb-1.5">Checklist Şerit Rengi</label>
+            <div id="colorPalettePicker" class="flex flex-wrap items-center gap-2"></div>
+          </div>
 
-                <div class="border-t border-zinc-800 pt-3">
-                    <h4 class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Google E-Tablo &gt; Uzantılar &gt; Apps Script Kodu:</h4>
-                    <div class="relative">
-                        <pre id="apps-script-code" class="bg-[#09090b] border border-zinc-800 text-zinc-300 p-3 rounded-xl text-[11px] overflow-x-auto font-mono">function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = sheet.getRange("A1").getValue();
-  return ContentService.createTextOutput(data || "[]").setMimeType(ContentService.MimeType.JSON);
+          <div class="flex justify-end pt-1">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs transition cursor-pointer">
+              + Üyeyi Kaydet
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Members List -->
+        <div class="space-y-2">
+          <h4 class="font-semibold text-zinc-100">Kayıtlı Ekip Üyeleri (<span id="teamCountBadge">0</span>)</h4>
+          <div id="teamMembersListModal" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </div>
+        <div>
+          <h3 id="deleteModalTitle" class="text-base font-semibold text-zinc-100">Silme Onayı</h3>
+          <p id="deleteConfirmMessage" class="text-xs text-zinc-400 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-borderSubtle">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
+        <button type="button" onclick="confirmDeleteAction()" class="px-4 py-2 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE SHEETS & GITHUB PAGES SETUP MODAL -->
+  <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <div>
+          <h3 class="text-base font-semibold text-zinc-100">Google Sheets Veritabanı & GitHub Pages Yayını</h3>
+          <p class="text-xs text-zinc-500">Başlıkları manuel açmanıza gerek yoktur; sistem ilk kayıtta tüm sekmeleri otomatik oluşturur</p>
+        </div>
+        <button onclick="closeSheetsModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-xs text-zinc-300">
+        <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+          <label class="block font-semibold text-zinc-100">1. Google Apps Script Web App URL</label>
+          <div class="flex gap-2">
+            <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-zinc-100 font-mono text-xs focus:outline-none focus:border-zinc-500">
+            <button onclick="saveAppsScriptUrl()" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium cursor-pointer">Bağla</button>
+          </div>
+          <p class="text-zinc-500">Bağlantı kurulduğunda görevler, şifreler, versiyonlar ve yorumlar Google Sheets'e otomatik yedeklenir.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-zinc-100">2. Google Apps Script Kodu (Otomatik Sekme & Başlık Oluşturuculu)</span>
+            <button onclick="copyAppsScript()" class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] cursor-pointer">Kodu Kopyala</button>
+          </div>
+          <pre id="appsScriptCodeBlock" class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 font-mono text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
+  const rows = dataSheet.getDataRange().getValues();
+  let payload = null;
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i][0] === 'MAIN_BOARD') {
+      payload = JSON.parse(rows[i][1]);
+      break;
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data: payload }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
+
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  sheet.getRange("A1").setValue(e.postData.contents);
-  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const body = JSON.parse(e.postData.contents);
+  const now = new Date().toISOString();
+
+  // 1. Tam JSON yedeği
+  const dataSheet = getOrCreateSheet(ss, 'Panolar', ['Anahtar', 'JSON_Veri', 'Son_Guncelleme']);
+  const rows = dataSheet.getDataRange().getValues();
+  let updated = false;
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i][0] === 'MAIN_BOARD') {
+      dataSheet.getRange(i + 1, 2, 1, 2).setValues([[JSON.stringify(body), now]]);
+      updated = true;
+      break;
+    }
+  }
+  if (!updated) dataSheet.appendRow(['MAIN_BOARD', JSON.stringify(body), now]);
+
+  // 2. Okunabilir Gorevler Tablosu
+  const taskSheet = getOrCreateSheet(ss, 'Gorevler', ['ID', 'Baslik', 'Kategori', 'Durum', 'Atanan_Kisi_ID', 'Son_Tarih', 'Canva_Linki', 'Versiyon_Sayisi']);
+  if (taskSheet.getLastRow() > 1) taskSheet.getRange(2, 1, taskSheet.getLastRow() - 1, 8).clearContent();
+  if (body.tasks && body.tasks.length > 0) {
+    const taskRows = body.tasks.map(t => [t.id, t.title, t.category, t.completed ? 'Tamamlandi' : 'Devam Ediyor', t.assigneeId, t.dueDate, t.canvaUrl || '', (t.versions || []).length]);
+    taskSheet.getRange(2, 1, taskRows.length, 8).setValues(taskRows);
+  }
+
+  // 3. Okunabilir Ekip & Yetki Tablosu
+  const teamSheet = getOrCreateSheet(ss, 'Ekip', ['ID', 'Ad_Soyad', 'Rol', 'Yetki', 'Sifre', 'Renk_Kodu']);
+  if (teamSheet.getLastRow() > 1) teamSheet.getRange(2, 1, teamSheet.getLastRow() - 1, 6).clearContent();
+  if (body.teamMembers && body.teamMembers.length > 0) {
+    const teamRows = body.teamMembers.map(m => [m.id, m.name, m.role, m.isAdmin ? 'ADMIN' : 'UYE', m.password, m.color]);
+    teamSheet.getRange(2, 1, teamRows.length, 6).setValues(teamRows);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getOrCreateSheet(ss, name, headers) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+  }
+  return sheet;
 }</pre>
-                        <button onclick="copyScriptCode()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-medium cursor-pointer border border-zinc-700">Kopyala</button>
-                    </div>
-                </div>
-            </div>
         </div>
-    </div>
 
-    <!-- Dosya Önizleme Modalı -->
-    <div id="file-preview-modal" class="fixed inset-0 bg-black/90 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeFilePreview()">
-        <div class="bg-[#121215] rounded-2xl max-w-3xl w-full p-4 border border-zinc-800 shadow-2xl" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-3">
-                <h4 id="preview-modal-title" class="font-semibold text-zinc-200 text-sm">Dosya Önizleme</h4>
-                <button onclick="closeFilePreview()" class="p-1 rounded-lg hover:bg-zinc-800 text-zinc-400 cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div id="preview-modal-body" class="flex items-center justify-center bg-[#09090b] border border-zinc-800 rounded-xl overflow-hidden max-h-[70vh]">
-                <!-- Resim veya bilgi -->
-            </div>
+        <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-1.5">
+          <span class="font-semibold text-zinc-100 block">3. GitHub Pages ile Ücretsiz Yayınlama</span>
+          <ol class="list-decimal list-inside space-y-1 text-zinc-400">
+            <li>Bu sayfayı <code class="text-zinc-200">index.html</code> adıyla kaydedin ve yeni bir GitHub deposuna yükleyin.</li>
+            <li>Depoda <strong class="text-zinc-200">Settings &gt; Pages</strong> bölümüne girin ve Branch olarak <code class="text-zinc-200">main</code> seçip kaydedin.</li>
+            <li>Oluşan linki ekibinizle paylaşın; herkes kendi şifresiyle giriş yaparak çalışabilir.</li>
+          </ol>
         </div>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ==========================================
-        // 1. VERİ MODELİ VE MİNİMALİST KARANLIK RENK ŞERİTLERİ
-        // ==========================================
-        const TEAM_MEMBERS = [
-            {
-                id: 'ayse',
-                name: 'Ayşe Yılmaz',
-                role: 'Art Direktör',
-                avatar: 'AY',
-                leftAccent: 'border-l-rose-500',
-                dotColor: 'bg-rose-500',
-                pillText: 'text-rose-300'
-            },
-            {
-                id: 'mehmet',
-                name: 'Mehmet Kaya',
-                role: 'Sosyal Medya Tasarımcısı',
-                avatar: 'MK',
-                leftAccent: 'border-l-sky-400',
-                dotColor: 'bg-sky-400',
-                pillText: 'text-sky-300'
-            },
-            {
-                id: 'zeynep',
-                name: 'Zeynep Demir',
-                role: 'Basılı & Sahne Tasarımı',
-                avatar: 'ZD',
-                leftAccent: 'border-l-amber-400',
-                dotColor: 'bg-amber-400',
-                pillText: 'text-amber-300'
-            },
-            {
-                id: 'can',
-                name: 'Can Öztürk',
-                role: 'Motion & Video',
-                avatar: 'CÖ',
-                leftAccent: 'border-l-emerald-400',
-                dotColor: 'bg-emerald-400',
-                pillText: 'text-emerald-300'
-            },
-            {
-                id: 'unassigned',
-                name: 'Atanmadı',
-                role: 'Havuz',
-                avatar: '?',
-                leftAccent: 'border-l-zinc-600',
-                dotColor: 'bg-zinc-600',
-                pillText: 'text-zinc-400'
-            }
-        ];
+  <!-- LIGHTBOX PREVIEW MODAL -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 cursor-zoom-out">
+    <img id="lightboxImg" src="" alt="Önizleme" class="max-w-full max-h-[90vh] rounded-xl border border-zinc-800 shadow-2xl">
+  </div>
 
-        // Varsayılan Örnek Görevler (Türkiye Geneli Şubat Etkinliği)
-        const DEFAULT_TASKS = [
-            {
-                id: 'task-1',
-                title: 'Ana Etkinlik Lansman Afişi (Türkiye Geneli)',
-                category: 'Sosyal Medya',
-                deadline: '1 Şubat',
-                assigneeId: 'ayse',
-                completed: true,
-                description: '81 ilden katılımı vurgulayacak ana lansman görseli. Instagram Post (1080x1350) ve Story (1080x1920) formatlarında hazırlanacak.',
-                canvaUrl: 'https://www.canva.com/design/DAF_OrnekLansman/view',
-                versions: [
-                    {
-                        version: 'v1.0',
-                        fileName: 'subat_lansman_taslak_v1.png',
-                        note: 'İlk tipografi ve Türkiye haritası yerleşimi denemesi.',
-                        uploadedBy: 'Ayşe Yılmaz',
-                        date: '28 Oca, 14:20',
-                        previewUrl: 'https://placehold.co/800x500/18181b/e4e4e7?text=Subat+Etkinligi+Lansman+v1.0'
-                    },
-                    {
-                        version: 'v2.0 (Final)',
-                        fileName: 'subat_lansman_final_v2.png',
-                        note: 'Sponsor logoları alt banda eklendi, kontrast artırıldı.',
-                        uploadedBy: 'Ayşe Yılmaz',
-                        date: '30 Oca, 17:45',
-                        previewUrl: 'https://placehold.co/800x500/27272a/ffffff?text=Subat+Etkinligi+Lansman+FINAL+v2.0'
-                    }
-                ],
-                comments: [
-                    { author: 'Mehmet Kaya', text: 'v2 renk tonları harika olmuş, hikaye boyutunu da buradan türetiyorum.', time: '30 Oca, 18:05' },
-                    { author: 'Zeynep Demir', text: 'Logo boşlukları baskı standartlarına da tam uyuyor.', time: '31 Oca, 09:30' }
-                ]
-            },
-            {
-                id: 'task-2',
-                title: 'Konuşmacı Duyuru Şablonları (12 Konuşmacı)',
-                category: 'Sosyal Medya',
-                deadline: '4 Şubat',
-                assigneeId: 'mehmet',
-                completed: false,
-                description: 'Her konuşmacının fotoğrafı, ünvanı ve oturum saatinin kolayca değiştirilebileceği modüler Canva şablonu.',
-                canvaUrl: 'https://www.canva.com/design/DAF_KonusmaciSablon/view',
-                versions: [
-                    {
-                        version: 'v1.0',
-                        fileName: 'konusmaci_karti_sablon_v1.png',
-                        note: 'Yuvarlak çerçeve ve isimlik alanı oluşturuldu.',
-                        uploadedBy: 'Mehmet Kaya',
-                        date: '2 Şub, 11:15',
-                        previewUrl: 'https://placehold.co/800x500/18181b/d4d4d8?text=Konusmaci+Duyuru+Sablonu+v1.0'
-                    }
-                ],
-                comments: [
-                    { author: 'Ayşe Yılmaz', text: 'İsim puntolarını mobilde okunması için %15 büyütebilir miyiz?', time: '2 Şub, 13:10' }
-                ]
-            },
-            {
-                id: 'task-3',
-                title: 'Sahne Arkası LED Ekran & Roll-Up Tasarımları',
-                category: 'Sahne & Mekan',
-                deadline: '8 Şubat',
-                assigneeId: 'zeynep',
-                completed: false,
-                description: 'Ana sahne 6x3m LED ekran görseli ve fuaye alanı 85x200cm roll-up baskı dosyaları (CMYK, 300 DPI).',
-                canvaUrl: '',
-                versions: [],
-                comments: []
-            },
-            {
-                id: 'task-4',
-                title: 'Geri Sayım Reels & Teaser Videosu',
-                category: 'Video & Reels',
-                deadline: '10 Şubat',
-                assigneeId: 'can',
-                completed: false,
-                description: 'Geçen yılın görüntülerinden oluşan 20 saniyelik dinamik geri sayım videosu.',
-                canvaUrl: '',
-                versions: [],
-                comments: []
-            },
-            {
-                id: 'task-5',
-                title: 'Katılımcı Yaka Kartı & Sertifika Tasarımı',
-                category: 'Basılı Materyal',
-                deadline: '12 Şubat',
-                assigneeId: 'unassigned',
-                completed: false,
-                description: 'Konuşmacı, Ekip ve Katılımcı olmak üzere 3 farklı renk kodlu yaka kartı.',
-                canvaUrl: '',
-                versions: [],
-                comments: []
-            }
-        ];
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-xs font-medium shadow-xl">
+    <span id="toastMsg">Kaydedildi</span>
+  </div>
 
-        // Uygulama Durumu (State)
-        let tasks = [];
-        let selectedTaskId = null;
-        let filterAssignee = 'all';
-        let filterStatus = 'all';
-        let tempSelectedFile = null;
-        let appsScriptUrl = localStorage.getItem('subat_apps_script_url') || '';
+  <script>
+    const COLOR_PALETTE = [
+      { hex: '#e4e4e7', name: 'Gümüş Beyaz' },
+      { hex: '#60a5fa', name: 'Soğuk Mavi' },
+      { hex: '#34d399', name: 'Zümrüt' },
+      { hex: '#fbbf24', name: 'Kehribar' },
+      { hex: '#a78bfa', name: 'Soft Mor' },
+      { hex: '#f472b6', name: 'Gül Kurusu' },
+      { hex: '#38bdf8', name: 'Buz Mavisi' },
+      { hex: '#fb923c', name: 'Bakır' },
+      { hex: '#a3e635', name: 'Fıstık Yeşili' },
+      { hex: '#f87171', name: 'Mercan' }
+    ];
 
-        // ==========================================
-        // 2. BAŞLATMA VE VERİ SENKRONİZASYONU
-        // ==========================================
-        window.onload = async function() {
-            lucide.createIcons();
-            await loadTasks();
-            renderTeamFilters();
-            populateSelectDropdowns();
-            renderChecklist();
-            
-            if (tasks.length > 0) {
-                selectTask(tasks[0].id);
-            }
-            
-            if (appsScriptUrl) {
-                document.getElementById('apps-script-url').value = appsScriptUrl;
-                document.getElementById('sheets-status-text').textContent = 'Google Sheets Bağlı';
-                document.getElementById('sheets-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-            }
+    const DEFAULT_TEAM = [
+      { id: 'u1', name: 'Ayşe Yılmaz', role: 'Tasarım Lideri', color: '#e4e4e7', password: 'ayse123', isAdmin: true },
+      { id: 'u2', name: 'Mehmet Kaya', role: 'Sosyal Medya Tasarımı', color: '#60a5fa', password: 'mehmet123', isAdmin: false },
+      { id: 'u3', name: 'Zeynep Demir', role: 'Baskı & Kurumsal Kimlik', color: '#34d399', password: 'zeynep123', isAdmin: false },
+      { id: 'u4', name: 'Can Öztürk', role: 'Motion & Video', color: '#fbbf24', password: 'can123', isAdmin: false }
+    ];
+
+    const DEFAULT_TASKS = [
+      {
+        id: 't1',
+        title: 'Etkinlik Ana Key Visual & Afiş Tasarımı',
+        category: 'Baskı & Afiş',
+        assigneeId: 'u1',
+        completed: true,
+        dueDate: '2027-02-02',
+        specs: '50x70 cm & 70x100 cm • 300 DPI CMYK PDF',
+        description: 'Şubat ayında Türkiye genelinde düzenlenecek etkinliğin ana kimlik afişi. Sponsor logoları alt bantta tek renk beyaz yer alacak.',
+        canvaUrl: 'https://www.canva.com/design/DAFr123456/view',
+        versions: [
+          {
+            id: 'v1',
+            versionTag: 'v1.0',
+            fileName: 'ana-afis-taslak-v1.png',
+            fileType: 'image/png',
+            uploadedAt: '12 Oca 14:20',
+            uploadedBy: 'Ayşe Yılmaz (Tasarım Lideri)',
+            note: 'İlk tipografi ve koyu zemin denemesi yüklendi.',
+            previewData: createPlaceholderSVG('#18181b', '#e4e4e7', 'ŞUBAT ETKİNLİĞİ v1.0', 'ANA KEY VISUAL TASLAK')
+          },
+          {
+            id: 'v2',
+            versionTag: 'v2.0 (Final)',
+            fileName: 'ana-afis-final-v2.png',
+            fileType: 'image/png',
+            uploadedAt: '15 Oca 18:45',
+            uploadedBy: 'Ayşe Yılmaz (Tasarım Lideri)',
+            note: 'Tarih bilgisi büyütüldü ve kontrast artırıldı.',
+            previewData: createPlaceholderSVG('#09090b', '#fafafa', 'ŞUBAT ETKİNLİĞİ v2.0', 'TÜRKİYE GENELİ • FİNAL')
+          }
+        ],
+        comments: [
+          { id: 'c1', author: 'Mehmet Kaya', role: 'Sosyal Medya Tasarımı', time: '14 Oca 11:10', text: 'v2 versiyonundaki tipografi sosyal medya uyarlamaları için çok daha okunaklı olmuş.' }
+        ]
+      },
+      {
+        id: 't2',
+        title: 'Instagram Duyuru & Geri Sayım Serisi (9 Post)',
+        category: 'Sosyal Medya',
+        assigneeId: 'u2',
+        completed: false,
+        dueDate: '2027-02-05',
+        specs: '1080x1350 px (4:5 Dikey) • PNG',
+        description: 'Etkinliğe son 10 gün kala paylaşılacak şehir bazlı duyuru kartları ve geri sayım şablonları.',
+        canvaUrl: '',
+        versions: [
+          {
+            id: 'v201',
+            versionTag: 'v1.0',
+            fileName: 'ig-geri-sayim-sablon.png',
+            fileType: 'image/png',
+            uploadedAt: '16 Oca 09:30',
+            uploadedBy: 'Mehmet Kaya (Sosyal Medya Tasarımı)',
+            note: '3 günlük geri sayım şablonu hazırlandı.',
+            previewData: createPlaceholderSVG('#121215', '#60a5fa', 'SON 3 GÜN • 1080x1350', 'SOSYAL MEDYA SERİSİ')
+          }
+        ],
+        comments: []
+      },
+      {
+        id: 't3',
+        title: 'Yaka Kartı, Sertifika & Roll-Up Baskı Dosyaları',
+        category: 'Baskı & Afiş',
+        assigneeId: 'u3',
+        completed: false,
+        dueDate: '2027-02-08',
+        specs: '85x200 cm Roll-up • 9x12 cm Yaka Kartı',
+        description: 'Katılımcı, konuşmacı ve görevli yaka kartı varyasyonları ile salon girişi roll-up tasarımları.',
+        canvaUrl: '',
+        versions: [],
+        comments: []
+      },
+      {
+        id: 't4',
+        title: 'Sahne Arkası LED Ekran & Açılış Teaser Videosu',
+        category: 'Sahne & LED',
+        assigneeId: 'u4',
+        completed: false,
+        dueDate: '2027-02-12',
+        specs: '3840x1080 px (16:4.5 Geniş Ekran) • MP4 / PNG',
+        description: 'Açılış konuşması sırasında sahne arkasında dönecek minimalist hareketli arka plan.',
+        canvaUrl: '',
+        versions: [],
+        comments: []
+      }
+    ];
+
+    function createPlaceholderSVG(bg, accent, title, subtitle) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <rect width="800" height="450" fill="${bg}"/>
+        <rect x="28" y="28" width="744" height="394" rx="14" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="1.5"/>
+        <text x="400" y="210" font-family="sans-serif" font-size="30" font-weight="bold" fill="#fafafa" text-anchor="middle">${title}</text>
+        <text x="400" y="250" font-family="monospace" font-size="15" fill="${accent}" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    let state = {
+      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v3')) || DEFAULT_TEAM,
+      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v3')) || DEFAULT_TASKS,
+      rootPassword: localStorage.getItem('etkinlik_root_pw_v3') || 'admin2026',
+      currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
+      selectedTaskId: 't1',
+      filterAssignee: 'ALL',
+      activeTab: 'versions',
+      appsScriptUrl: localStorage.getItem('etkinlik_sheets_url') || '',
+      selectedNewColor: COLOR_PALETTE[0].hex,
+      loginMode: 'member'
+    };
+
+    let pendingDelete = null;
+
+    function getMember(id) {
+      return state.teamMembers.find(m => m.id === id) || { id: 'none', name: 'Atanmamış', role: 'Genel', color: '#52525b', isAdmin: false };
+    }
+
+    function isCurrentUserAdmin() {
+      return state.currentUser && state.currentUser.isAdmin === true;
+    }
+
+    function saveState(syncRemote = true) {
+      try {
+        localStorage.setItem('etkinlik_tasks_v3', JSON.stringify(state.tasks));
+        localStorage.setItem('etkinlik_team_v3', JSON.stringify(state.teamMembers));
+        localStorage.setItem('etkinlik_root_pw_v3', state.rootPassword);
+      } catch (e) {
+        showToast('Depolama sınırı doldu. Küçük boyutlu dosya yükleyin.');
+      }
+      renderAll();
+      if (syncRemote && state.appsScriptUrl) {
+        syncToGoogleSheets();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // AUTHENTICATION LOGIC
+    function renderLoginScreen() {
+      const overlay = document.getElementById('loginOverlay');
+      if (state.currentUser) {
+        overlay.classList.add('hidden');
+        document.getElementById('activeUserName').textContent = state.currentUser.name;
+        document.getElementById('activeUserDot').style.backgroundColor = state.currentUser.color || '#fafafa';
+        document.getElementById('activeUserRoleTag').textContent = state.currentUser.isAdmin ? 'ADMIN' : 'ÜYE';
+        return;
+      }
+
+      overlay.classList.remove('hidden');
+      const select = document.getElementById('loginMemberSelect');
+      select.innerHTML = state.teamMembers.map(m =>
+        `<option value="${m.id}">${m.name} (${m.role})</option>`
+      ).join('');
+    }
+
+    function setLoginMode(mode) {
+      state.loginMode = mode;
+      const memberWrapper = document.getElementById('memberSelectWrapper');
+      const pwLabel = document.getElementById('loginPasswordLabel');
+      const tabMember = document.getElementById('tabMemberLogin');
+      const tabRoot = document.getElementById('tabRootLogin');
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      document.getElementById('loginPasswordInput').value = '';
+
+      if (mode === 'root') {
+        memberWrapper.classList.add('hidden');
+        pwLabel.textContent = 'Root Yönetici Şifresi';
+        tabRoot.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition';
+        tabMember.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition';
+      } else {
+        memberWrapper.classList.remove('hidden');
+        pwLabel.textContent = 'Kişisel Şifreniz';
+        tabMember.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition';
+        tabRoot.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const pw = document.getElementById('loginPasswordInput').value.trim();
+      const errEl = document.getElementById('loginErrorMsg');
+
+      if (state.loginMode === 'root') {
+        if (pw === state.rootPassword) {
+          state.currentUser = {
+            id: 'root',
+            name: 'Root Admin',
+            role: 'Sistem Yöneticisi',
+            color: '#fafafa',
+            isAdmin: true
+          };
+          sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+          errEl.classList.add('hidden');
+          renderAll();
+          showToast('Root Admin olarak giriş yapıldı');
+        } else {
+          errEl.textContent = 'Hatalı Root şifresi girdiniz.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const memberId = document.getElementById('loginMemberSelect').value;
+      const member = state.teamMembers.find(m => m.id === memberId);
+      if (member && member.password === pw) {
+        state.currentUser = {
+          id: member.id,
+          name: member.name,
+          role: member.role,
+          color: member.color,
+          isAdmin: !!member.isAdmin
         };
+        sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+        errEl.classList.add('hidden');
+        renderAll();
+        showToast(`Hoş geldin, ${member.name}`);
+      } else {
+        errEl.textContent = 'Seçili kullanıcı için şifre hatalı.';
+        errEl.classList.remove('hidden');
+      }
+    }
 
-        async function loadTasks() {
-            if (appsScriptUrl) {
-                try {
-                    document.getElementById('sheets-status-text').textContent = 'Yükleniyor...';
-                    const res = await fetch(appsScriptUrl);
-                    const data = await res.json();
-                    if (Array.isArray(data) && data.length > 0) {
-                        tasks = data;
-                        localStorage.setItem('subat_event_tasks', JSON.stringify(tasks));
-                        document.getElementById('sheets-status-text').textContent = 'Sheets Senkronize';
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('Google Sheets okuma hatası, yerel yedeğe geçiliyor:', err);
-                    document.getElementById('sheets-status-text').textContent = 'Yerel Mod';
-                }
-            }
+    function logoutUser() {
+      state.currentUser = null;
+      sessionStorage.removeItem('etkinlik_session_user');
+      document.getElementById('loginPasswordInput').value = '';
+      renderAll();
+    }
 
-            const saved = localStorage.getItem('subat_event_tasks');
-            if (saved) {
-                tasks = JSON.parse(saved);
-            } else {
-                tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-                saveTasks();
-            }
-        }
+    // RENDER ALL
+    function renderAll() {
+      renderLoginScreen();
+      renderStats();
+      renderTeamFilter();
+      renderChecklist();
+      renderWorkspace();
+      updateSyncStatusUI();
+    }
 
-        async function saveTasks() {
-            try {
-                localStorage.setItem('subat_event_tasks', JSON.stringify(tasks));
-            } catch (e) {
-                console.warn('Yerel depolama limiti aşıldı:', e);
-            }
-            updateProgressStats();
+    function renderStats() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.completed).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('progressText').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
 
-            if (appsScriptUrl) {
-                try {
-                    document.getElementById('sheets-status-text').textContent = 'Kaydediliyor...';
-                    await fetch(appsScriptUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(tasks)
-                    });
-                    setTimeout(() => {
-                        document.getElementById('sheets-status-text').textContent = 'Sheets Güncel';
-                    }, 600);
-                } catch (err) {
-                    console.error('Sheets kayıt hatası:', err);
-                }
-            }
-        }
+      const totalVersions = state.tasks.reduce((acc, t) => acc + (t.versions ? t.versions.length : 0), 0);
+      document.getElementById('totalVersionsCount').textContent = totalVersions;
+    }
 
-        // ==========================================
-        // 3. ARAYÜZ RENDER FONKSİYONLARI
-        // ==========================================
-        function getMember(id) {
-            return TEAM_MEMBERS.find(m => m.id === id) || TEAM_MEMBERS[TEAM_MEMBERS.length - 1];
-        }
+    function renderTeamFilter() {
+      const container = document.getElementById('teamFilterContainer');
+      const allActive = state.filterAssignee === 'ALL';
+      let html = `
+        <button onclick="setAssigneeFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${allActive ? 'bg-zinc-100 text-zinc-950' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border border-borderSubtle'}">
+          Tümü (${state.tasks.length})
+        </button>
+      `;
 
-        function renderTeamFilters() {
-            const container = document.getElementById('team-filters');
-            container.innerHTML = TEAM_MEMBERS.map(member => {
-                const isSelected = filterAssignee === member.id;
-                const activeStyle = isSelected ? 'border-white bg-zinc-800 text-white' : 'border-zinc-800 bg-[#09090b] text-zinc-300 hover:border-zinc-700';
-                return `
-                    <button onclick="filterByAssignee('${member.id}')" 
-                        class="flex items-center gap-2 px-3 py-1.5 rounded-xl border ${activeStyle} text-xs font-medium transition cursor-pointer">
-                        <span class="w-2 h-2 rounded-full ${member.dotColor}"></span>
-                        <span>${member.name}</span>
-                        <span class="text-[10px] text-zinc-500 hidden sm:inline">(${member.role.split(' ')[0]})</span>
+      state.teamMembers.forEach(m => {
+        const count = state.tasks.filter(t => t.assigneeId === m.id).length;
+        const active = state.filterAssignee === m.id;
+        html += `
+          <button onclick="setAssigneeFilter('${m.id}')"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800 text-zinc-100 border-zinc-600' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border-borderSubtle'}">
+            <span class="w-2 h-2 rounded-full" style="background-color: ${m.color}"></span>
+            <span>${m.name.split(' ')[0]}</span>
+            <span class="opacity-60 font-mono text-[11px]">${count}</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+
+      // Show Admin Management Button ONLY if current user is Admin
+      const adminWrapper = document.getElementById('adminTeamBtnWrapper');
+      if (isCurrentUserAdmin()) {
+        adminWrapper.innerHTML = `
+          <button onclick="openTeamModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span>Ekip & Şifre Yönet</span>
+          </button>
+        `;
+      } else {
+        adminWrapper.innerHTML = `<span class="text-[11px] text-zinc-600 px-2">Üye Görünümü</span>`;
+      }
+    }
+
+    function setAssigneeFilter(id) {
+      state.filterAssignee = id;
+      renderTeamFilter();
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+
+      const filtered = state.tasks.filter(t => {
+        const matchesAssignee = state.filterAssignee === 'ALL' || t.assigneeId === state.filterAssignee;
+        const matchesCat = cat === 'ALL' || t.category === cat;
+        const matchesQuery = t.title.toLowerCase().includes(query) || t.category.toLowerCase().includes(query);
+        return matchesAssignee && matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-xl border border-dashed border-borderSubtle text-zinc-500 text-xs">
+            Bu filtreye uygun tasarım görevi bulunamadı.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(task => {
+        const member = getMember(task.assigneeId);
+        const isSelected = task.id === state.selectedTaskId;
+        const vCount = task.versions ? task.versions.length : 0;
+        const cCount = task.comments ? task.comments.length : 0;
+
+        return `
+          <div onclick="selectTask('${task.id}')"
+            style="border-left: 3px solid ${member.color};"
+            class="group relative rounded-xl p-3.5 transition-all cursor-pointer border ${isSelected ? 'bg-zinc-900/90 border-zinc-600' : 'bg-surface hover:bg-surfaceHover border-borderSubtle'}">
+            <div class="flex items-start gap-3">
+              <input type="checkbox"
+                ${task.completed ? 'checked' : ''}
+                onclick="toggleTaskComplete(event, '${task.id}')"
+                class="custom-checkbox mt-0.5 shrink-0"
+                title="Tamamlandı olarak işaretle ve çalışma sayfasını aç">
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-obsidian text-zinc-400 border border-borderSubtle">
+                    ${task.category}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-mono text-zinc-500">${task.dueDate || ''}</span>
+                    <button type="button" onclick="deleteTask(event, '${task.id}')" title="Görevi Sil"
+                      class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded hover:bg-rose-950/70 text-zinc-500 hover:text-rose-400 transition cursor-pointer">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
-                `;
-            }).join('');
-        }
-
-        function populateSelectDropdowns() {
-            const optionsHtml = TEAM_MEMBERS.map(m => `<option value="${m.id}" class="bg-zinc-900 text-white">${m.name} (${m.role})</option>`).join('');
-            document.getElementById('ws-assignee-select').innerHTML = optionsHtml;
-            document.getElementById('new-task-assignee').innerHTML = optionsHtml;
-
-            const authorOptions = TEAM_MEMBERS.filter(m => m.id !== 'unassigned')
-                .map(m => `<option value="${m.name}" class="bg-zinc-900 text-white">${m.name}</option>`).join('');
-            document.getElementById('comment-author-select').innerHTML = authorOptions;
-        }
-
-        function updateProgressStats() {
-            const total = tasks.length;
-            const completed = tasks.filter(t => t.completed).length;
-            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-
-            document.getElementById('progress-text').textContent = `%${percent} Tamamlandı`;
-            document.getElementById('task-count-badge').textContent = `${completed} / ${total} Tasarım`;
-            document.getElementById('progress-bar').style.width = `${percent}%`;
-        }
-
-        function renderChecklist() {
-            updateProgressStats();
-            const container = document.getElementById('checklist-container');
-
-            const filtered = tasks.filter(task => {
-                const matchAssignee = filterAssignee === 'all' || task.assigneeId === filterAssignee;
-                const matchStatus = filterStatus === 'all' || 
-                    (filterStatus === 'completed' && task.completed) || 
-                    (filterStatus === 'pending' && !task.completed);
-                return matchAssignee && matchStatus;
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-[#121215] rounded-2xl border border-zinc-800 p-8 text-center text-zinc-500 text-xs">
-                        Bu filtreye uygun tasarım görevi bulunamadı.
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filtered.map(task => {
-                const member = getMember(task.assigneeId);
-                const isSelected = task.id === selectedTaskId;
-                const selectedStyle = isSelected ? 'bg-[#18181c] border-zinc-600' : 'bg-[#121215] border-zinc-800/90 hover:border-zinc-700';
-                
-                return `
-                    <div onclick="selectTask('${task.id}')" 
-                        class="group relative rounded-2xl border border-l-4 ${member.leftAccent} ${selectedStyle} p-4 transition-all cursor-pointer">
-                        <div class="flex items-start gap-3">
-                            <!-- İşaretleme Kutusu (Checkbox) -->
-                            <button onclick="event.stopPropagation(); handleChecklistCheck('${task.id}')" 
-                                title="İşaretle ve Çalışma Sayfasını Aç"
-                                class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${task.completed ? 'bg-white border-white text-zinc-950' : 'bg-zinc-900 border-zinc-700 hover:border-zinc-400'}">
-                                ${task.completed ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
-                            </button>
-
-                            <!-- Görev Bilgileri -->
-                            <div class="flex-1 min-w-0">
-                                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-400 border border-zinc-800">
-                                        ${task.category}
-                                    </span>
-                                    <span class="text-[11px] text-zinc-500 flex items-center gap-1">
-                                        <i data-lucide="clock" class="w-3 h-3"></i> ${task.deadline}
-                                    </span>
-                                </div>
-
-                                <h4 class="font-semibold text-sm text-zinc-100 leading-snug ${task.completed ? 'line-through text-zinc-500' : ''}">
-                                    ${task.title}
-                                </h4>
-
-                                <!-- Alt Meta Bilgiler -->
-                                <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-zinc-800/80">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-2 h-2 rounded-full ${member.dotColor}"></span>
-                                        <span class="text-xs font-medium ${member.pillText}">${member.name}</span>
-                                    </div>
-
-                                    <div class="flex items-center gap-2.5 text-[11px] text-zinc-500">
-                                        ${task.canvaUrl ? '<span class="text-zinc-300 font-medium flex items-center gap-1" title="Canva Linki Ekli"><i data-lucide="link" class="w-3 h-3"></i> Canva</span>' : ''}
-                                        <span class="flex items-center gap-1" title="Yüklenen Versiyonlar">
-                                            <i data-lucide="layers" class="w-3 h-3"></i> ${task.versions.length}
-                                        </span>
-                                        <span class="flex items-center gap-1" title="Yorumlar">
-                                            <i data-lucide="message-circle" class="w-3 h-3"></i> ${task.comments.length}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // ==========================================
-        // 4. ÇALIŞMA SAYFASI (WORKSPACE) İŞLEMLERİ
-        // ==========================================
-        function handleChecklistCheck(taskId) {
-            const task = tasks.find(t => t.id === taskId);
-            if (!task) return;
-
-            task.completed = !task.completed;
-            saveTasks();
-            renderChecklist();
-            selectTask(taskId);
-            
-            if (task.completed) {
-                showToast(`"${task.title}" tamamlandı olarak işaretlendi.`);
-            }
-        }
-
-        function selectTask(taskId) {
-            selectedTaskId = taskId;
-            const task = tasks.find(t => t.id === taskId);
-            if (!task) return;
-
-            renderChecklist();
-
-            document.getElementById('workspace-empty').classList.add('hidden');
-            const wsContent = document.getElementById('workspace-content');
-            wsContent.classList.remove('hidden');
-            wsContent.classList.add('flex');
-
-            const member = getMember(task.assigneeId);
-
-            // Üst Başlık Sol Şerit Rengini Atanan Kişiye Göre Güncelle
-            const wsHeader = document.getElementById('ws-header');
-            wsHeader.className = `p-5 sm:p-6 border-b border-zinc-800 border-l-4 ${member.leftAccent} bg-[#151519] transition-colors`;
-
-            document.getElementById('ws-assignee-dot').className = `w-2 h-2 rounded-full ${member.dotColor}`;
-            document.getElementById('ws-category-badge').textContent = task.category;
-            document.getElementById('ws-deadline-badge').innerHTML = `<i data-lucide="calendar" class="w-3.5 h-3.5"></i> Son Tarih: ${task.deadline}`;
-            document.getElementById('ws-assignee-select').value = task.assigneeId;
-            document.getElementById('ws-title').textContent = task.title;
-            document.getElementById('ws-desc').textContent = task.description || 'Açıklama girilmemiş.';
-
-            // Tamamlandı Butonu Durumu
-            const completeBtn = document.getElementById('ws-complete-btn');
-            if (task.completed) {
-                completeBtn.className = 'shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition cursor-pointer';
-                completeBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Tamamlandı`;
-            } else {
-                completeBtn.className = 'shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 transition cursor-pointer';
-                completeBtn.innerHTML = `<i data-lucide="circle" class="w-3.5 h-3.5"></i> Tamamlandı İşaretle`;
-            }
-
-            // Sayaçlar
-            document.getElementById('ws-version-count').textContent = task.versions.length;
-            document.getElementById('ws-comment-count').textContent = task.comments.length;
-
-            // Alt Panelleri Doldur
-            renderVersionsList(task);
-            renderCanvaPane(task);
-            renderCommentsList(task);
-
-            lucide.createIcons();
-        }
-
-        function changeTaskAssignee(newAssigneeId) {
-            const task = tasks.find(t => t.id === selectedTaskId);
-            if (!task) return;
-
-            task.assigneeId = newAssigneeId;
-            const member = getMember(newAssigneeId);
-            saveTasks();
-            renderChecklist();
-            selectTask(task.id);
-            showToast(`Görev "${member.name}" kişisine atandı.`);
-        }
-
-        function toggleCurrentTaskComplete() {
-            if (!selectedTaskId) return;
-            handleChecklistCheck(selectedTaskId);
-        }
-
-        function switchWsTab(tabName) {
-            const tabs = ['versions', 'canva', 'comments'];
-            tabs.forEach(t => {
-                const btn = document.getElementById(`ws-tab-${t}`);
-                const pane = document.getElementById(`ws-pane-${t}`);
-                if (t === tabName) {
-                    btn.className = 'ws-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-white text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
-                    pane.classList.remove('hidden');
-                    pane.classList.add('flex');
-                } else {
-                    btn.className = 'ws-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-500 hover:text-zinc-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
-                    pane.classList.add('hidden');
-                    pane.classList.remove('flex');
-                }
-            });
-        }
-
-        // ==========================================
-        // 5. VERSİYON YÖNETİMİ VE DOSYA YÜKLEME
-        // ==========================================
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                tempSelectedFile = {
-                    name: file.name,
-                    type: file.type,
-                    url: e.target.result
-                };
-                document.getElementById('selected-file-label').textContent = file.name;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function uploadNewVersion() {
-            const task = tasks.find(t => t.id === selectedTaskId);
-            if (!task) return;
-
-            const noteInput = document.getElementById('version-note-input');
-            const note = noteInput.value.trim();
-
-            if (!tempSelectedFile && !note) {
-                showToast('Lütfen bir dosya seçin veya versiyon notu yazın.', 'warning');
-                return;
-            }
-
-            const nextVerNum = task.versions.length + 1;
-            const member = getMember(task.assigneeId);
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-
-            const newVersion = {
-                version: `v${nextVerNum}.0`,
-                fileName: tempSelectedFile ? tempSelectedFile.name : `revizyon_dosyasi_v${nextVerNum}.png`,
-                note: note || 'Yeni tasarım düzenlemesi yüklendi.',
-                uploadedBy: member.id !== 'unassigned' ? member.name : 'Tasarım Ekibi',
-                date: `Bugün, ${timeStr}`,
-                previewUrl: tempSelectedFile ? tempSelectedFile.url : `https://placehold.co/800x500/18181b/e4e4e7?text=${encodeURIComponent(task.title)}+v${nextVerNum}.0`
-            };
-
-            task.versions.unshift(newVersion);
-            saveTasks();
-
-            tempSelectedFile = null;
-            noteInput.value = '';
-            document.getElementById('version-file-input').value = '';
-            document.getElementById('selected-file-label').textContent = 'Dosya Seç (PNG, JPG, PDF)';
-
-            selectTask(task.id);
-            showToast(`${newVersion.version} başarıyla versiyon geçmişine eklendi.`);
-        }
-
-        function renderVersionsList(task) {
-            const list = document.getElementById('versions-list');
-            if (task.versions.length === 0) {
-                list.innerHTML = `
-                    <div class="text-center py-8 bg-[#09090b] rounded-2xl border border-zinc-800/80 text-xs text-zinc-500">
-                        Henüz bu tasarım için bir dosya versiyonu yüklenmemiş. Yukarıdan ilk versiyonu (v1.0) yükleyebilirsiniz.
-                    </div>
-                `;
-                return;
-            }
-
-            list.innerHTML = task.versions.map((ver, index) => {
-                const isLatest = index === 0;
-                return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border ${isLatest ? 'border-zinc-700 bg-[#18181c]' : 'border-zinc-800 bg-[#09090b]'}">
-                        <div class="flex items-start gap-3">
-                            <!-- Küçük Önizleme Görseli -->
-                            <div onclick="openFilePreview('${ver.previewUrl}', '${ver.fileName} (${ver.version})')" 
-                                class="w-14 h-14 rounded-xl bg-zinc-900 overflow-hidden shrink-0 border border-zinc-800 cursor-pointer group relative">
-                                <img src="${ver.previewUrl}" onerror="this.src='https://placehold.co/200x200/18181b/71717a?text=Dosya'" alt="${ver.fileName}" class="w-full h-full object-cover group-hover:scale-105 transition">
-                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition">
-                                    <i data-lucide="eye" class="w-4 h-4"></i>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isLatest ? 'bg-white text-zinc-950' : 'bg-zinc-800 text-zinc-300'}">
-                                        ${ver.version}
-                                    </span>
-                                    <span class="text-xs font-medium text-zinc-200 truncate max-w-[180px] sm:max-w-xs">${ver.fileName}</span>
-                                    ${isLatest ? '<span class="text-[10px] font-medium text-zinc-300 bg-zinc-800 border border-zinc-700 px-1.5 py-0.5 rounded">Güncel</span>' : ''}
-                                </div>
-                                <p class="text-xs text-zinc-400 mt-1">${ver.note}</p>
-                                <span class="text-[11px] text-zinc-500 mt-1 block">${ver.uploadedBy} • ${ver.date}</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 self-end sm:self-center">
-                            <button onclick="openFilePreview('${ver.previewUrl}', '${ver.fileName} (${ver.version})')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white transition cursor-pointer flex items-center gap-1.5">
-                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> İncele
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ==========================================
-        // 6. CANVA LİNKİ VE CANLI ÖNİZLEME
-        // ==========================================
-        function saveCanvaLink() {
-            const task = tasks.find(t => t.id === selectedTaskId);
-            if (!task) return;
-
-            const url = document.getElementById('canva-url-input').value.trim();
-            task.canvaUrl = url;
-            saveTasks();
-            renderChecklist();
-            renderCanvaPane(task);
-            showToast('Canva bağlantısı kaydedildi ve önizleme güncellendi.');
-        }
-
-        function renderCanvaPane(task) {
-            const input = document.getElementById('canva-url-input');
-            const extLink = document.getElementById('canva-external-link');
-            const previewBox = document.getElementById('canva-preview-box');
-
-            input.value = task.canvaUrl || '';
-
-            if (!task.canvaUrl) {
-                extLink.classList.add('hidden');
-                previewBox.innerHTML = `
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-400 flex items-center justify-center mb-3">
-                        <i data-lucide="layout-template" class="w-5 h-5"></i>
-                    </div>
-                    <h5 class="text-sm font-semibold text-zinc-200">Henüz Canva Linki Eklenmemiş</h5>
-                    <p class="text-xs text-zinc-500 max-w-sm mt-1">
-                        Yukarıdaki kutuya Canva tasarım linkini yapıştırdığınızda ekip arkadaşlarınız doğrudan bu alandan tasarımı inceleyebilir.
-                    </p>
-                `;
-                return;
-            }
-
-            extLink.href = task.canvaUrl;
-            extLink.classList.remove('hidden');
-
-            let embedUrl = task.canvaUrl;
-            if (embedUrl.includes('canva.com/design/') && !embedUrl.includes('?embed')) {
-                embedUrl = embedUrl.split('?')[0].replace(/\/edit$/, '/view') + '?embed';
-            }
-
-            previewBox.innerHTML = `
-                <iframe src="${embedUrl}" class="w-full h-full border-0 rounded-xl bg-zinc-950" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
-                <div class="absolute bottom-3 right-3 bg-black/85 backdrop-blur-xs border border-zinc-800 text-zinc-300 text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-2">
-                    <span>Önizleme görünmüyorsa Canva paylaşım iznini "Herkese Açık" yapın.</span>
-                    <a href="${task.canvaUrl}" target="_blank" class="underline font-semibold text-white">Yeni Sekmede Aç</a>
+                  </div>
                 </div>
-            `;
-        }
 
-        // ==========================================
-        // 7. YORUM SİSTEMİ
-        // ==========================================
-        function addComment() {
-            const task = tasks.find(t => t.id === selectedTaskId);
-            if (!task) return;
+                <h3 class="text-sm font-medium leading-snug ${task.completed ? 'line-through text-zinc-500' : 'text-zinc-100'}">
+                  ${escapeHtml(task.title)}
+                </h3>
 
-            const textInput = document.getElementById('comment-text-input');
-            const author = document.getElementById('comment-author-select').value;
-            const text = textInput.value.trim();
+                <div class="mt-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${member.color}"></span>
+                    <span class="text-xs text-zinc-400">${member.name}</span>
+                  </div>
 
-            if (!text) return;
-
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-
-            task.comments.push({
-                author: author,
-                text: text,
-                time: `Bugün, ${timeStr}`
-            });
-
-            textInput.value = '';
-            saveTasks();
-            selectTask(task.id);
-            showToast('Yorumunuz eklendi.');
-        }
-
-        function renderCommentsList(task) {
-            const list = document.getElementById('comments-list');
-            if (task.comments.length === 0) {
-                list.innerHTML = `
-                    <div class="text-center py-10 text-xs text-zinc-500">
-                        Henüz yorum yapılmamış. Tasarım hakkındaki ilk geri bildirimi siz bırakın.
-                    </div>
-                `;
-                return;
-            }
-
-            list.innerHTML = task.comments.map(c => `
-                <div class="bg-[#09090b] border border-zinc-800 rounded-2xl p-3.5">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-semibold text-zinc-200">${c.author}</span>
-                        <span class="text-[11px] text-zinc-500">${c.time}</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${c.text}</p>
+                  <div class="flex items-center gap-2.5 text-[11px] text-zinc-500 font-mono">
+                    ${task.canvaUrl ? `<span class="text-zinc-300">Canva</span>` : ''}
+                    <span>v${vCount}</span>
+                    <span>💬 ${cCount}</span>
+                  </div>
                 </div>
-            `).join('');
-            
-            list.scrollTop = list.scrollHeight;
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectTask(taskId) {
+      state.selectedTaskId = taskId;
+      renderChecklist();
+      renderWorkspace();
+    }
+
+    function toggleTaskComplete(e, taskId) {
+      e.stopPropagation();
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = !task.completed;
+      state.selectedTaskId = taskId;
+      saveState();
+      if (task.completed) {
+        showToast('Görev tamamlandı işaretlendi ve çalışma sayfası açıldı.');
+      }
+    }
+
+    // DELETE LOGIC (TASKS & MEMBERS)
+    function deleteTask(e, taskId) {
+      if (e) e.stopPropagation();
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      pendingDelete = { type: 'task', id: taskId };
+      document.getElementById('deleteModalTitle').textContent = 'Tasarım Görevini Sil';
+      document.getElementById('deleteConfirmMessage').innerHTML =
+        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevini, yüklü tüm versiyon geçmişi ve yorumlarıyla birlikte kalıcı olarak silmek istiyor musunuz?`;
+      const modal = document.getElementById('deleteConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function deleteMember(memberId) {
+      if (!isCurrentUserAdmin()) {
+        showToast('Bu işlem için Admin yetkisi gereklidir.');
+        return;
+      }
+      const member = state.teamMembers.find(m => m.id === memberId);
+      if (!member) return;
+      const assignedCount = state.tasks.filter(t => t.assigneeId === memberId).length;
+      pendingDelete = { type: 'member', id: memberId };
+      document.getElementById('deleteModalTitle').textContent = 'Ekip Üyesini Sil';
+      document.getElementById('deleteConfirmMessage').innerHTML =
+        `<strong class="text-zinc-100">"${escapeHtml(member.name)}"</strong> kişisini ekipten çıkarmak istiyor musunuz?` +
+        (assignedCount > 0 ? `<br><span class="text-zinc-500 mt-1 block">Not: Üzerindeki ${assignedCount} görev silinmez, "Atanmamış" durumuna geçirilir.</span>` : '');
+      const modal = document.getElementById('deleteConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDelete = null;
+      const modal = document.getElementById('deleteConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteAction() {
+      if (!pendingDelete) return;
+      const { type, id } = pendingDelete;
+      closeDeleteModal();
+
+      if (type === 'task') {
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        if (state.selectedTaskId === id) {
+          state.selectedTaskId = state.tasks.length > 0 ? state.tasks[0].id : null;
         }
+        saveState();
+        showToast('Görev kalıcı olarak silindi.');
+      } else if (type === 'member') {
+        if (!isCurrentUserAdmin()) return;
+        state.teamMembers = state.teamMembers.filter(m => m.id !== id);
+        state.tasks.forEach(t => {
+          if (t.assigneeId === id) t.assigneeId = 'none';
+        });
+        if (state.filterAssignee === id) state.filterAssignee = 'ALL';
+        saveState();
+        renderTeamModalList();
+        showToast('Ekip üyesi silindi.');
+      }
+    }
 
-        // ==========================================
-        // 8. FİLTRELEME VE MODAL YÖNETİMİ
-        // ==========================================
-        function filterByAssignee(assigneeId) {
-            filterAssignee = assigneeId;
-            renderTeamFilters();
-            renderChecklist();
+    // ADMIN TEAM MODAL LOGIC
+    function openTeamModal() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Yalnızca Admin yetkisine sahip kişiler ekip yönetimi yapabilir.');
+        return;
+      }
+      state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
+      document.getElementById('rootPasswordEditInput').value = state.rootPassword;
+      renderColorPalettePicker();
+      renderTeamModalList();
+      const modal = document.getElementById('teamModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTeamModal() {
+      const modal = document.getElementById('teamModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateRootPassword() {
+      if (!isCurrentUserAdmin()) return;
+      const newPw = document.getElementById('rootPasswordEditInput').value.trim();
+      if (newPw.length < 4) {
+        showToast('Root şifresi en az 4 karakter olmalıdır.');
+        return;
+      }
+      state.rootPassword = newPw;
+      saveState();
+      showToast('Root yönetici şifresi güncellendi.');
+    }
+
+    function renderColorPalettePicker() {
+      const container = document.getElementById('colorPalettePicker');
+      container.innerHTML = COLOR_PALETTE.map(c => {
+        const selected = state.selectedNewColor === c.hex;
+        return `
+          <button type="button" onclick="selectNewMemberColor('${c.hex}')" title="${c.name}"
+            style="background-color: ${c.hex};"
+            class="w-6 h-6 rounded-full transition cursor-pointer ${selected ? 'ring-2 ring-white ring-offset-2 ring-offset-obsidian scale-110' : 'opacity-70 hover:opacity-100'}">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectNewMemberColor(hex) {
+      state.selectedNewColor = hex;
+      renderColorPalettePicker();
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      if (!isCurrentUserAdmin()) return;
+      const name = document.getElementById('newMemberName').value.trim();
+      const role = document.getElementById('newMemberRole').value.trim() || 'Tasarım Ekibi';
+      const password = document.getElementById('newMemberPassword').value.trim();
+      const isAdmin = document.getElementById('newMemberIsAdmin').value === 'true';
+      if (!name || !password) return;
+
+      const newMember = {
+        id: 'u' + Date.now(),
+        name,
+        role,
+        password,
+        isAdmin,
+        color: state.selectedNewColor
+      };
+
+      state.teamMembers.push(newMember);
+      document.getElementById('newMemberName').value = '';
+      document.getElementById('newMemberRole').value = '';
+      document.getElementById('newMemberPassword').value = '';
+      state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
+      renderColorPalettePicker();
+      saveState();
+      renderTeamModalList();
+      showToast(`${name} ekibe ve giriş sistemine eklendi.`);
+    }
+
+    function updateMemberPasswordInline(memberId, newPw) {
+      if (!isCurrentUserAdmin()) return;
+      const member = state.teamMembers.find(m => m.id === memberId);
+      if (!member || !newPw.trim()) return;
+      member.password = newPw.trim();
+      saveState();
+      showToast(`${member.name} şifresi güncellendi.`);
+    }
+
+    function toggleMemberAdminRole(memberId) {
+      if (!isCurrentUserAdmin()) return;
+      const member = state.teamMembers.find(m => m.id === memberId);
+      if (!member) return;
+      member.isAdmin = !member.isAdmin;
+      saveState();
+      renderTeamModalList();
+      showToast(`${member.name} yetkisi güncellendi.`);
+    }
+
+    function renderTeamModalList() {
+      const list = document.getElementById('teamMembersListModal');
+      document.getElementById('teamCountBadge').textContent = state.teamMembers.length;
+
+      if (state.teamMembers.length === 0) {
+        list.innerHTML = `<p class="text-zinc-500 text-center py-4">Henüz kayıtlı ekip üyesi yok.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.teamMembers.map(m => {
+        const taskCount = state.tasks.filter(t => t.assigneeId === m.id).length;
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-obsidian border border-borderSubtle">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${m.color}"></span>
+              <div class="truncate">
+                <div class="flex items-center gap-2">
+                  <span class="font-medium text-zinc-100 truncate">${escapeHtml(m.name)}</span>
+                  <button type="button" onclick="toggleMemberAdminRole('${m.id}')" title="Yetkiyi değiştir"
+                    class="text-[10px] px-1.5 py-0.5 rounded font-mono cursor-pointer ${m.isAdmin ? 'bg-zinc-100 text-zinc-950 font-semibold' : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'}">
+                    ${m.isAdmin ? 'ADMIN' : 'ÜYE'}
+                  </button>
+                </div>
+                <div class="text-[11px] text-zinc-500">${escapeHtml(m.role)} • ${taskCount} görev</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1 bg-surface border border-borderSubtle rounded-lg px-2 py-1">
+                <span class="text-[10px] text-zinc-500">Şifre:</span>
+                <input type="text" value="${escapeHtml(m.password || '')}" onchange="updateMemberPasswordInline('${m.id}', this.value)"
+                  class="bg-transparent text-zinc-200 font-mono text-[11px] w-20 focus:outline-none">
+              </div>
+              <button type="button" onclick="deleteMember('${m.id}')" title="Üyeyi Sil"
+                class="px-2.5 py-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 text-rose-400 border border-rose-900/60 text-[11px] font-medium transition cursor-pointer">
+                Sil
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // WORKSPACE RENDERER
+    function renderWorkspace() {
+      const panel = document.getElementById('workspacePanel');
+      const task = state.tasks.find(t => t.id === state.selectedTaskId);
+
+      if (!task) {
+        panel.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-12 text-center text-zinc-500">
+            <p class="text-sm font-medium text-zinc-300">Bir tasarım görevi seçin veya yeni görev ekleyin</p>
+            <p class="text-xs mt-1 max-w-sm">Sol taraftaki kontrol listesinden bir madde seçtiğinizde çalışma sayfası, versiyon yükleme ve Canva önizleme alanı burada açılır.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const member = getMember(task.assigneeId);
+
+      panel.innerHTML = `
+        <!-- Workspace Header -->
+        <div class="p-5 sm:p-6 border-b border-borderSubtle bg-obsidian/40" style="border-top: 3px solid ${member.color}">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5 flex-1 min-w-[240px]">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-300 border border-borderSubtle">${task.category}</span>
+                <span class="text-xs text-zinc-500 font-mono">Teslim: ${task.dueDate || 'Belirtilmedi'}</span>
+                ${task.completed
+                  ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 text-zinc-950">Tamamlandı</span>'
+                  : '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-borderSubtle">Çalışılıyor</span>'}
+              </div>
+              <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight">${escapeHtml(task.title)}</h2>
+              <p class="text-xs text-zinc-500 font-mono">${escapeHtml(task.specs || 'Standart Tasarım Ölçüsü')}</p>
+            </div>
+
+            <!-- Assignee Switcher & Delete -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2 bg-obsidian p-2 rounded-xl border border-borderSubtle">
+                <span class="w-2.5 h-2.5 rounded-full ml-1" style="background-color: ${member.color}"></span>
+                <select onchange="changeTaskAssignee('${task.id}', this.value)" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none pr-2 cursor-pointer">
+                  <option value="none" class="bg-zinc-900" ${task.assigneeId === 'none' ? 'selected' : ''}>Atanmamış</option>
+                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${m.name} (${m.role})</option>`).join('')}
+                </select>
+              </div>
+
+              <button type="button" onclick="deleteTask(event, '${task.id}')" title="Bu Görevi Sil"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-obsidian hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-800/60 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>Sil</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editable Brief -->
+          <div class="mt-4">
+            <label class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1">Tasarım Detayları & Brief</label>
+            <textarea onchange="updateTaskDescription('${task.id}', this.value)" rows="2"
+              class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-300 focus:outline-none focus:border-zinc-500 resize-none">${escapeHtml(task.description || '')}</textarea>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-1 px-5 pt-3 border-b border-borderSubtle bg-surface">
+          <button onclick="switchTab('versions')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'versions' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Dosyalar & Versiyonlar (${task.versions ? task.versions.length : 0})
+          </button>
+          <button onclick="switchTab('canva')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'canva' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Canva Linki & Önizleme
+          </button>
+          <button onclick="switchTab('comments')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'comments' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Ekip Yorumları (${task.comments ? task.comments.length : 0})
+          </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="p-5 sm:p-6 flex-1 overflow-y-auto">
+          ${state.activeTab === 'versions' ? renderVersionsTab(task) : ''}
+          ${state.activeTab === 'canva' ? renderCanvaTab(task) : ''}
+          ${state.activeTab === 'comments' ? renderCommentsTab(task) : ''}
+        </div>
+      `;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      renderWorkspace();
+    }
+
+    function changeTaskAssignee(taskId, newAssigneeId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.assigneeId = newAssigneeId;
+      saveState();
+      showToast('Görev sorumlusu ve şerit rengi güncellendi.');
+    }
+
+    function updateTaskDescription(taskId, desc) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.description = desc;
+      saveState();
+      showToast('Brief güncellendi.');
+    }
+
+    // VERSIONS TAB
+    function renderVersionsTab(task) {
+      const versions = task.versions || [];
+      const nextVersionNum = `v${versions.length + 1}.0`;
+      const uploaderDisplay = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
+
+      return `
+        <div class="space-y-6">
+          <!-- Upload New Version Box -->
+          <form onsubmit="handleUploadVersion(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-200">Yeni Tasarım Dosyası / Revize Yükle</span>
+              <span class="text-[11px] font-mono text-zinc-400">Yükleyen: <strong class="text-zinc-200">${escapeHtml(uploaderDisplay)}</strong></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-3">
+                <input type="text" id="versionTagInput" value="${nextVersionNum}" required placeholder="v1.0"
+                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none">
+              </div>
+              <div class="sm:col-span-9">
+                <input type="text" id="versionNoteInput" required placeholder="Bu versiyonda neler değişti? (Örn: Font büyütüldü, sponsor logosu eklendi)"
+                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+              <input type="file" id="versionFileInput" accept="image/*,.pdf,.ai,.psd,.fig,.zip" required
+                class="text-xs text-zinc-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-borderSubtle file:text-xs file:font-medium file:bg-zinc-900 file:text-zinc-200 hover:file:bg-zinc-800 cursor-pointer">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition cursor-pointer shrink-0">
+                + Versiyonu Yükle
+              </button>
+            </div>
+          </form>
+
+          <!-- Version History Timeline -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Versiyon Geçmişi (${versions.length})</h4>
+            ${versions.length === 0 ? `
+              <div class="text-center py-8 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
+                Henüz bu tasarım için dosya yüklenmedi. Yukarıdan ilk versiyonu (v1.0) yükleyebilirsiniz.
+              </div>
+            ` : [...versions].reverse().map((v, idx) => `
+              <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start">
+                <!-- Preview Thumbnail -->
+                <div class="w-full sm:w-44 h-28 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group">
+                  ${v.previewData ? `
+                    <img src="${v.previewData}" alt="${escapeHtml(v.fileName)}" onclick="openLightbox('${v.previewData}')" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition">
+                  ` : `
+                    <div class="text-center p-2">
+                      <span class="text-xs font-mono text-zinc-300 block">${escapeHtml(v.fileName)}</span>
+                      <span class="text-[10px] text-zinc-500">Belge Dosyası</span>
+                    </div>
+                  `}
+                  ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[10px] font-bold">GÜNCEL</span>' : ''}
+                </div>
+
+                <!-- Version Info -->
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-xs font-semibold">${escapeHtml(v.versionTag)}</span>
+                      <span class="text-xs font-medium text-zinc-300 truncate">${escapeHtml(v.fileName)}</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-zinc-500">${v.uploadedAt}</span>
+                  </div>
+
+                  <div class="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span><strong class="text-zinc-200">${escapeHtml(v.uploadedBy || 'Ekip Üyesi')}</strong> tarafından yüklendi</span>
+                  </div>
+
+                  <p class="text-xs text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(v.note)}</p>
+
+                  ${v.previewData ? `
+                    <div class="pt-1 flex items-center gap-3">
+                      <button onclick="openLightbox('${v.previewData}')" class="text-[11px] text-zinc-200 hover:underline cursor-pointer">Büyük Önizleme</button>
+                      <a href="${v.previewData}" download="${escapeHtml(v.fileName)}" class="text-[11px] text-zinc-400 hover:text-zinc-200">Dosyayı İndir</a>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleUploadVersion(e, taskId) {
+      e.preventDefault();
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const versionTag = document.getElementById('versionTagInput').value.trim();
+      const note = document.getElementById('versionNoteInput').value.trim();
+      const fileInput = document.getElementById('versionFileInput');
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const uploaderName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
+
+      const pushVersion = (previewData) => {
+        if (!task.versions) task.versions = [];
+        task.versions.push({
+          id: 'v' + Date.now(),
+          versionTag,
+          fileName: file.name,
+          fileType: file.type,
+          uploadedAt: formattedDate,
+          uploadedBy: uploaderName,
+          note,
+          previewData
+        });
+        saveState();
+        showToast(`${versionTag} (${state.currentUser.name}) yüklendi.`);
+      };
+
+      if (file.type.startsWith('image/') && file.size < 1800000) {
+        const reader = new FileReader();
+        reader.onload = (ev) => pushVersion(ev.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        pushVersion(null);
+      }
+    }
+
+    // CANVA TAB
+    function renderCanvaTab(task) {
+      const embedUrl = formatCanvaEmbedUrl(task.canvaUrl);
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+            <label class="block text-xs font-semibold text-zinc-200">Canva Tasarım Bağlantısı</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="canvaLinkInput" value="${escapeHtml(task.canvaUrl || '')}"
+                placeholder="https://www.canva.com/design/DAF.../view veya /edit linkini yapıştırın"
+                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <button onclick="saveCanvaLink('${task.id}')" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer">
+                Linki Kaydet & Önizle
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-500">
+              İpucu: Canva'da <strong>Paylaş &gt; Bağlantıyı Kopyala</strong> seçeneğini kullanarak linki buraya yapıştırabilirsiniz.
+            </p>
+          </div>
+
+          ${task.canvaUrl ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-400">Canlı Canva Önizlemesi</span>
+                <a href="${escapeHtml(task.canvaUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-200 hover:underline flex items-center gap-1">
+                  Canva'da Düzenle ↗
+                </a>
+              </div>
+              <div class="w-full h-[380px] rounded-xl overflow-hidden border border-borderSubtle bg-obsidian relative">
+                <iframe src="${escapeHtml(embedUrl)}" class="w-full h-full border-0" allowfullscreen loading="lazy"></iframe>
+              </div>
+            </div>
+          ` : `
+            <div class="h-64 rounded-xl border border-dashed border-borderSubtle flex flex-col items-center justify-center text-center p-6 text-zinc-500">
+              <p class="text-xs font-medium text-zinc-300">Henüz Canva bağlantısı eklenmemiş</p>
+              <p class="text-[11px] mt-1">Yukarıdaki alana Canva linkini yapıştırdığınızda tasarımın önizlemesi burada açılır.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function formatCanvaEmbedUrl(url) {
+      if (!url) return '';
+      try {
+        const cleanUrl = url.split('?')[0];
+        if (cleanUrl.includes('canva.com/design/')) {
+          const base = cleanUrl.replace(/\/(edit|view).*$/, '/view');
+          return `${base}?embed`;
         }
+        return url;
+      } catch {
+        return url;
+      }
+    }
 
-        function setStatusFilter(status) {
-            filterStatus = status;
-            ['all', 'pending', 'completed'].forEach(s => {
-                const btn = document.getElementById(`tab-${s}`);
-                if (s === status) {
-                    btn.className = 'px-2.5 py-1 rounded-lg font-medium bg-zinc-800 text-white transition cursor-pointer';
-                } else {
-                    btn.className = 'px-2.5 py-1 rounded-lg font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer';
-                }
-            });
-            renderChecklist();
+    function saveCanvaLink(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.canvaUrl = document.getElementById('canvaLinkInput').value.trim();
+      saveState();
+      showToast('Canva bağlantısı kaydedildi.');
+    }
+
+    // COMMENTS TAB
+    function renderCommentsTab(task) {
+      const comments = task.comments || [];
+      const currentName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
+
+      return `
+        <div class="space-y-4">
+          <div class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+            ${comments.length === 0 ? `
+              <div class="text-center py-8 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
+                Bu tasarım hakkında henüz yorum yapılmamış. İlk geri bildirimi siz bırakın.
+              </div>
+            ` : comments.map(c => `
+              <div class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 space-y-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-zinc-200">${escapeHtml(c.author)}</span>
+                    ${c.role ? `<span class="text-[10px] text-zinc-500">• ${escapeHtml(c.role)}</span>` : ''}
+                  </div>
+                  <span class="text-[11px] font-mono text-zinc-500">${c.time}</span>
+                </div>
+                <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(c.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="handleAddComment(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] text-zinc-400">
+              <span>Yorum yazan: <strong class="text-zinc-200">${escapeHtml(currentName)}</strong></span>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="commentTextInput" required placeholder="Revize notunuzu veya onay mesajınızı yazın..."
+                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer">
+                Gönder
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleAddComment(e, taskId) {
+      e.preventDefault();
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      const author = state.currentUser ? state.currentUser.name : 'Ekip Üyesi';
+      const role = state.currentUser ? state.currentUser.role : '';
+      const text = document.getElementById('commentTextInput').value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+      if (!task.comments) task.comments = [];
+      task.comments.push({ id: 'c' + Date.now(), author, role, time, text });
+      saveState();
+      showToast('Yorum eklendi.');
+    }
+
+    // NEW TASK MODAL
+    function openNewTaskModal() {
+      const select = document.getElementById('newTaskAssignee');
+      select.innerHTML = `<option value="none">Atanmamış</option>` +
+        state.teamMembers.map(m => `<option value="${m.id}">${m.name} — ${m.role}</option>`).join('');
+      document.getElementById('newTaskModal').classList.remove('hidden');
+      document.getElementById('newTaskModal').classList.add('flex');
+    }
+
+    function closeNewTaskModal() {
+      document.getElementById('newTaskModal').classList.add('hidden');
+      document.getElementById('newTaskModal').classList.remove('flex');
+    }
+
+    function handleCreateTask(e) {
+      e.preventDefault();
+      const newTask = {
+        id: 't' + Date.now(),
+        title: document.getElementById('newTaskTitle').value.trim(),
+        category: document.getElementById('newTaskCategory').value,
+        assigneeId: document.getElementById('newTaskAssignee').value,
+        completed: false,
+        dueDate: document.getElementById('newTaskDueDate').value,
+        specs: document.getElementById('newTaskSpecs').value.trim(),
+        description: document.getElementById('newTaskDesc').value.trim(),
+        canvaUrl: '',
+        versions: [],
+        comments: []
+      };
+
+      state.tasks.unshift(newTask);
+      state.selectedTaskId = newTask.id;
+      saveState();
+      closeNewTaskModal();
+      e.target.reset();
+      showToast('Yeni tasarım görevi ve çalışma sayfası oluşturuldu.');
+    }
+
+    // GOOGLE SHEETS SYNC
+    function openSheetsModal() {
+      document.getElementById('appsScriptUrlInput').value = state.appsScriptUrl;
+      document.getElementById('sheetsModal').classList.remove('hidden');
+      document.getElementById('sheetsModal').classList.add('flex');
+    }
+
+    function closeSheetsModal() {
+      document.getElementById('sheetsModal').classList.add('hidden');
+      document.getElementById('sheetsModal').classList.remove('flex');
+    }
+
+    function saveAppsScriptUrl() {
+      const url = document.getElementById('appsScriptUrlInput').value.trim();
+      state.appsScriptUrl = url;
+      localStorage.setItem('etkinlik_sheets_url', url);
+      updateSyncStatusUI();
+      closeSheetsModal();
+      if (url) {
+        fetchFromGoogleSheets();
+      } else {
+        showToast('Yerel mod aktif edildi.');
+      }
+    }
+
+    function updateSyncStatusUI() {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (state.appsScriptUrl) {
+        dot.className = 'w-2 h-2 rounded-full bg-zinc-100';
+        label.textContent = 'Sheets Bağlı';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
+        label.textContent = 'Sheets & Kurulum';
+      }
+    }
+
+    async function syncToGoogleSheets() {
+      if (!state.appsScriptUrl) return;
+      try {
+        await fetch(state.appsScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tasks: state.tasks,
+            teamMembers: state.teamMembers,
+            rootPassword: state.rootPassword
+          })
+        });
+      } catch (err) {
+        console.error('Sheets senkronizasyon hatası:', err);
+      }
+    }
+
+    async function fetchFromGoogleSheets() {
+      if (!state.appsScriptUrl) return;
+      try {
+        showToast('Google Sheets verileri kontrol ediliyor...');
+        const res = await fetch(state.appsScriptUrl);
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          if (json.data.tasks) state.tasks = json.data.tasks;
+          if (json.data.teamMembers) state.teamMembers = json.data.teamMembers;
+          if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
+          saveState(false);
+          showToast('Google Sheets ile senkronize edildi.');
+        } else {
+          syncToGoogleSheets();
+          showToast('Mevcut pano Google Sheets’e aktarıldı.');
         }
+      } catch (err) {
+        showToast('Sheets bağlantısı kuruldu (CORS / Yazma modu).');
+      }
+    }
 
-        function openNewTaskModal() {
-            document.getElementById('new-task-modal').classList.remove('hidden');
-            document.getElementById('new-task-modal').classList.add('flex');
-        }
+    function copyAppsScript() {
+      const code = document.getElementById('appsScriptCodeBlock').textContent;
+      navigator.clipboard.writeText(code);
+      showToast('Apps Script kodu panoya kopyalandı.');
+    }
 
-        function closeNewTaskModal() {
-            document.getElementById('new-task-modal').classList.add('hidden');
-            document.getElementById('new-task-modal').classList.remove('flex');
-        }
+    // LIGHTBOX & UTILS
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.getElementById('lightboxModal').classList.add('flex');
+    }
 
-        function createNewTask() {
-            const title = document.getElementById('new-task-title').value.trim();
-            if (!title) {
-                showToast('Lütfen bir tasarım başlığı girin.', 'warning');
-                return;
-            }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.getElementById('lightboxModal').classList.remove('flex');
+    }
 
-            const newTask = {
-                id: 'task-' + Date.now(),
-                title: title,
-                category: document.getElementById('new-task-category').value,
-                deadline: document.getElementById('new-task-deadline').value || '15 Şubat',
-                assigneeId: document.getElementById('new-task-assignee').value,
-                completed: false,
-                description: document.getElementById('new-task-desc').value.trim(),
-                canvaUrl: '',
-                versions: [],
-                comments: []
-            };
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
 
-            tasks.unshift(newTask);
-            saveTasks();
-            renderChecklist();
-            selectTask(newTask.id);
-            closeNewTaskModal();
-
-            document.getElementById('new-task-title').value = '';
-            document.getElementById('new-task-desc').value = '';
-            showToast('Yeni tasarım görevi kontrol listesine eklendi.');
-        }
-
-        function openSheetsModal() {
-            document.getElementById('sheets-modal').classList.remove('hidden');
-            document.getElementById('sheets-modal').classList.add('flex');
-        }
-
-        function closeSheetsModal() {
-            document.getElementById('sheets-modal').classList.add('hidden');
-            document.getElementById('sheets-modal').classList.remove('flex');
-        }
-
-        function saveAppsScriptUrl() {
-            const url = document.getElementById('apps-script-url').value.trim();
-            appsScriptUrl = url;
-            localStorage.setItem('subat_apps_script_url', url);
-            
-            if (url) {
-                document.getElementById('sheets-status-text').textContent = 'Google Sheets Bağlı';
-                document.getElementById('sheets-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-                saveTasks();
-                showToast('Google Sheets Web App bağlantısı kaydedildi.');
-            } else {
-                document.getElementById('sheets-status-text').textContent = 'Sheets & Yayın Ayarı';
-                document.getElementById('sheets-status-dot').className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
-                showToast('Yerel çalışma moduna geçildi.');
-            }
-            closeSheetsModal();
-        }
-
-        function copyScriptCode() {
-            const codeText = document.getElementById('apps-script-code').innerText;
-            const textarea = document.createElement('textarea');
-            textarea.value = codeText;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast('Apps Script kodu panoya kopyalandı.');
-        }
-
-        function openFilePreview(url, title) {
-            document.getElementById('preview-modal-title').textContent = title;
-            document.getElementById('preview-modal-body').innerHTML = `
-                <img src="${url}" onerror="this.src='https://placehold.co/800x500/18181b/71717a?text=Onizleme+Mevcut+Degil'" class="max-h-[68vh] w-auto object-contain rounded-lg">
-            `;
-            document.getElementById('file-preview-modal').classList.remove('hidden');
-            document.getElementById('file-preview-modal').classList.add('flex');
-        }
-
-        function closeFilePreview() {
-            document.getElementById('file-preview-modal').classList.add('hidden');
-            document.getElementById('file-preview-modal').classList.remove('flex');
-        }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            
-            toast.className = `bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 transition-all transform translate-y-2 opacity-0`;
-            toast.innerHTML = `
-                <i data-lucide="${type === 'warning' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 ${type === 'warning' ? 'text-amber-400' : 'text-white'} shrink-0"></i>
-                <span>${message}</span>
-            `;
-            
-            container.appendChild(toast);
-            lucide.createIcons();
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-    </script>
+    // INIT
+    renderAll();
+    if (state.appsScriptUrl) {
+      fetchFromGoogleSheets();
+    }
+  </script>
 </body>
 </html>
