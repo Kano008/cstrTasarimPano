@@ -103,7 +103,7 @@
 
         <div>
           <label id="loginPasswordLabel" class="block text-[11px] font-medium text-zinc-400 mb-1.5">Şifre</label>
-          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          <input type="password" id="loginPasswordInput" required placeholder="••••••••" autocomplete="current-password" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
         </div>
 
         <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/30 border border-rose-900/50 px-3 py-2 rounded-lg"></p>
@@ -136,22 +136,26 @@
       <div class="flex items-center gap-2 shrink-0">
         <div id="dbStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-[11px] text-zinc-400">
           <span id="dbStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="dbStatusText" class="hidden sm:inline">Bağlanıyor...</span>
+          <span id="dbStatusText" class="hidden md:inline">Bağlanıyor...</span>
         </div>
 
-        <div id="activeUserBadge" class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-[11px]">
-          <span id="activeUserDot" class="w-1.5 h-1.5 rounded-full bg-zinc-100"></span>
-          <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
-          <span id="activeUserRoleTag" class="text-[10px] text-zinc-500 font-mono">ADMIN</span>
-        </div>
+        <button type="button" id="activeUserBadge" onclick="openProfileModal()" title="Profil & Şifre Ayarları"
+          class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-zinc-600 text-[11px] transition cursor-pointer">
+          <span id="activeUserDot" class="w-1.5 h-1.5 rounded-full bg-zinc-100 shrink-0"></span>
+          <span id="activeUserName" class="text-zinc-200 font-medium max-w-[92px] sm:max-w-[160px] truncate">Root Admin</span>
+          <span id="activeUserRoleTag" class="hidden sm:inline text-[10px] text-zinc-500 font-mono">ADMIN</span>
+          <svg class="w-3 h-3 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+        </button>
 
         <button onclick="fetchFromDatabase(true)" title="Verileri Yenile" class="p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
 
-        <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
+        <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span>Yeni Görev</span>
+          <span class="hidden sm:inline">Yeni Görev</span>
         </button>
 
         <button onclick="logoutUser()" title="Çıkış Yap" class="p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
@@ -213,6 +217,74 @@
     <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[580px] flex flex-col overflow-hidden" id="workspacePanel"></div>
   </main>
 
+  <!-- PROFILE & PASSWORD MODAL -->
+  <div id="profileModal" onclick="handleBackdropClose(event, closeProfileModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="profileAvatarDot" class="w-2.5 h-2.5 rounded-full bg-zinc-100 shrink-0"></span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-semibold text-zinc-100">Profil & Şifre</h3>
+            <p id="profileRoleLabel" class="text-[11px] text-zinc-500 truncate"></p>
+          </div>
+        </div>
+        <button onclick="closeProfileModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer text-sm">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-xs text-zinc-300">
+        <!-- Change Name -->
+        <form onsubmit="handleUpdateProfileName(event)" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium text-zinc-100">Görünen İsim</h4>
+            <span class="text-[10px] font-mono text-zinc-500">Ad Soyad</span>
+          </div>
+          <input type="text" id="profileNameInput" required minlength="2" maxlength="60" placeholder="Adınız Soyadınız"
+            class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          <p id="profileNameMsg" class="hidden"></p>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-xs transition cursor-pointer">
+              İsmi Kaydet
+            </button>
+          </div>
+        </form>
+
+        <div class="border-t border-borderSubtle"></div>
+
+        <!-- Change Password -->
+        <form onsubmit="handleUpdateProfilePassword(event)" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-medium text-zinc-100">Şifre Değiştir</h4>
+            <span class="text-[10px] font-mono text-emerald-400/90">SHA-256</span>
+          </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Mevcut Şifre *</label>
+            <input type="password" id="profileOldPasswordInput" required autocomplete="current-password" placeholder="Eski şifreniz"
+              class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Yeni Şifre *</label>
+              <input type="password" id="profileNewPasswordInput" required minlength="4" autocomplete="new-password" placeholder="En az 4 karakter"
+                class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Yeni Şifre (Tekrar) *</label>
+              <input type="password" id="profileConfirmPasswordInput" required minlength="4" autocomplete="new-password" placeholder="Tekrar yazın"
+                class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+            </div>
+          </div>
+          <p id="profilePwMsg" class="hidden"></p>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[10px] text-zinc-500">Tuzlanmış SHA-256 özeti olarak saklanır.</span>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs transition cursor-pointer shrink-0">
+              Şifreyi Güncelle
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- NEW TASK MODAL -->
   <div id="newTaskModal" onclick="handleBackdropClose(event, closeNewTaskModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-lg p-6 space-y-4">
@@ -269,7 +341,7 @@
       <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
         <div>
           <h3 class="text-sm font-semibold text-zinc-100">Ekip & Yetki Yönetimi</h3>
-          <p class="text-[11px] text-zinc-500">Üye, renk ve şifre ayarları</p>
+          <p class="text-[11px] text-zinc-500">Şifreler SHA-256 özeti olarak tutulur; buradan yalnızca sıfırlanabilir.</p>
         </div>
         <button onclick="closeTeamModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer text-sm">✕</button>
       </div>
@@ -278,11 +350,12 @@
         <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="font-medium text-zinc-100 block">Admin Şifresi</span>
-            <span class="text-[11px] text-zinc-500">Tam yönetici girişi için kullanılır</span>
+            <span id="rootPwHashStatus" class="text-[11px] text-zinc-500">Durum kontrol ediliyor...</span>
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" id="rootPasswordEditInput" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 w-36 focus:outline-none focus:border-zinc-500">
-            <button type="button" onclick="updateRootPassword()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium transition cursor-pointer">Kaydet</button>
+            <input type="password" id="rootPasswordEditInput" placeholder="Yeni admin şifresi" autocomplete="new-password"
+              class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 w-40 focus:outline-none focus:border-zinc-500">
+            <button type="button" onclick="updateRootPassword()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium transition cursor-pointer">Sıfırla</button>
           </div>
         </div>
 
@@ -301,8 +374,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-zinc-500 mb-1">Şifre *</label>
-              <input type="text" id="newMemberPassword" required placeholder="Giriş şifresi" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <label class="block text-[11px] text-zinc-500 mb-1">İlk Giriş Şifresi *</label>
+              <input type="password" id="newMemberPassword" required minlength="4" autocomplete="new-password" placeholder="En az 4 karakter" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Yetki</label>
@@ -381,6 +454,7 @@
 
   <script>
     const DB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7XKj9YJsrrw61pIhNWBIxetJr1FnW6ti0NLA_AVtYBl4uTTpRDqwUVjj-RTn1_F6v/exec';
+    const HASH_PREFIX = 'sha256$';
 
     const COLOR_PALETTE = [
       { hex: '#e4e4e7', name: 'Gümüş' },
@@ -399,6 +473,7 @@
       teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v5')) || [],
       tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v5')) || [],
       rootPassword: localStorage.getItem('etkinlik_root_pw_v5') || 'admin2026',
+      rootDisplayName: localStorage.getItem('etkinlik_root_name_v5') || 'Root Admin',
       currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
       selectedTaskId: null,
       filterAssignee: 'ALL',
@@ -410,6 +485,67 @@
     };
 
     let pendingDelete = null;
+
+    // PASSWORD HASHING (SALTED SHA-256 via Web Crypto API)
+    function isPasswordHashed(val) {
+      return typeof val === 'string' && val.startsWith(HASH_PREFIX);
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function timingSafeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string') return false;
+      let diff = a.length ^ b.length;
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+      }
+      return diff === 0;
+    }
+
+    async function hashPassword(plainPassword, existingSalt = null) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Şifre hashleme için HTTPS veya localhost bağlantısı gereklidir.');
+      }
+      let salt = existingSalt;
+      if (!salt) {
+        const saltBytes = new Uint8Array(16);
+        crypto.getRandomValues(saltBytes);
+        salt = bytesToHex(saltBytes);
+      }
+      const encoder = new TextEncoder();
+      const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`${salt}:${plainPassword}`));
+      return `${HASH_PREFIX}${salt}$${bytesToHex(new Uint8Array(digest))}`;
+    }
+
+    async function verifyPassword(plainPassword, storedValue) {
+      if (!storedValue || typeof plainPassword !== 'string') return false;
+      if (isPasswordHashed(storedValue)) {
+        const parts = storedValue.split('$');
+        if (parts.length !== 3) return false;
+        const candidate = await hashPassword(plainPassword, parts[1]);
+        return timingSafeEqual(candidate, storedValue);
+      }
+      return timingSafeEqual(plainPassword, String(storedValue));
+    }
+
+    async function ensureAllPasswordsHashed() {
+      if (!window.crypto || !window.crypto.subtle) return false;
+      let changed = false;
+      if (state.rootPassword && !isPasswordHashed(state.rootPassword)) {
+        state.rootPassword = await hashPassword(state.rootPassword);
+        changed = true;
+      }
+      for (const member of state.teamMembers) {
+        if (member.password && !isPasswordHashed(member.password)) {
+          member.password = await hashPassword(member.password);
+          changed = true;
+        }
+      }
+      return changed;
+    }
 
     function getMember(id) {
       return state.teamMembers.find(m => m.id === id) || { id: 'none', name: 'Atanmamış', role: 'Genel', color: '#52525b', isAdmin: false };
@@ -424,6 +560,7 @@
         localStorage.setItem('etkinlik_tasks_v5', JSON.stringify(state.tasks));
         localStorage.setItem('etkinlik_team_v5', JSON.stringify(state.teamMembers));
         localStorage.setItem('etkinlik_root_pw_v5', state.rootPassword);
+        localStorage.setItem('etkinlik_root_name_v5', state.rootDisplayName);
       } catch (e) {
         showToast('Yerel önbellek dolu, veriler veri tabanına kaydediliyor.');
       }
@@ -445,12 +582,28 @@
       }, 2800);
     }
 
+    function showInlineMessage(elId, msg, isError = true) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-xs text-rose-400 bg-rose-950/30 border border-rose-900/50 px-3 py-2 rounded-lg'
+        : 'text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-900/50 px-3 py-2 rounded-lg';
+      el.classList.remove('hidden');
+    }
+
+    function hideInlineMessage(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.classList.add('hidden');
+    }
+
     function handleBackdropClose(e, closeFn) {
       if (e.target === e.currentTarget) closeFn();
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeProfileModal();
         closePreviewModal();
         closeNewTaskModal();
         closeTeamModal();
@@ -622,7 +775,7 @@
         select.innerHTML = `<option value="">Üye yok (Admin ile giriş yapın)</option>`;
       } else {
         select.innerHTML = state.teamMembers.map(m =>
-          `<option value="${m.id}">${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`
+          `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`
         ).join('');
       }
     }
@@ -649,53 +802,68 @@
       }
     }
 
-    function handleLoginSubmit(e) {
+    async function handleLoginSubmit(e) {
       e.preventDefault();
       const pw = document.getElementById('loginPasswordInput').value.trim();
       const errEl = document.getElementById('loginErrorMsg');
 
-      if (state.loginMode === 'root') {
-        if (pw === state.rootPassword) {
+      try {
+        if (state.loginMode === 'root') {
+          const ok = await verifyPassword(pw, state.rootPassword);
+          if (ok) {
+            if (!isPasswordHashed(state.rootPassword) && window.crypto && window.crypto.subtle) {
+              state.rootPassword = await hashPassword(pw);
+              saveState(state.dbStatus === 'connected');
+            }
+            state.currentUser = {
+              id: 'root',
+              name: state.rootDisplayName || 'Root Admin',
+              role: 'Yönetici',
+              color: '#fafafa',
+              isAdmin: true
+            };
+            sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+            errEl.classList.add('hidden');
+            renderAll();
+            showToast('Yönetici girişi yapıldı');
+          } else {
+            errEl.textContent = 'Hatalı şifre.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const memberId = document.getElementById('loginMemberSelect').value;
+        const member = state.teamMembers.find(m => m.id === memberId);
+        if (!member) {
+          errEl.textContent = 'Kayıtlı üye bulunamadı. Admin sekmesinden giriş yapın.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const ok = await verifyPassword(pw, member.password);
+        if (ok) {
+          if (!isPasswordHashed(member.password) && window.crypto && window.crypto.subtle) {
+            member.password = await hashPassword(pw);
+            saveState(state.dbStatus === 'connected');
+          }
           state.currentUser = {
-            id: 'root',
-            name: 'Root Admin',
-            role: 'Yönetici',
-            color: '#fafafa',
-            isAdmin: true
+            id: member.id,
+            name: member.name,
+            role: member.role,
+            color: member.color,
+            isAdmin: !!member.isAdmin
           };
           sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
           errEl.classList.add('hidden');
           renderAll();
-          showToast('Yönetici girişi yapıldı');
+          showToast(`Hoş geldin, ${member.name}`);
         } else {
-          errEl.textContent = 'Hatalı şifre.';
+          errEl.textContent = 'Şifre hatalı.';
           errEl.classList.remove('hidden');
         }
-        return;
-      }
-
-      const memberId = document.getElementById('loginMemberSelect').value;
-      const member = state.teamMembers.find(m => m.id === memberId);
-      if (!member) {
-        errEl.textContent = 'Kayıtlı üye bulunamadı. Admin sekmesinden giriş yapın.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (member.password === pw) {
-        state.currentUser = {
-          id: member.id,
-          name: member.name,
-          role: member.role,
-          color: member.color,
-          isAdmin: !!member.isAdmin
-        };
-        sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
-        errEl.classList.add('hidden');
-        renderAll();
-        showToast(`Hoş geldin, ${member.name}`);
-      } else {
-        errEl.textContent = 'Şifre hatalı.';
+      } catch (err) {
+        errEl.textContent = err.message || 'Giriş doğrulaması başarısız oldu.';
         errEl.classList.remove('hidden');
       }
     }
@@ -705,6 +873,105 @@
       sessionStorage.removeItem('etkinlik_session_user');
       document.getElementById('loginPasswordInput').value = '';
       renderAll();
+    }
+
+    // PROFILE MODAL (CHANGE NAME & PASSWORD WITH OLD PASSWORD CHECK)
+    function openProfileModal() {
+      if (!state.currentUser) return;
+      document.getElementById('profileAvatarDot').style.backgroundColor = state.currentUser.color || '#fafafa';
+      document.getElementById('profileRoleLabel').textContent = `${state.currentUser.role || 'Üye'} · ${state.currentUser.isAdmin ? 'Admin' : 'Standart Üye'}`;
+      document.getElementById('profileNameInput').value = state.currentUser.name || '';
+      document.getElementById('profileOldPasswordInput').value = '';
+      document.getElementById('profileNewPasswordInput').value = '';
+      document.getElementById('profileConfirmPasswordInput').value = '';
+      hideInlineMessage('profileNameMsg');
+      hideInlineMessage('profilePwMsg');
+      openModalById('profileModal');
+    }
+
+    function closeProfileModal() {
+      closeModalById('profileModal');
+    }
+
+    function handleUpdateProfileName(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const newName = document.getElementById('profileNameInput').value.trim();
+      if (newName.length < 2) {
+        showInlineMessage('profileNameMsg', 'İsim en az 2 karakter olmalıdır.', true);
+        return;
+      }
+
+      if (state.currentUser.id === 'root') {
+        state.rootDisplayName = newName;
+      } else {
+        const member = state.teamMembers.find(m => m.id === state.currentUser.id);
+        if (!member) {
+          showInlineMessage('profileNameMsg', 'Kullanıcı kaydı bulunamadı.', true);
+          return;
+        }
+        member.name = newName;
+      }
+
+      state.currentUser.name = newName;
+      sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+      saveState(true);
+      showInlineMessage('profileNameMsg', 'İsminiz güncellendi.', false);
+      showToast('İsminiz güncellendi.');
+    }
+
+    async function handleUpdateProfilePassword(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const oldPw = document.getElementById('profileOldPasswordInput').value.trim();
+      const newPw = document.getElementById('profileNewPasswordInput').value.trim();
+      const confirmPw = document.getElementById('profileConfirmPasswordInput').value.trim();
+
+      if (newPw.length < 4) {
+        showInlineMessage('profilePwMsg', 'Yeni şifre en az 4 karakter olmalıdır.', true);
+        return;
+      }
+      if (newPw !== confirmPw) {
+        showInlineMessage('profilePwMsg', 'Yeni şifreler eşleşmiyor.', true);
+        return;
+      }
+      if (newPw === oldPw) {
+        showInlineMessage('profilePwMsg', 'Yeni şifre mevcut şifreden farklı olmalıdır.', true);
+        return;
+      }
+
+      try {
+        const isRoot = state.currentUser.id === 'root';
+        const targetMember = isRoot ? null : state.teamMembers.find(m => m.id === state.currentUser.id);
+        if (!isRoot && !targetMember) {
+          showInlineMessage('profilePwMsg', 'Kullanıcı kaydı bulunamadı.', true);
+          return;
+        }
+
+        const storedPw = isRoot ? state.rootPassword : targetMember.password;
+        const matches = await verifyPassword(oldPw, storedPw);
+        if (!matches) {
+          showInlineMessage('profilePwMsg', 'Mevcut şifre hatalı.', true);
+          return;
+        }
+
+        const hashed = await hashPassword(newPw);
+        if (isRoot) {
+          state.rootPassword = hashed;
+        } else {
+          targetMember.password = hashed;
+        }
+
+        saveState(true);
+        document.getElementById('profileOldPasswordInput').value = '';
+        document.getElementById('profileNewPasswordInput').value = '';
+        document.getElementById('profileConfirmPasswordInput').value = '';
+        showInlineMessage('profilePwMsg', 'Şifreniz güvenli şekilde güncellendi.', false);
+        showToast('Şifreniz güncellendi.');
+      } catch (err) {
+        showInlineMessage('profilePwMsg', err.message || 'Şifre güncellenemedi.', true);
+      }
     }
 
     // RENDER ALL
@@ -747,7 +1014,7 @@
         const count = state.tasks.filter(t => t.assigneeId === m.id).length;
         const active = state.filterAssignee === m.id;
         html += `
-          <button onclick="setAssigneeFilter('${m.id}')"
+          <button onclick="setAssigneeFilter('${escapeHtml(m.id)}')"
             class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800/90 text-zinc-100 border-zinc-700' : 'text-zinc-400 hover:text-zinc-200 border-transparent hover:border-borderSubtle'}">
             <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${m.color}"></span>
             <span>${escapeHtml(m.name.split(' ')[0])}</span>
@@ -813,13 +1080,13 @@
         const cCount = task.comments ? task.comments.length : 0;
 
         return `
-          <div onclick="selectTask('${task.id}')"
+          <div onclick="selectTask('${escapeHtml(task.id)}')"
             style="border-left: 2px solid ${member.color};"
             class="group relative rounded-xl px-3.5 py-3 transition cursor-pointer border ${isSelected ? 'bg-surfaceHover border-zinc-700/80' : 'bg-surface hover:bg-surfaceHover border-borderSubtle'}">
             <div class="flex items-start gap-3">
               <input type="checkbox"
                 ${task.completed ? 'checked' : ''}
-                onclick="toggleTaskComplete(event, '${task.id}')"
+                onclick="toggleTaskComplete(event, '${escapeHtml(task.id)}')"
                 class="custom-checkbox mt-0.5 shrink-0"
                 title="Durumu değiştir">
 
@@ -828,7 +1095,7 @@
                   <span class="text-[10px] font-medium text-zinc-500">${escapeHtml(task.category)}</span>
                   <div class="flex items-center gap-1.5">
                     <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(task.dueDate || '')}</span>
-                    <button type="button" onclick="deleteTask(event, '${task.id}')" title="Görevi Sil"
+                    <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Görevi Sil"
                       class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 rounded hover:text-rose-400 text-zinc-500 transition cursor-pointer">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
@@ -974,7 +1241,11 @@
         return;
       }
       state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
-      document.getElementById('rootPasswordEditInput').value = state.rootPassword;
+      document.getElementById('rootPasswordEditInput').value = '';
+      const rootStatus = document.getElementById('rootPwHashStatus');
+      rootStatus.textContent = isPasswordHashed(state.rootPassword)
+        ? 'SHA-256 özeti ile korunuyor'
+        : 'İlk eşitlemede hash formatına geçirilecek';
       renderColorPalettePicker();
       renderTeamModalList();
       openModalById('teamModal');
@@ -984,16 +1255,23 @@
       closeModalById('teamModal');
     }
 
-    function updateRootPassword() {
+    async function updateRootPassword() {
       if (!isCurrentUserAdmin()) return;
-      const newPw = document.getElementById('rootPasswordEditInput').value.trim();
+      const input = document.getElementById('rootPasswordEditInput');
+      const newPw = input.value.trim();
       if (newPw.length < 4) {
         showToast('Şifre en az 4 karakter olmalıdır.');
         return;
       }
-      state.rootPassword = newPw;
-      saveState();
-      showToast('Admin şifresi güncellendi.');
+      try {
+        state.rootPassword = await hashPassword(newPw);
+        input.value = '';
+        saveState(true);
+        document.getElementById('rootPwHashStatus').textContent = 'SHA-256 özeti ile korunuyor';
+        showToast('Admin şifresi güncellendi.');
+      } catch (err) {
+        showToast(err.message || 'Şifre güncellenemedi.');
+      }
     }
 
     function renderColorPalettePicker() {
@@ -1014,40 +1292,61 @@
       renderColorPalettePicker();
     }
 
-    function handleAddMember(e) {
+    async function handleAddMember(e) {
       e.preventDefault();
       if (!isCurrentUserAdmin()) return;
       const name = document.getElementById('newMemberName').value.trim();
       const role = document.getElementById('newMemberRole').value.trim() || 'Tasarım Ekibi';
       const password = document.getElementById('newMemberPassword').value.trim();
       const isAdmin = document.getElementById('newMemberIsAdmin').value === 'true';
-      if (!name || !password) return;
+      if (!name || password.length < 4) {
+        showToast('İsim ve en az 4 karakterlik şifre girin.');
+        return;
+      }
 
-      state.teamMembers.push({
-        id: 'u' + Date.now(),
-        name,
-        role,
-        password,
-        isAdmin,
-        color: state.selectedNewColor
-      });
-      document.getElementById('newMemberName').value = '';
-      document.getElementById('newMemberRole').value = '';
-      document.getElementById('newMemberPassword').value = '';
-      state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
-      renderColorPalettePicker();
-      saveState();
-      renderTeamModalList();
-      showToast(`${name} eklendi.`);
+      try {
+        const hashedPassword = await hashPassword(password);
+        state.teamMembers.push({
+          id: 'u' + Date.now(),
+          name,
+          role,
+          password: hashedPassword,
+          isAdmin,
+          color: state.selectedNewColor
+        });
+        document.getElementById('newMemberName').value = '';
+        document.getElementById('newMemberRole').value = '';
+        document.getElementById('newMemberPassword').value = '';
+        state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
+        renderColorPalettePicker();
+        saveState(true);
+        renderTeamModalList();
+        showToast(`${name} eklendi.`);
+      } catch (err) {
+        showToast(err.message || 'Üye eklenemedi.');
+      }
     }
 
-    function updateMemberPasswordInline(memberId, newPw) {
+    async function resetMemberPassword(memberId) {
       if (!isCurrentUserAdmin()) return;
+      const input = document.getElementById(`resetPw_${memberId}`);
+      if (!input) return;
+      const newPw = input.value.trim();
+      if (newPw.length < 4) {
+        showToast('Şifre en az 4 karakter olmalıdır.');
+        return;
+      }
       const member = state.teamMembers.find(m => m.id === memberId);
-      if (!member || !newPw.trim()) return;
-      member.password = newPw.trim();
-      saveState();
-      showToast(`${member.name} şifresi güncellendi.`);
+      if (!member) return;
+      try {
+        member.password = await hashPassword(newPw);
+        input.value = '';
+        saveState(true);
+        renderTeamModalList();
+        showToast(`${member.name} şifresi güncellendi.`);
+      } catch (err) {
+        showToast(err.message || 'Şifre güncellenemedi.');
+      }
     }
 
     function toggleMemberAdminRole(memberId) {
@@ -1071,6 +1370,8 @@
 
       list.innerHTML = state.teamMembers.map(m => {
         const taskCount = state.tasks.filter(t => t.assigneeId === m.id).length;
+        const hashed = isPasswordHashed(m.password);
+        const safeId = escapeHtml(m.id);
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-obsidian border border-borderSubtle">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -1078,20 +1379,24 @@
               <div class="truncate">
                 <div class="flex items-center gap-2">
                   <span class="font-medium text-zinc-100 truncate">${escapeHtml(m.name)}</span>
-                  <button type="button" onclick="toggleMemberAdminRole('${m.id}')" title="Yetkiyi değiştir"
+                  <button type="button" onclick="toggleMemberAdminRole('${safeId}')" title="Yetkiyi değiştir"
                     class="text-[10px] px-1.5 py-0.5 rounded font-mono cursor-pointer ${m.isAdmin ? 'bg-zinc-100 text-zinc-950 font-semibold' : 'bg-zinc-800 text-zinc-400 hover:text-zinc-200'}">
                     ${m.isAdmin ? 'ADMIN' : 'ÜYE'}
                   </button>
+                  <span class="text-[10px] font-mono ${hashed ? 'text-emerald-400/80' : 'text-amber-400/80'}">${hashed ? 'Şifreli' : 'Eski'}</span>
                 </div>
                 <div class="text-[11px] text-zinc-500">${escapeHtml(m.role)} · ${taskCount} görev</div>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <input type="text" value="${escapeHtml(m.password || '')}" onchange="updateMemberPasswordInline('${m.id}', this.value)"
-                title="Şifreyi düzenle"
-                class="px-2.5 py-1 rounded-lg bg-surface border border-borderSubtle text-zinc-200 font-mono text-[11px] w-24 focus:outline-none focus:border-zinc-500">
-              <button type="button" onclick="deleteMember('${m.id}')" title="Üyeyi Sil"
-                class="px-2.5 py-1 rounded-lg hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 text-[11px] transition cursor-pointer">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="password" id="resetPw_${safeId}" placeholder="Yeni şifre..." autocomplete="new-password"
+                class="px-2.5 py-1 rounded-lg bg-surface border border-borderSubtle text-zinc-200 font-mono text-[11px] w-28 focus:outline-none focus:border-zinc-500">
+              <button type="button" onclick="resetMemberPassword('${safeId}')"
+                class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] transition cursor-pointer">
+                Sıfırla
+              </button>
+              <button type="button" onclick="deleteMember('${safeId}')" title="Üyeyi Sil"
+                class="px-2 py-1 rounded-lg hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 text-[11px] transition cursor-pointer">
                 Sil
               </button>
             </div>
@@ -1135,20 +1440,20 @@
             <div class="flex items-center gap-2">
               <div class="flex items-center gap-2 bg-obsidian px-2.5 py-1.5 rounded-lg border border-borderSubtle">
                 <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${member.color}"></span>
-                <select onchange="changeTaskAssignee('${task.id}', this.value)" class="bg-transparent text-xs text-zinc-200 focus:outline-none pr-1 cursor-pointer">
+                <select onchange="changeTaskAssignee('${escapeHtml(task.id)}', this.value)" class="bg-transparent text-xs text-zinc-200 focus:outline-none pr-1 cursor-pointer">
                   <option value="none" class="bg-zinc-900" ${task.assigneeId === 'none' ? 'selected' : ''}>Atanmamış</option>
-                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}
+                  ${state.teamMembers.map(m => `<option value="${escapeHtml(m.id)}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}
                 </select>
               </div>
 
-              <button type="button" onclick="deleteTask(event, '${task.id}')" title="Görevi Sil"
+              <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Görevi Sil"
                 class="p-1.5 rounded-lg bg-obsidian hover:bg-rose-950/60 text-zinc-500 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 transition cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
           </div>
 
-          <textarea onchange="updateTaskDescription('${task.id}', this.value)" rows="2" placeholder="Kısa brief veya açıklama ekleyin..."
+          <textarea onchange="updateTaskDescription('${escapeHtml(task.id)}', this.value)" rows="2" placeholder="Kısa brief veya açıklama ekleyin..."
             class="mt-4 w-full px-3 py-2 rounded-lg bg-obsidian/70 border border-transparent hover:border-borderSubtle focus:border-zinc-600 focus:bg-obsidian text-xs text-zinc-300 placeholder-zinc-600 focus:outline-none resize-none transition">${escapeHtml(task.description || '')}</textarea>
         </div>
 
@@ -1200,7 +1505,7 @@
 
       return `
         <div class="space-y-6">
-          <form onsubmit="handleAddDriveLink(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+          <form onsubmit="handleAddDriveLink(event, '${escapeHtml(task.id)}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-medium text-zinc-200">Google Drive Linki Ekle</span>
               <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(state.currentUser ? state.currentUser.name : '')}</span>
@@ -1249,8 +1554,7 @@
               return `
                 <div class="bg-obsidian border border-borderSubtle rounded-xl overflow-hidden transition">
                   <div class="p-3.5 flex flex-col sm:flex-row gap-3.5 items-start">
-                    <!-- Thumbnail / Preview Trigger -->
-                    <div onclick="${meta.previewUrl ? `openVersionPreview('${task.id}', '${v.id}')` : `window.open('${escapeHtml(meta.viewUrl)}', '_blank', 'noopener,noreferrer')`}"
+                    <div onclick="${meta.previewUrl ? `openVersionPreview('${escapeHtml(task.id)}', '${escapeHtml(v.id)}')` : `window.open('${escapeHtml(meta.viewUrl)}', '_blank', 'noopener,noreferrer')`}"
                       class="w-full sm:w-40 h-24 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group cursor-pointer">
                       ${meta.imageThumbUrl ? `
                         <img src="${escapeHtml(meta.imageThumbUrl)}" alt="${escapeHtml(v.fileName)}"
@@ -1272,14 +1576,13 @@
                       ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[9px] font-bold tracking-wide">GÜNCEL</span>' : ''}
                     </div>
 
-                    <!-- Content -->
                     <div class="flex-1 min-w-0 space-y-1.5 w-full">
                       <div class="flex items-start justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-2 min-w-0">
                           <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-[11px] font-medium shrink-0">${escapeHtml(v.versionTag)}</span>
                           <span class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(v.fileName)}</span>
                         </div>
-                        <button type="button" onclick="deleteVersion(event, '${task.id}', '${v.id}')" title="Bağlantıyı Kaldır"
+                        <button type="button" onclick="deleteVersion(event, '${escapeHtml(task.id)}', '${escapeHtml(v.id)}')" title="Bağlantıyı Kaldır"
                           class="p-1 rounded hover:text-rose-400 text-zinc-600 transition cursor-pointer shrink-0">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
@@ -1295,11 +1598,11 @@
 
                       <div class="pt-1 flex flex-wrap items-center gap-2">
                         ${meta.previewUrl ? `
-                          <button type="button" onclick="openVersionPreview('${task.id}', '${v.id}')"
+                          <button type="button" onclick="openVersionPreview('${escapeHtml(task.id)}', '${escapeHtml(v.id)}')"
                             class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-medium transition cursor-pointer">
                             Önizle
                           </button>
-                          <button type="button" onclick="toggleInlinePreview('${v.id}')"
+                          <button type="button" onclick="toggleInlinePreview('${escapeHtml(v.id)}')"
                             class="px-2.5 py-1 rounded-md bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 text-[11px] transition cursor-pointer">
                             ${isExpanded ? 'Gizle' : 'Satır İçi'}
                           </button>
@@ -1451,7 +1754,7 @@
               <input type="url" id="canvaLinkInput" value="${escapeHtml(task.canvaUrl || '')}"
                 placeholder="https://www.canva.com/design/.../view"
                 class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
-              <button onclick="saveCanvaLink('${task.id}')" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer shrink-0">
+              <button onclick="saveCanvaLink('${escapeHtml(task.id)}')" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer shrink-0">
                 Kaydet
               </button>
             </div>
@@ -1521,7 +1824,7 @@
             `).join('')}
           </div>
 
-          <form onsubmit="handleAddComment(event, '${task.id}')" class="flex gap-2">
+          <form onsubmit="handleAddComment(event, '${escapeHtml(task.id)}')" class="flex gap-2">
             <input type="text" id="commentTextInput" required placeholder="Yorum veya revize notu yazın..."
               class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
             <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer shrink-0">
@@ -1554,7 +1857,7 @@
     function openNewTaskModal() {
       const select = document.getElementById('newTaskAssignee');
       select.innerHTML = `<option value="none">Atanmamış</option>` +
-        state.teamMembers.map(m => `<option value="${m.id}">${escapeHtml(m.name)} — ${escapeHtml(m.role)}</option>`).join('');
+        state.teamMembers.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — ${escapeHtml(m.role)}</option>`).join('');
       openModalById('newTaskModal');
     }
 
@@ -1590,6 +1893,13 @@
     async function syncToDatabase() {
       if (!DB_ENDPOINT) return;
       try {
+        const migrated = await ensureAllPasswordsHashed();
+        if (migrated) {
+          try {
+            localStorage.setItem('etkinlik_team_v5', JSON.stringify(state.teamMembers));
+            localStorage.setItem('etkinlik_root_pw_v5', state.rootPassword);
+          } catch {}
+        }
         await fetch(DB_ENDPOINT, {
           method: 'POST',
           mode: 'no-cors',
@@ -1598,7 +1908,8 @@
             action: 'saveBoard',
             tasks: state.tasks,
             teamMembers: state.teamMembers,
-            rootPassword: state.rootPassword
+            rootPassword: state.rootPassword,
+            rootDisplayName: state.rootDisplayName
           })
         });
         if (state.dbStatus !== 'connected') {
@@ -1631,7 +1942,33 @@
             state.tasks = Array.isArray(json.data.tasks) ? json.data.tasks : [];
             state.teamMembers = Array.isArray(json.data.teamMembers) ? json.data.teamMembers : [];
             if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
-            saveState(false);
+            if (json.data.rootDisplayName) state.rootDisplayName = json.data.rootDisplayName;
+
+            if (state.currentUser) {
+              if (state.currentUser.id === 'root') {
+                state.currentUser.name = state.rootDisplayName;
+                sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+              } else {
+                const activeMember = state.teamMembers.find(m => m.id === state.currentUser.id);
+                if (activeMember) {
+                  state.currentUser = {
+                    id: activeMember.id,
+                    name: activeMember.name,
+                    role: activeMember.role,
+                    color: activeMember.color,
+                    isAdmin: !!activeMember.isAdmin
+                  };
+                  sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
+                }
+              }
+            }
+
+            let needsSync = false;
+            try {
+              needsSync = await ensureAllPasswordsHashed();
+            } catch {}
+
+            saveState(needsSync);
             if (notify) showToast('Veriler güncellendi.');
           } else {
             renderAll();
