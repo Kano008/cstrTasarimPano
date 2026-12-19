@@ -133,7 +133,7 @@
         <span class="hidden sm:inline-block text-[11px] text-zinc-500 border-l border-borderSubtle pl-2.5">Şubat Etkinliği</span>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div id="dbStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-[11px] text-zinc-400">
           <span id="dbStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="dbStatusText" class="hidden md:inline">Bağlanıyor...</span>
@@ -142,11 +142,19 @@
         <button type="button" id="activeUserBadge" onclick="openProfileModal()" title="Profil & Şifre Ayarları"
           class="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-zinc-600 text-[11px] transition cursor-pointer">
           <span id="activeUserDot" class="w-1.5 h-1.5 rounded-full bg-zinc-100 shrink-0"></span>
-          <span id="activeUserName" class="text-zinc-200 font-medium max-w-[92px] sm:max-w-[160px] truncate">Root Admin</span>
+          <span id="activeUserName" class="text-zinc-200 font-medium max-w-[84px] sm:max-w-[160px] truncate">Root Admin</span>
           <span id="activeUserRoleTag" class="hidden sm:inline text-[10px] text-zinc-500 font-mono">ADMIN</span>
           <svg class="w-3 h-3 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
           </svg>
+        </button>
+
+        <button type="button" onclick="openTrashModal()" title="Çöp Kutusu (Silinen Görevler)"
+          class="relative p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+          <span id="trashCountBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-zinc-200 text-zinc-950 font-mono text-[9px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <button onclick="fetchFromDatabase(true)" title="Verileri Yenile" class="p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
@@ -406,8 +414,33 @@
     </div>
   </div>
 
+  <!-- TRASH / DELETED TASKS MODAL -->
+  <div id="trashModal" onclick="handleBackdropClose(event, closeTrashModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle gap-3">
+        <div>
+          <h3 class="text-sm font-semibold text-zinc-100">Çöp Kutusu</h3>
+          <p id="trashSubtitle" class="text-[11px] text-zinc-500">Silinen görevler geri yüklenebilir</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="emptyTrashBtn" onclick="emptyTrash()"
+            class="hidden px-2.5 py-1 rounded-lg bg-rose-950/40 hover:bg-rose-950/80 text-rose-400 border border-rose-900/50 text-[11px] font-medium transition cursor-pointer">
+            Tümünü Sil
+          </button>
+          <button onclick="closeTrashModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer text-sm px-1">✕</button>
+        </div>
+      </div>
+
+      <div id="trashListContainer" class="p-5 overflow-y-auto space-y-2 min-h-[180px]"></div>
+
+      <div id="trashFooterNote" class="hidden px-6 py-2.5 border-t border-borderSubtle text-[11px] text-zinc-500">
+        Kalıcı silme ve çöpü boşaltma işlemleri yalnızca Admin yetkisiyle yapılabilir.
+      </div>
+    </div>
+  </div>
+
   <!-- DELETE CONFIRM MODAL -->
-  <div id="deleteConfirmModal" onclick="handleBackdropClose(event, closeDeleteModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+  <div id="deleteConfirmModal" onclick="handleBackdropClose(event, closeDeleteModal)" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-sm p-5 space-y-4">
       <div class="space-y-1">
         <h3 id="deleteModalTitle" class="text-sm font-semibold text-zinc-100">Silme Onayı</h3>
@@ -415,7 +448,7 @@
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-borderSubtle">
         <button type="button" onclick="closeDeleteModal()" class="px-3.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
-        <button type="button" onclick="confirmDeleteAction()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Sil</button>
+        <button type="button" id="deleteConfirmBtn" onclick="confirmDeleteAction()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Sil</button>
       </div>
     </div>
   </div>
@@ -448,8 +481,9 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-100 text-zinc-950 text-xs font-medium shadow-xl">
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden items-center gap-3 px-3.5 py-2 rounded-lg bg-zinc-100 text-zinc-950 text-xs font-medium shadow-xl">
     <span id="toastMsg">Kaydedildi</span>
+    <button type="button" id="toastActionBtn" class="hidden px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-100 text-[11px] font-semibold transition cursor-pointer"></button>
   </div>
 
   <script>
@@ -472,6 +506,7 @@
     let state = {
       teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v5')) || [],
       tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v5')) || [],
+      deletedTasks: JSON.parse(localStorage.getItem('etkinlik_deleted_tasks_v5')) || [],
       rootPassword: localStorage.getItem('etkinlik_root_pw_v5') || 'admin2026',
       rootDisplayName: localStorage.getItem('etkinlik_root_name_v5') || 'Root Admin',
       currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
@@ -555,9 +590,15 @@
       return state.currentUser && state.currentUser.isAdmin === true;
     }
 
+    function formatNowTr() {
+      const now = new Date();
+      return now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    }
+
     function saveState(syncRemote = true) {
       try {
         localStorage.setItem('etkinlik_tasks_v5', JSON.stringify(state.tasks));
+        localStorage.setItem('etkinlik_deleted_tasks_v5', JSON.stringify(state.deletedTasks));
         localStorage.setItem('etkinlik_team_v5', JSON.stringify(state.teamMembers));
         localStorage.setItem('etkinlik_root_pw_v5', state.rootPassword);
         localStorage.setItem('etkinlik_root_name_v5', state.rootDisplayName);
@@ -570,16 +611,37 @@
       }
     }
 
-    function showToast(msg) {
+    function hideToast() {
       const toast = document.getElementById('toast');
+      const actionBtn = document.getElementById('toastActionBtn');
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+      actionBtn.classList.add('hidden');
+      actionBtn.onclick = null;
+    }
+
+    function showToast(msg, options = {}) {
+      const toast = document.getElementById('toast');
+      const actionBtn = document.getElementById('toastActionBtn');
       document.getElementById('toastMsg').textContent = msg;
+
+      if (options.actionLabel && typeof options.onAction === 'function') {
+        actionBtn.textContent = options.actionLabel;
+        actionBtn.classList.remove('hidden');
+        actionBtn.onclick = () => {
+          clearTimeout(window.__toastTimer);
+          hideToast();
+          options.onAction();
+        };
+      } else {
+        actionBtn.classList.add('hidden');
+        actionBtn.onclick = null;
+      }
+
       toast.classList.remove('hidden');
       toast.classList.add('flex');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
+      window.__toastTimer = setTimeout(hideToast, options.duration || 2800);
     }
 
     function showInlineMessage(elId, msg, isError = true) {
@@ -602,13 +664,17 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeProfileModal();
-        closePreviewModal();
-        closeNewTaskModal();
-        closeTeamModal();
+      if (e.key !== 'Escape') return;
+      const confirmModal = document.getElementById('deleteConfirmModal');
+      if (!confirmModal.classList.contains('hidden')) {
         closeDeleteModal();
+        return;
       }
+      closeProfileModal();
+      closePreviewModal();
+      closeNewTaskModal();
+      closeTeamModal();
+      closeTrashModal();
     });
 
     // URL & GOOGLE DRIVE HELPERS
@@ -984,10 +1050,14 @@
 
       renderLoginScreen();
       renderStats();
+      renderTrashBadge();
       renderTeamFilter();
       renderChecklist();
       renderWorkspace();
       updateDbStatusUI();
+      if (!document.getElementById('trashModal').classList.contains('hidden')) {
+        renderTrashList();
+      }
     }
 
     function renderStats() {
@@ -999,6 +1069,18 @@
 
       const totalVersions = state.tasks.reduce((acc, t) => acc + (t.versions ? t.versions.length : 0), 0);
       document.getElementById('totalVersionsCount').textContent = totalVersions;
+    }
+
+    function renderTrashBadge() {
+      const badge = document.getElementById('trashCountBadge');
+      if (!badge) return;
+      const count = state.deletedTasks.length;
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
     }
 
     function renderTeamFilter() {
@@ -1095,7 +1177,7 @@
                   <span class="text-[10px] font-medium text-zinc-500">${escapeHtml(task.category)}</span>
                   <div class="flex items-center gap-1.5">
                     <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(task.dueDate || '')}</span>
-                    <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Görevi Sil"
+                    <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Çöp Kutusuna Taşı"
                       class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 rounded hover:text-rose-400 text-zinc-500 transition cursor-pointer">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
@@ -1144,15 +1226,155 @@
       showToast(task.completed ? 'Tamamlandı olarak işaretlendi.' : 'Çalışılıyor olarak işaretlendi.');
     }
 
-    // DELETE CONFIRMATION (TASKS, VERSIONS, MEMBERS)
+    // TRASH & TASK RECOVERY
+    function openTrashModal() {
+      renderTrashList();
+      openModalById('trashModal');
+    }
+
+    function closeTrashModal() {
+      closeModalById('trashModal');
+    }
+
+    function renderTrashList() {
+      const container = document.getElementById('trashListContainer');
+      const subtitle = document.getElementById('trashSubtitle');
+      const emptyBtn = document.getElementById('emptyTrashBtn');
+      const footerNote = document.getElementById('trashFooterNote');
+      const isAdmin = isCurrentUserAdmin();
+      const count = state.deletedTasks.length;
+
+      subtitle.textContent = count > 0
+        ? `${count} görev geri yüklenmeyi bekliyor`
+        : 'Silinen görevler burada saklanır';
+
+      emptyBtn.classList.toggle('hidden', !(isAdmin && count > 0));
+      footerNote.classList.toggle('hidden', isAdmin || count === 0);
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500 space-y-1">
+            <p class="text-zinc-300 font-medium">Çöp Kutusu boş</p>
+            <p>Silinen görevler burada listelenir ve istediğiniz zaman geri yüklenebilir.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.deletedTasks.map(task => {
+        const member = getMember(task.assigneeId);
+        const vCount = task.versions ? task.versions.length : 0;
+        const cCount = task.comments ? task.comments.length : 0;
+        const safeId = escapeHtml(task.id);
+
+        return `
+          <div class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0 space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-[10px] text-zinc-500">
+                <span class="inline-flex items-center gap-1.5 text-zinc-300">
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${member.color}"></span>
+                  ${escapeHtml(task.category || 'Genel')}
+                </span>
+                <span>·</span>
+                <span class="font-mono">${vCount} sürüm · ${cCount} yorum</span>
+              </div>
+              <h4 class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(task.title)}</h4>
+              <div class="text-[11px] text-zinc-500">
+                ${escapeHtml(task.deletedBy || 'Ekip Üyesi')} tarafından silindi · <span class="font-mono text-[10px]">${escapeHtml(task.deletedAt || '')}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="restoreDeletedTask('${safeId}')"
+                class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-[11px] font-medium transition cursor-pointer">
+                Geri Yükle
+              </button>
+              ${isAdmin ? `
+                <button type="button" onclick="permanentlyDeleteTask('${safeId}')" title="Kalıcı Olarak Sil"
+                  class="px-2.5 py-1.5 rounded-lg hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 text-[11px] transition cursor-pointer">
+                  Kalıcı Sil
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function restoreDeletedTask(taskId) {
+      const idx = state.deletedTasks.findIndex(t => t.id === taskId);
+      if (idx === -1) return;
+
+      const [task] = state.deletedTasks.splice(idx, 1);
+      delete task.deletedAt;
+      delete task.deletedBy;
+      delete task.deletedAtIso;
+
+      if (task.assigneeId && task.assigneeId !== 'none' && !state.teamMembers.some(m => m.id === task.assigneeId)) {
+        task.assigneeId = 'none';
+      }
+
+      state.tasks.unshift(task);
+      state.selectedTaskId = task.id;
+      saveState(true);
+      showToast(`"${task.title}" geri yüklendi.`);
+    }
+
+    function permanentlyDeleteTask(taskId) {
+      if (!isCurrentUserAdmin()) {
+        showToast('Kalıcı silme için Admin yetkisi gerekir.');
+        return;
+      }
+      const task = state.deletedTasks.find(t => t.id === taskId);
+      if (!task) return;
+      pendingDelete = { type: 'permanentTask', id: taskId };
+      setDeleteModalCopy(
+        'Kalıcı Olarak Sil',
+        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevi kalıcı olarak silinecek ve geri getirilemeyecek.`,
+        'Kalıcı Sil',
+        true
+      );
+      openModalById('deleteConfirmModal');
+    }
+
+    function emptyTrash() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Bu işlem için Admin yetkisi gerekir.');
+        return;
+      }
+      if (state.deletedTasks.length === 0) return;
+      pendingDelete = { type: 'emptyTrash' };
+      setDeleteModalCopy(
+        'Çöp Kutusunu Boşalt',
+        `Çöp kutusundaki <strong class="text-zinc-100">${state.deletedTasks.length} görev</strong> kalıcı olarak silinecek ve geri getirilemeyecek.`,
+        'Tümünü Sil',
+        true
+      );
+      openModalById('deleteConfirmModal');
+    }
+
+    // DELETE CONFIRMATION (TASKS, VERSIONS, MEMBERS, PERMANENT DELETE)
+    function setDeleteModalCopy(title, htmlMsg, btnLabel, isDanger = true) {
+      document.getElementById('deleteModalTitle').textContent = title;
+      document.getElementById('deleteConfirmMessage').innerHTML = htmlMsg;
+      const btn = document.getElementById('deleteConfirmBtn');
+      btn.textContent = btnLabel;
+      btn.className = isDanger
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 cursor-pointer';
+    }
+
     function deleteTask(e, taskId) {
       if (e) e.stopPropagation();
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       pendingDelete = { type: 'task', id: taskId };
-      document.getElementById('deleteModalTitle').textContent = 'Görevi Sil';
-      document.getElementById('deleteConfirmMessage').innerHTML =
-        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevini tüm sürümleri ve yorumlarıyla silmek istiyor musunuz?`;
+      setDeleteModalCopy(
+        'Çöp Kutusuna Taşı',
+        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevi Çöp Kutusu'na taşınacak. İstediğiniz zaman geri yükleyebilirsiniz.`,
+        'Çöp Kutusuna Taşı',
+        false
+      );
       openModalById('deleteConfirmModal');
     }
 
@@ -1162,9 +1384,12 @@
       const v = task && (task.versions || []).find(item => item.id === versionId);
       if (!v) return;
       pendingDelete = { type: 'version', taskId, id: versionId };
-      document.getElementById('deleteModalTitle').textContent = 'Bağlantıyı Kaldır';
-      document.getElementById('deleteConfirmMessage').innerHTML =
-        `<strong class="text-zinc-100">${escapeHtml(v.versionTag)} · ${escapeHtml(v.fileName)}</strong> kaydını listeden kaldırmak istiyor musunuz?`;
+      setDeleteModalCopy(
+        'Bağlantıyı Kaldır',
+        `<strong class="text-zinc-100">${escapeHtml(v.versionTag)} · ${escapeHtml(v.fileName)}</strong> kaydını listeden kaldırmak istiyor musunuz?`,
+        'Sil',
+        true
+      );
       openModalById('deleteConfirmModal');
     }
 
@@ -1177,10 +1402,13 @@
       if (!member) return;
       const assignedCount = state.tasks.filter(t => t.assigneeId === memberId).length;
       pendingDelete = { type: 'member', id: memberId };
-      document.getElementById('deleteModalTitle').textContent = 'Üyeyi Sil';
-      document.getElementById('deleteConfirmMessage').innerHTML =
+      setDeleteModalCopy(
+        'Üyeyi Sil',
         `<strong class="text-zinc-100">"${escapeHtml(member.name)}"</strong> kişisini ekipten çıkarmak istiyor musunuz?` +
-        (assignedCount > 0 ? `<br><span class="text-zinc-500 mt-1 block">${assignedCount} görev "Atanmamış" durumuna geçirilir.</span>` : '');
+        (assignedCount > 0 ? `<br><span class="text-zinc-500 mt-1 block">${assignedCount} görev "Atanmamış" durumuna geçirilir.</span>` : ''),
+        'Sil',
+        true
+      );
       openModalById('deleteConfirmModal');
     }
 
@@ -1207,12 +1435,35 @@
       closeDeleteModal();
 
       if (action.type === 'task') {
-        state.tasks = state.tasks.filter(t => t.id !== action.id);
+        const idx = state.tasks.findIndex(t => t.id === action.id);
+        if (idx === -1) return;
+        const [removed] = state.tasks.splice(idx, 1);
+        const trashedTask = {
+          ...removed,
+          deletedAt: formatNowTr(),
+          deletedAtIso: new Date().toISOString(),
+          deletedBy: state.currentUser ? state.currentUser.name : 'Ekip Üyesi'
+        };
+        state.deletedTasks.unshift(trashedTask);
         if (state.selectedTaskId === action.id) {
           state.selectedTaskId = state.tasks.length > 0 ? state.tasks[0].id : null;
         }
-        saveState();
-        showToast('Görev silindi.');
+        saveState(true);
+        showToast('Görev Çöp Kutusuna taşındı.', {
+          actionLabel: 'Geri Al',
+          onAction: () => restoreDeletedTask(trashedTask.id),
+          duration: 6500
+        });
+      } else if (action.type === 'permanentTask') {
+        if (!isCurrentUserAdmin()) return;
+        state.deletedTasks = state.deletedTasks.filter(t => t.id !== action.id);
+        saveState(true);
+        showToast('Görev kalıcı olarak silindi.');
+      } else if (action.type === 'emptyTrash') {
+        if (!isCurrentUserAdmin()) return;
+        state.deletedTasks = [];
+        saveState(true);
+        showToast('Çöp Kutusu boşaltıldı.');
       } else if (action.type === 'version') {
         const task = state.tasks.find(t => t.id === action.taskId);
         if (task && task.versions) {
@@ -1446,7 +1697,7 @@
                 </select>
               </div>
 
-              <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Görevi Sil"
+              <button type="button" onclick="deleteTask(event, '${escapeHtml(task.id)}')" title="Çöp Kutusuna Taşı"
                 class="p-1.5 rounded-lg bg-obsidian hover:bg-rose-950/60 text-zinc-500 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 transition cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
@@ -1677,8 +1928,6 @@
         return;
       }
 
-      const now = new Date();
-      const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
       const uploaderName = state.currentUser ? state.currentUser.name : 'Ekip Üyesi';
 
       if (!task.versions) task.versions = [];
@@ -1692,7 +1941,7 @@
         previewUrl: info.previewUrl,
         downloadUrl: info.downloadUrl,
         imageThumbUrl: info.imageThumbUrl,
-        uploadedAt: formattedDate,
+        uploadedAt: formatNowTr(),
         uploadedBy: uploaderName,
         note
       });
@@ -1844,11 +2093,8 @@
       const text = document.getElementById('commentTextInput').value.trim();
       if (!text) return;
 
-      const now = new Date();
-      const time = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-
       if (!task.comments) task.comments = [];
-      task.comments.push({ id: 'c' + Date.now(), author, role, time, text });
+      task.comments.push({ id: 'c' + Date.now(), author, role, time: formatNowTr(), text });
       saveState();
       showToast('Yorum eklendi.');
     }
@@ -1907,6 +2153,7 @@
           body: JSON.stringify({
             action: 'saveBoard',
             tasks: state.tasks,
+            deletedTasks: state.deletedTasks,
             teamMembers: state.teamMembers,
             rootPassword: state.rootPassword,
             rootDisplayName: state.rootDisplayName
@@ -1940,6 +2187,7 @@
           state.dbStatus = 'connected';
           if (json.data) {
             state.tasks = Array.isArray(json.data.tasks) ? json.data.tasks : [];
+            state.deletedTasks = Array.isArray(json.data.deletedTasks) ? json.data.deletedTasks : [];
             state.teamMembers = Array.isArray(json.data.teamMembers) ? json.data.teamMembers : [];
             if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
             if (json.data.rootDisplayName) state.rootDisplayName = json.data.rootDisplayName;
