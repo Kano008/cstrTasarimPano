@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanıtım & Tasarım Ekibi | Ortak Çalışma Panosu</title>
+  <title>Tanıtım & Tasarım Ekibi | Çalışma Panosu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -19,9 +19,9 @@
           },
           colors: {
             obsidian: '#09090b',
-            surface: '#121215',
-            surfaceHover: '#18181b',
-            borderSubtle: '#27272a',
+            surface: '#111114',
+            surfaceHover: '#17171b',
+            borderSubtle: '#222227',
           }
         }
       }
@@ -33,11 +33,11 @@
       color: #f4f4f5;
     }
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
-      background: #09090b;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
       background: #27272a;
@@ -48,15 +48,18 @@
     }
     .custom-checkbox {
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 5px;
       border: 1.5px solid #52525b;
-      background: #09090b;
+      background: transparent;
       cursor: pointer;
       display: grid;
       place-content: center;
       transition: all 0.15s ease;
+    }
+    .custom-checkbox:hover {
+      border-color: #a1a1aa;
     }
     .custom-checkbox:checked {
       background: #fafafa;
@@ -64,148 +67,137 @@
     }
     .custom-checkbox:checked::before {
       content: "";
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
       background-color: #09090b;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-zinc-700 selection:text-white">
+<body class="min-h-screen flex flex-col antialiased selection:bg-zinc-800 selection:text-white">
 
   <!-- LOGIN OVERLAY -->
   <div id="loginOverlay" class="fixed inset-0 z-50 bg-obsidian flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-surface border border-borderSubtle rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
-      <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold shadow-lg mb-1">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+    <div class="w-full max-w-sm bg-surface border border-borderSubtle rounded-2xl p-6 sm:p-7 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
           </svg>
         </div>
-        <h1 class="text-lg font-semibold text-zinc-100 tracking-tight">Tanıtım & Tasarım Çalışma Panosu</h1>
-        <p class="text-xs text-zinc-500">Şubat Türkiye Geneli Etkinliği • Ekip Girişi</p>
+        <h1 class="text-base font-semibold text-zinc-100 tracking-tight">Tanıtım & Tasarım Panosu</h1>
+        <p class="text-xs text-zinc-500">Şubat Etkinliği • Ekip Girişi</p>
       </div>
 
-      <!-- Mode Tabs -->
-      <div class="grid grid-cols-2 p-1 rounded-xl bg-obsidian border border-borderSubtle text-xs font-medium">
-        <button type="button" id="tabMemberLogin" onclick="setLoginMode('member')" class="py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer">Ekip Üyesi Girişi</button>
-        <button type="button" id="tabRootLogin" onclick="setLoginMode('root')" class="py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer">Root Admin Girişi</button>
+      <div class="grid grid-cols-2 p-1 rounded-lg bg-obsidian border border-borderSubtle text-xs font-medium">
+        <button type="button" id="tabMemberLogin" onclick="setLoginMode('member')" class="py-1.5 rounded-md bg-zinc-800 text-zinc-100 transition cursor-pointer">Ekip Üyesi</button>
+        <button type="button" id="tabRootLogin" onclick="setLoginMode('root')" class="py-1.5 rounded-md text-zinc-500 hover:text-zinc-300 transition cursor-pointer">Admin</button>
       </div>
 
-      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
         <div id="memberSelectWrapper">
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Adınız / Ekip Üyesi</label>
-          <select id="loginMemberSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">Ekip Üyesi</label>
+          <select id="loginMemberSelect" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
           </select>
         </div>
 
         <div>
-          <label id="loginPasswordLabel" class="block text-xs font-medium text-zinc-400 mb-1.5">Kişisel Şifreniz</label>
-          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          <label id="loginPasswordLabel" class="block text-[11px] font-medium text-zinc-400 mb-1.5">Şifre</label>
+          <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
         </div>
 
         <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/30 border border-rose-900/50 px-3 py-2 rounded-lg"></p>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition cursor-pointer">
-          Panoya Giriş Yap
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition cursor-pointer">
+          Giriş Yap
         </button>
       </form>
 
-      <div class="pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-[11px] text-zinc-500">
-        <span id="loginSheetsStatusText">Veritabanı durumu kontrol ediliyor...</span>
-        <button type="button" onclick="openSheetsModal()" class="text-zinc-400 hover:text-zinc-200 underline cursor-pointer">Sheets Ayarı</button>
+      <div class="pt-3 border-t border-borderSubtle flex items-center justify-center gap-2 text-[11px] text-zinc-500">
+        <span id="loginDbDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="loginDbStatus">Veri tabanı kontrol ediliyor...</span>
       </div>
     </div>
   </div>
 
   <!-- TOP NAVIGATION -->
   <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-borderSubtle">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-950 flex items-center justify-center font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 4v-4m0 0h4m-4 0l4 4"/>
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-7 h-7 rounded-md bg-zinc-100 text-zinc-950 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-zinc-100">Tanıtım & Tasarım Panosu</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-borderSubtle">Şubat Etkinliği</span>
-          </div>
-          <p class="text-xs text-zinc-500 hidden md:block">Türkiye Geneli Organizasyon • Ortak Çalışma Alanı</p>
-        </div>
+        <h1 class="text-sm font-semibold tracking-tight text-zinc-100 truncate">Tanıtım & Tasarım</h1>
+        <span class="hidden sm:inline-block text-[11px] text-zinc-500 border-l border-borderSubtle pl-2.5">Şubat Etkinliği</span>
       </div>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <div id="activeUserBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs">
-          <span id="activeUserDot" class="w-2 h-2 rounded-full bg-zinc-100"></span>
-          <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
-          <span id="activeUserRoleTag" class="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 font-mono">ADMIN</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="dbStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-[11px] text-zinc-400">
+          <span id="dbStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="dbStatusText" class="hidden sm:inline">Bağlanıyor...</span>
         </div>
 
-        <button onclick="fetchFromGoogleSheets(true)" title="Sheets'ten Verileri Yenile" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <div id="activeUserBadge" class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-[11px]">
+          <span id="activeUserDot" class="w-1.5 h-1.5 rounded-full bg-zinc-100"></span>
+          <span id="activeUserName" class="text-zinc-200 font-medium">Root Admin</span>
+          <span id="activeUserRoleTag" class="text-[10px] text-zinc-500 font-mono">ADMIN</span>
+        </div>
+
+        <button onclick="fetchFromDatabase(true)" title="Verileri Yenile" class="p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
 
-        <button onclick="openSheetsModal()" id="sheetsStatusBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 transition cursor-pointer">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <span class="hidden md:inline" id="syncLabel">Sheets & Kurulum</span>
-        </button>
-
-        <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <button onclick="openNewTaskModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span>Yeni Görev</span>
         </button>
 
-        <button onclick="logoutUser()" title="Çıkış Yap" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
+        <button onclick="logoutUser()" title="Çıkış Yap" class="p-1.5 rounded-lg hover:bg-surface border border-transparent hover:border-borderSubtle text-zinc-400 hover:text-zinc-100 transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- PROGRESS & TEAM FILTER BAR -->
-  <section class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-5 pb-3">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-      <div class="lg:col-span-4 bg-surface border border-borderSubtle rounded-xl p-4 flex items-center justify-between gap-4">
-        <div class="space-y-1 flex-1">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-zinc-400 font-medium">Genel Tamamlanma</span>
-            <span class="font-mono font-semibold text-zinc-100" id="progressText">0 / 0 (0%)</span>
+  <!-- COMPACT PROGRESS & FILTER STRIP -->
+  <section class="max-w-[1480px] w-full mx-auto px-4 sm:px-6 pt-4 pb-2">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 py-2.5 border-b border-borderSubtle">
+      <div class="flex items-center gap-4 min-w-[240px] lg:max-w-xs flex-1">
+        <div class="flex-1 space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-zinc-500">Tamamlanma</span>
+            <span class="font-mono text-zinc-200" id="progressText">0/0 · 0%</span>
           </div>
-          <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+          <div class="w-full h-1 bg-zinc-900 rounded-full overflow-hidden">
             <div id="progressBar" class="h-full bg-zinc-100 rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
-        <div class="text-right pl-3 border-l border-borderSubtle">
-          <div class="text-lg font-bold text-zinc-100 font-mono" id="totalVersionsCount">0</div>
-          <div class="text-[11px] text-zinc-500">Dosya Sürümü</div>
+        <div class="text-right pl-3 border-l border-borderSubtle shrink-0">
+          <div class="text-xs font-semibold text-zinc-100 font-mono leading-tight" id="totalVersionsCount">0</div>
+          <div class="text-[10px] text-zinc-500">Sürüm</div>
         </div>
       </div>
 
-      <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2" id="teamFilterContainer"></div>
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 flex-1">
+        <div class="flex flex-wrap items-center gap-1.5" id="teamFilterContainer"></div>
         <div id="adminTeamBtnWrapper"></div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN SPLIT WORKSPACE -->
-  <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-3">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Tasarım Kontrol Listesi</h2>
-        <span class="text-[11px] text-zinc-500">Detay için görevi seçin</span>
-      </div>
-
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- Left Checklist -->
+    <div class="lg:col-span-4 flex flex-col gap-3">
       <div class="flex gap-2">
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" oninput="renderChecklist()" placeholder="Tasarım ara..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
+          <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" oninput="renderChecklist()" placeholder="Görev ara..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-600">
         </div>
-        <select id="categoryFilter" onchange="renderChecklist()" class="px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-300 focus:outline-none focus:border-zinc-500">
-          <option value="ALL">Tüm Kategoriler</option>
+        <select id="categoryFilter" onchange="renderChecklist()" class="px-2.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-300 focus:outline-none focus:border-zinc-600">
+          <option value="ALL">Tümü</option>
           <option value="Sosyal Medya">Sosyal Medya</option>
           <option value="Baskı & Afiş">Baskı & Afiş</option>
           <option value="Sahne & LED">Sahne & LED</option>
@@ -214,28 +206,29 @@
         </select>
       </div>
 
-      <div id="checklistContainer" class="space-y-2 max-h-[calc(100vh-290px)] overflow-y-auto pr-1"></div>
+      <div id="checklistContainer" class="space-y-1.5 lg:max-h-[calc(100vh-200px)] overflow-y-auto pr-1"></div>
     </div>
 
-    <div class="lg:col-span-7 xl:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[620px] flex flex-col overflow-hidden" id="workspacePanel"></div>
+    <!-- Right Detail Panel -->
+    <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-2xl min-h-[580px] flex flex-col overflow-hidden" id="workspacePanel"></div>
   </main>
 
   <!-- NEW TASK MODAL -->
-  <div id="newTaskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
-        <h3 class="text-base font-semibold text-zinc-100">Yeni Tasarım Görevi Ekle</h3>
-        <button onclick="closeNewTaskModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
+  <div id="newTaskModal" onclick="handleBackdropClose(event, closeNewTaskModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-borderSubtle">
+        <h3 class="text-sm font-semibold text-zinc-100">Yeni Görev</h3>
+        <button onclick="closeNewTaskModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer text-sm">✕</button>
       </div>
-      <form onsubmit="handleCreateTask(event)" class="space-y-4">
+      <form onsubmit="handleCreateTask(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1">Tasarım / Çalışma Başlığı *</label>
-          <input type="text" id="newTaskTitle" required placeholder="Örn: Konuşmacı Duyuru Postu (Instagram)" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
+          <label class="block text-[11px] font-medium text-zinc-400 mb-1">Başlık *</label>
+          <input type="text" id="newTaskTitle" required placeholder="Örn: Konuşmacı Duyuru Postu" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-100 focus:outline-none focus:border-zinc-500">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Kategori</label>
-            <select id="newTaskCategory" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Kategori</label>
+            <select id="newTaskCategory" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-200 focus:outline-none focus:border-zinc-500">
               <option value="Sosyal Medya">Sosyal Medya</option>
               <option value="Baskı & Afiş">Baskı & Afiş</option>
               <option value="Sahne & LED">Sahne & LED</option>
@@ -244,204 +237,176 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Sorumlu Kişi (Renk Ataması)</label>
-            <select id="newTaskAssignee" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none"></select>
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Sorumlu</label>
+            <select id="newTaskAssignee" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-200 focus:outline-none focus:border-zinc-500"></select>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Teslim Tarihi</label>
-            <input type="date" id="newTaskDueDate" value="2027-02-10" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Teslim Tarihi</label>
+            <input type="date" id="newTaskDueDate" value="2027-02-10" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-200 focus:outline-none focus:border-zinc-500">
           </div>
           <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Ölçü / Format Notu</label>
-            <input type="text" id="newTaskSpecs" placeholder="Örn: 1080x1350px, CMYK PDF" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none">
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Ölçü / Format</label>
+            <input type="text" id="newTaskSpecs" placeholder="1080×1350px, PDF" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-200 focus:outline-none focus:border-zinc-500">
           </div>
         </div>
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1">Tasarım Detayları & Brief</label>
-          <textarea id="newTaskDesc" rows="3" placeholder="Metin içeriği, kullanılacak logolar ve tasarım beklentileri..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm text-zinc-200 focus:outline-none"></textarea>
+          <label class="block text-[11px] font-medium text-zinc-400 mb-1">Brief</label>
+          <textarea id="newTaskDesc" rows="3" placeholder="Metin, logo ve tasarım beklentileri..." class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-200 focus:outline-none focus:border-zinc-500"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeNewTaskModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
-          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 cursor-pointer">Çalışma Sayfası Oluştur</button>
+          <button type="button" onclick="closeNewTaskModal()" class="px-3.5 py-2 rounded-lg text-xs text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-zinc-100 hover:bg-white text-zinc-950 cursor-pointer">Oluştur</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ADMIN TEAM & PASSWORD MANAGEMENT MODAL -->
-  <div id="teamModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+  <!-- ADMIN TEAM MODAL -->
+  <div id="teamModal" onclick="handleBackdropClose(event, closeTeamModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
         <div>
-          <h3 class="text-base font-semibold text-zinc-100">Ekip, Şifre & Root Yetki Yönetimi</h3>
-          <p class="text-xs text-zinc-500">Yalnızca Admin yetkisine sahip kullanıcılar kişi ve şifre düzenleyebilir</p>
+          <h3 class="text-sm font-semibold text-zinc-100">Ekip & Yetki Yönetimi</h3>
+          <p class="text-[11px] text-zinc-500">Üye, renk ve şifre ayarları</p>
         </div>
-        <button onclick="closeTeamModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
+        <button onclick="closeTeamModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer text-sm">✕</button>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-6 text-xs text-zinc-300">
+      <div class="p-6 overflow-y-auto space-y-5 text-xs text-zinc-300">
         <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="font-semibold text-zinc-100 block">Root Yönetici Şifresi</span>
-            <span class="text-[11px] text-zinc-500">Acil durum ve tam yönetici girişi için kullanılan ana şifre</span>
+            <span class="font-medium text-zinc-100 block">Admin Şifresi</span>
+            <span class="text-[11px] text-zinc-500">Tam yönetici girişi için kullanılır</span>
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" id="rootPasswordEditInput" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 w-36 focus:outline-none">
-            <button type="button" onclick="updateRootPassword()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium transition cursor-pointer">Güncelle</button>
+            <input type="text" id="rootPasswordEditInput" class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 w-36 focus:outline-none focus:border-zinc-500">
+            <button type="button" onclick="updateRootPassword()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium transition cursor-pointer">Kaydet</button>
           </div>
         </div>
 
         <form onsubmit="handleAddMember(event)" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
-          <h4 class="font-semibold text-zinc-100">Yeni Ekip Üyesi Tanımla</h4>
+          <h4 class="font-medium text-zinc-100">Yeni Üye Ekle</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] text-zinc-500 mb-1">Ad Soyad *</label>
               <input type="text" id="newMemberName" required placeholder="Ad Soyad" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-500 mb-1">Görev / Unvan</label>
-              <input type="text" id="newMemberRole" placeholder="Örn: Sosyal Medya Tasarımcısı" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <label class="block text-[11px] text-zinc-500 mb-1">Rol</label>
+              <input type="text" id="newMemberRole" placeholder="Örn: Sosyal Medya" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-zinc-500 mb-1">Giriş Şifresi *</label>
-              <input type="text" id="newMemberPassword" required placeholder="Şifre belirleyin" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
+              <label class="block text-[11px] text-zinc-500 mb-1">Şifre *</label>
+              <input type="text" id="newMemberPassword" required placeholder="Giriş şifresi" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-500 mb-1">Yetki Seviyesi</label>
-              <select id="newMemberIsAdmin" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
-                <option value="false">Standart Üye (Tasarım & Yorum)</option>
-                <option value="true">Admin (Kişi & Şifre Yönetimi Dahil)</option>
+              <label class="block text-[11px] text-zinc-500 mb-1">Yetki</label>
+              <select id="newMemberIsAdmin" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
+                <option value="false">Standart Üye</option>
+                <option value="true">Admin</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] text-zinc-500 mb-1.5">Checklist Şerit Rengi</label>
+            <label class="block text-[11px] text-zinc-500 mb-1.5">Etiket Rengi</label>
             <div id="colorPalettePicker" class="flex flex-wrap items-center gap-2"></div>
           </div>
 
           <div class="flex justify-end pt-1">
-            <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs transition cursor-pointer">
-              + Üyeyi Kaydet
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs transition cursor-pointer">
+              Üye Ekle
             </button>
           </div>
         </form>
 
         <div class="space-y-2">
-          <h4 class="font-semibold text-zinc-100">Kayıtlı Ekip Üyeleri (<span id="teamCountBadge">0</span>)</h4>
-          <div id="teamMembersListModal" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          <h4 class="font-medium text-zinc-400 text-[11px] uppercase tracking-wider">Kayıtlı Üyeler (<span id="teamCountBadge">0</span>)</h4>
+          <div id="teamMembersListModal" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DELETE CONFIRMATION MODAL -->
-  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-        </div>
-        <div>
-          <h3 id="deleteModalTitle" class="text-base font-semibold text-zinc-100">Silme Onayı</h3>
-          <p id="deleteConfirmMessage" class="text-xs text-zinc-400 mt-1 leading-relaxed"></p>
-        </div>
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteConfirmModal" onclick="handleBackdropClose(event, closeDeleteModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="space-y-1">
+        <h3 id="deleteModalTitle" class="text-sm font-semibold text-zinc-100">Silme Onayı</h3>
+        <p id="deleteConfirmMessage" class="text-xs text-zinc-400 leading-relaxed"></p>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-borderSubtle">
-        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
-        <button type="button" onclick="confirmDeleteAction()" class="px-4 py-2 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Evet, Sil</button>
+        <button type="button" onclick="closeDeleteModal()" class="px-3.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:bg-zinc-900 cursor-pointer">Vazgeç</button>
+        <button type="button" onclick="confirmDeleteAction()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Sil</button>
       </div>
     </div>
   </div>
 
-  <!-- GOOGLE SHEETS & DRIVE SETUP MODAL -->
-  <div id="sheetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle">
-        <div>
-          <h3 class="text-base font-semibold text-zinc-100">Google Sheets & Drive Entegrasyonu</h3>
-          <p class="text-xs text-zinc-500">Dosyalar Google Drive klasörüne yüklenir, pano verileri Google Sheets'te tutulur</p>
+  <!-- FILE PREVIEW MODAL -->
+  <div id="previewModal" onclick="handleBackdropClose(event, closePreviewModal)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-borderSubtle gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="previewModalTag" class="hidden px-1.5 py-0.5 rounded bg-zinc-900 border border-borderSubtle font-mono text-[10px] text-zinc-300 shrink-0"></span>
+          <h3 id="previewModalTitle" class="text-sm font-medium text-zinc-100 truncate">Önizleme</h3>
         </div>
-        <button onclick="closeSheetsModal()" class="text-zinc-500 hover:text-zinc-200 cursor-pointer">✕</button>
-      </div>
-      <div class="p-6 overflow-y-auto space-y-5 text-xs text-zinc-300">
-        <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
-          <label class="block font-semibold text-zinc-100">1. Google Apps Script Web App URL</label>
-          <div class="flex gap-2">
-            <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-zinc-100 font-mono text-xs focus:outline-none focus:border-zinc-500">
-            <button onclick="saveAppsScriptUrl()" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium cursor-pointer">Bağla</button>
-          </div>
-          <p class="text-zinc-500">Kalıcı olması için aynı linki <code class="text-zinc-300">index.html</code> içindeki <code class="text-zinc-300">DEFAULT_APPS_SCRIPT_URL</code> satırına yapıştırıp GitHub'a yükleyin.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FILE PREVIEW MODAL (IMAGE & DRIVE EMBED) -->
-  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <div class="bg-surface border border-borderSubtle rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-borderSubtle">
-        <div class="flex items-center gap-3 min-w-0">
-          <h3 id="previewModalTitle" class="text-sm font-semibold text-zinc-100 truncate">Dosya Önizleme</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="previewModalOpenBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-borderSubtle text-zinc-200 text-xs transition">
+            Drive'da Aç ↗
+          </a>
           <a id="previewModalDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
-            class="px-3 py-1 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium shrink-0">
+            class="hidden px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition">
             İndir ↓
           </a>
+          <button onclick="closePreviewModal()" class="text-zinc-400 hover:text-zinc-100 px-1.5 py-1 cursor-pointer text-sm">✕</button>
         </div>
-        <button onclick="closePreviewModal()" class="text-zinc-400 hover:text-zinc-100 px-2 py-1 cursor-pointer">✕</button>
       </div>
-      <div id="previewModalBody" class="p-4 flex-1 overflow-auto flex items-center justify-center bg-obsidian min-h-[380px]"></div>
+      <div id="previewModalBody" class="p-3 sm:p-4 flex-1 overflow-auto bg-obsidian flex flex-col items-center justify-center min-h-[420px]"></div>
+      <p class="px-5 py-2 border-t border-borderSubtle text-[11px] text-zinc-500 text-center">
+        Önizleme görüntülenmiyorsa Drive paylaşım iznini "Bağlantıya sahip olan herkes görüntüleyebilir" yapın.
+      </p>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-xs font-medium shadow-xl">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-100 text-zinc-950 text-xs font-medium shadow-xl">
     <span id="toastMsg">Kaydedildi</span>
   </div>
 
   <script>
-    // =========================================================================
-    // BURAYA GOOGLE APPS SCRIPT WEB APP URL'NİZİ YAPIŞTIRIN:
-    // Örnek: const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx.../exec';
-    // =========================================================================
-    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw7XKj9YJsrrw61pIhNWBIxetJr1FnW6ti0NLA_AVtYBl4uTTpRDqwUVjj-RTn1_F6v/exec';
-
-    const resolvedDefaultUrl = DEFAULT_APPS_SCRIPT_URL.startsWith('http') ? DEFAULT_APPS_SCRIPT_URL.trim() : '';
+    const DB_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7XKj9YJsrrw61pIhNWBIxetJr1FnW6ti0NLA_AVtYBl4uTTpRDqwUVjj-RTn1_F6v/exec';
 
     const COLOR_PALETTE = [
-      { hex: '#e4e4e7', name: 'Gümüş Beyaz' },
-      { hex: '#60a5fa', name: 'Soğuk Mavi' },
+      { hex: '#e4e4e7', name: 'Gümüş' },
+      { hex: '#60a5fa', name: 'Mavi' },
       { hex: '#34d399', name: 'Zümrüt' },
       { hex: '#fbbf24', name: 'Kehribar' },
-      { hex: '#a78bfa', name: 'Soft Mor' },
-      { hex: '#f472b6', name: 'Gül Kurusu' },
-      { hex: '#38bdf8', name: 'Buz Mavisi' },
+      { hex: '#a78bfa', name: 'Mor' },
+      { hex: '#f472b6', name: 'Gül' },
+      { hex: '#38bdf8', name: 'Buz' },
       { hex: '#fb923c', name: 'Bakır' },
-      { hex: '#a3e635', name: 'Fıstık Yeşili' },
+      { hex: '#a3e635', name: 'Yeşil' },
       { hex: '#f87171', name: 'Mercan' }
     ];
 
-    const DEFAULT_TEAM = [];
-    const DEFAULT_TASKS = [];
-
     let state = {
-      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v5')) || DEFAULT_TEAM,
-      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v5')) || DEFAULT_TASKS,
+      teamMembers: JSON.parse(localStorage.getItem('etkinlik_team_v5')) || [],
+      tasks: JSON.parse(localStorage.getItem('etkinlik_tasks_v5')) || [],
       rootPassword: localStorage.getItem('etkinlik_root_pw_v5') || 'admin2026',
       currentUser: JSON.parse(sessionStorage.getItem('etkinlik_session_user')) || null,
       selectedTaskId: null,
       filterAssignee: 'ALL',
       activeTab: 'versions',
-      appsScriptUrl: resolvedDefaultUrl || localStorage.getItem('etkinlik_sheets_url') || '',
       selectedNewColor: COLOR_PALETTE[0].hex,
       loginMode: 'member',
-      isLoadingRemote: false,
-      isUploadingFile: false
+      dbStatus: DB_ENDPOINT ? 'connecting' : 'error',
+      expandedPreviewId: null
     };
 
     let pendingDelete = null;
@@ -460,11 +425,11 @@
         localStorage.setItem('etkinlik_team_v5', JSON.stringify(state.teamMembers));
         localStorage.setItem('etkinlik_root_pw_v5', state.rootPassword);
       } catch (e) {
-        showToast('Yerel önbellek uyarısı: Veriler Google Sheets ile eşitleniyor.');
+        showToast('Yerel önbellek dolu, veriler veri tabanına kaydediliyor.');
       }
       renderAll();
-      if (syncRemote && state.appsScriptUrl) {
-        syncToGoogleSheets();
+      if (syncRemote && DB_ENDPOINT) {
+        syncToDatabase();
       }
     }
 
@@ -473,25 +438,175 @@
       document.getElementById('toastMsg').textContent = msg;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
-      setTimeout(() => {
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 3000);
+      }, 2800);
     }
 
-    // AUTHENTICATION LOGIC
+    function handleBackdropClose(e, closeFn) {
+      if (e.target === e.currentTarget) closeFn();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+        closeNewTaskModal();
+        closeTeamModal();
+        closeDeleteModal();
+      }
+    });
+
+    // URL & GOOGLE DRIVE HELPERS
+    function sanitizeUrl(url) {
+      if (!url) return '';
+      try {
+        const parsed = new URL(String(url).trim());
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+        return '';
+      } catch {
+        return '';
+      }
+    }
+
+    function parseDriveLink(rawUrl) {
+      const safeUrl = sanitizeUrl(rawUrl);
+      if (!safeUrl) return { valid: false };
+
+      const folderMatch = safeUrl.match(/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?)?folders\/([a-zA-Z0-9_-]{10,})/);
+      if (folderMatch) {
+        const id = folderMatch[1];
+        return {
+          valid: true,
+          kind: 'folder',
+          fileId: id,
+          viewUrl: safeUrl,
+          previewUrl: `https://drive.google.com/embeddedfolderview?id=${id}#grid`,
+          downloadUrl: '',
+          imageThumbUrl: ''
+        };
+      }
+
+      const docsMatch = safeUrl.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (docsMatch) {
+        const docType = docsMatch[1];
+        const id = docsMatch[2];
+        return {
+          valid: true,
+          kind: docType,
+          fileId: id,
+          viewUrl: safeUrl,
+          previewUrl: `https://docs.google.com/${docType}/d/${id}/preview`,
+          downloadUrl: '',
+          imageThumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`
+        };
+      }
+
+      const fileMatch = safeUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (fileMatch) {
+        const id = fileMatch[1];
+        return {
+          valid: true,
+          kind: 'file',
+          fileId: id,
+          viewUrl: `https://drive.google.com/file/d/${id}/view`,
+          previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+          imageThumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`
+        };
+      }
+
+      if (safeUrl.includes('drive.google.com/')) {
+        try {
+          const u = new URL(safeUrl);
+          const id = u.searchParams.get('id');
+          if (id && /^[a-zA-Z0-9_-]{10,}$/.test(id)) {
+            return {
+              valid: true,
+              kind: 'file',
+              fileId: id,
+              viewUrl: `https://drive.google.com/file/d/${id}/view`,
+              previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+              downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+              imageThumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w800`
+            };
+          }
+        } catch {}
+      }
+
+      return {
+        valid: true,
+        kind: 'external',
+        fileId: '',
+        viewUrl: safeUrl,
+        previewUrl: '',
+        downloadUrl: '',
+        imageThumbUrl: ''
+      };
+    }
+
+    function getVersionLinkMeta(v) {
+      if (v.fileId && v.previewUrl) {
+        return {
+          kind: v.driveKind || 'file',
+          fileId: v.fileId,
+          viewUrl: sanitizeUrl(v.viewUrl) || `https://drive.google.com/file/d/${v.fileId}/view`,
+          previewUrl: sanitizeUrl(v.previewUrl) || `https://drive.google.com/file/d/${v.fileId}/preview`,
+          downloadUrl: sanitizeUrl(v.downloadUrl),
+          imageThumbUrl: sanitizeUrl(v.imageThumbUrl) || `https://drive.google.com/thumbnail?id=${v.fileId}&sz=w800`
+        };
+      }
+      const parsed = parseDriveLink(v.viewUrl || v.previewUrl || '');
+      return {
+        kind: v.driveKind || parsed.kind || 'external',
+        fileId: v.fileId || parsed.fileId || '',
+        viewUrl: parsed.viewUrl || sanitizeUrl(v.viewUrl),
+        previewUrl: parsed.previewUrl || sanitizeUrl(v.previewUrl),
+        downloadUrl: sanitizeUrl(v.downloadUrl) || parsed.downloadUrl || '',
+        imageThumbUrl: sanitizeUrl(v.imageThumbUrl) || parsed.imageThumbUrl || ''
+      };
+    }
+
+    function getDriveKindLabel(kind) {
+      if (kind === 'folder') return 'Drive Klasörü';
+      if (kind === 'document') return 'Google Doküman';
+      if (kind === 'spreadsheets') return 'Google Tablo';
+      if (kind === 'presentation') return 'Google Sunum';
+      if (kind === 'external') return 'Bağlantı';
+      return 'Google Drive';
+    }
+
+    // AUTHENTICATION
+    function updateDbStatusUI() {
+      const dot = document.getElementById('dbStatusDot');
+      const text = document.getElementById('dbStatusText');
+      const loginDot = document.getElementById('loginDbDot');
+      const loginText = document.getElementById('loginDbStatus');
+
+      if (state.dbStatus === 'connecting') {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        if (text) text.textContent = 'Eşitleniyor...';
+        if (loginDot) loginDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        if (loginText) loginText.textContent = 'Veri tabanı kontrol ediliyor...';
+      } else if (state.dbStatus === 'connected') {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        if (text) text.textContent = 'Veri Tabanı Aktif';
+        if (loginDot) loginDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        if (loginText) loginText.textContent = 'Veri Tabanı Bağlı';
+      } else {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+        if (text) text.textContent = 'Bağlantı Yok';
+        if (loginDot) loginDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+        if (loginText) loginText.textContent = 'Veri tabanı bağlantısı kurulamadı';
+      }
+    }
+
     function renderLoginScreen() {
       const overlay = document.getElementById('loginOverlay');
-      const statusText = document.getElementById('loginSheetsStatusText');
-      if (statusText) {
-        if (state.isLoadingRemote) {
-          statusText.textContent = '↻ Veritabanı yükleniyor...';
-        } else if (state.appsScriptUrl) {
-          statusText.textContent = '● Ortak Google Sheets & Drive Aktif';
-        } else {
-          statusText.textContent = '○ Veritabanı bağlı değil (Root Admin ile giriş yapın)';
-        }
-      }
+      updateDbStatusUI();
 
       if (state.currentUser) {
         overlay.classList.add('hidden');
@@ -504,7 +619,7 @@
       overlay.classList.remove('hidden');
       const select = document.getElementById('loginMemberSelect');
       if (state.teamMembers.length === 0) {
-        select.innerHTML = `<option value="">Kayıtlı ekip üyesi yok (Root Admin ile giriş yapın)</option>`;
+        select.innerHTML = `<option value="">Üye yok (Admin ile giriş yapın)</option>`;
       } else {
         select.innerHTML = state.teamMembers.map(m =>
           `<option value="${m.id}">${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`
@@ -523,14 +638,14 @@
 
       if (mode === 'root') {
         memberWrapper.classList.add('hidden');
-        pwLabel.textContent = 'Root Yönetici Şifresi';
-        tabRoot.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer';
-        tabMember.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
+        pwLabel.textContent = 'Admin Şifresi';
+        tabRoot.className = 'py-1.5 rounded-md bg-zinc-800 text-zinc-100 transition cursor-pointer';
+        tabMember.className = 'py-1.5 rounded-md text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
       } else {
         memberWrapper.classList.remove('hidden');
-        pwLabel.textContent = 'Kişisel Şifreniz';
-        tabMember.className = 'py-2 rounded-lg bg-zinc-800 text-zinc-100 transition cursor-pointer';
-        tabRoot.className = 'py-2 rounded-lg text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
+        pwLabel.textContent = 'Şifre';
+        tabMember.className = 'py-1.5 rounded-md bg-zinc-800 text-zinc-100 transition cursor-pointer';
+        tabRoot.className = 'py-1.5 rounded-md text-zinc-500 hover:text-zinc-300 transition cursor-pointer';
       }
     }
 
@@ -544,16 +659,16 @@
           state.currentUser = {
             id: 'root',
             name: 'Root Admin',
-            role: 'Sistem Yöneticisi',
+            role: 'Yönetici',
             color: '#fafafa',
             isAdmin: true
           };
           sessionStorage.setItem('etkinlik_session_user', JSON.stringify(state.currentUser));
           errEl.classList.add('hidden');
           renderAll();
-          showToast('Root Admin olarak giriş yapıldı');
+          showToast('Yönetici girişi yapıldı');
         } else {
-          errEl.textContent = 'Hatalı Root şifresi girdiniz.';
+          errEl.textContent = 'Hatalı şifre.';
           errEl.classList.remove('hidden');
         }
         return;
@@ -562,7 +677,7 @@
       const memberId = document.getElementById('loginMemberSelect').value;
       const member = state.teamMembers.find(m => m.id === memberId);
       if (!member) {
-        errEl.textContent = 'Kayıtlı ekip üyesi bulunamadı. Root Admin sekmesinden giriş yapabilirsiniz.';
+        errEl.textContent = 'Kayıtlı üye bulunamadı. Admin sekmesinden giriş yapın.';
         errEl.classList.remove('hidden');
         return;
       }
@@ -580,7 +695,7 @@
         renderAll();
         showToast(`Hoş geldin, ${member.name}`);
       } else {
-        errEl.textContent = 'Seçili kullanıcı için şifre hatalı.';
+        errEl.textContent = 'Şifre hatalı.';
         errEl.classList.remove('hidden');
       }
     }
@@ -605,14 +720,14 @@
       renderTeamFilter();
       renderChecklist();
       renderWorkspace();
-      updateSyncStatusUI();
+      updateDbStatusUI();
     }
 
     function renderStats() {
       const total = state.tasks.length;
       const done = state.tasks.filter(t => t.completed).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      document.getElementById('progressText').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('progressText').textContent = `${done}/${total} · ${pct}%`;
       document.getElementById('progressBar').style.width = `${pct}%`;
 
       const totalVersions = state.tasks.reduce((acc, t) => acc + (t.versions ? t.versions.length : 0), 0);
@@ -623,39 +738,35 @@
       const container = document.getElementById('teamFilterContainer');
       const allActive = state.filterAssignee === 'ALL';
       let html = `
-        <button onclick="setAssigneeFilter('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${allActive ? 'bg-zinc-100 text-zinc-950' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border border-borderSubtle'}">
-          Tümü (${state.tasks.length})
+        <button onclick="setAssigneeFilter('ALL')" class="px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer ${allActive ? 'bg-zinc-100 text-zinc-950' : 'text-zinc-400 hover:text-zinc-200 hover:bg-surface border border-transparent hover:border-borderSubtle'}">
+          Tümü <span class="opacity-60 font-mono text-[10px] ml-0.5">${state.tasks.length}</span>
         </button>
       `;
 
-      if (state.teamMembers.length === 0) {
-        html += `<span class="text-xs text-zinc-500 px-2">${state.isLoadingRemote ? 'Ekip veritabanı yükleniyor...' : 'Henüz ekip üyesi tanımlanmadı'}</span>`;
-      } else {
-        state.teamMembers.forEach(m => {
-          const count = state.tasks.filter(t => t.assigneeId === m.id).length;
-          const active = state.filterAssignee === m.id;
-          html += `
-            <button onclick="setAssigneeFilter('${m.id}')"
-              class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800 text-zinc-100 border-zinc-600' : 'bg-obsidian text-zinc-400 hover:text-zinc-200 border-borderSubtle'}">
-              <span class="w-2 h-2 rounded-full" style="background-color: ${m.color}"></span>
-              <span>${escapeHtml(m.name.split(' ')[0])}</span>
-              <span class="opacity-60 font-mono text-[11px]">${count}</span>
-            </button>
-          `;
-        });
-      }
+      state.teamMembers.forEach(m => {
+        const count = state.tasks.filter(t => t.assigneeId === m.id).length;
+        const active = state.filterAssignee === m.id;
+        html += `
+          <button onclick="setAssigneeFilter('${m.id}')"
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer border ${active ? 'bg-zinc-800/90 text-zinc-100 border-zinc-700' : 'text-zinc-400 hover:text-zinc-200 border-transparent hover:border-borderSubtle'}">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${m.color}"></span>
+            <span>${escapeHtml(m.name.split(' ')[0])}</span>
+            <span class="opacity-50 font-mono text-[10px]">${count}</span>
+          </button>
+        `;
+      });
       container.innerHTML = html;
 
       const adminWrapper = document.getElementById('adminTeamBtnWrapper');
       if (isCurrentUserAdmin()) {
         adminWrapper.innerHTML = `
-          <button onclick="openTeamModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <span>Ekip & Şifre Yönet</span>
+          <button onclick="openTeamModal()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-surface hover:bg-surfaceHover text-zinc-300 border border-borderSubtle transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span>Ekip</span>
           </button>
         `;
       } else {
-        adminWrapper.innerHTML = `<span class="text-[11px] text-zinc-600 px-2">Üye Görünümü</span>`;
+        adminWrapper.innerHTML = '';
       }
     }
 
@@ -670,10 +781,10 @@
       const query = document.getElementById('searchInput').value.toLowerCase();
       const cat = document.getElementById('categoryFilter').value;
 
-      if (state.isLoadingRemote && state.tasks.length === 0) {
+      if (state.dbStatus === 'connecting' && state.tasks.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10 px-4 rounded-xl border border-dashed border-borderSubtle text-zinc-500 text-xs">
-            Veritabanı verileri yükleniyor...
+            Veri tabanından yükleniyor...
           </div>
         `;
         return;
@@ -689,7 +800,7 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10 px-4 rounded-xl border border-dashed border-borderSubtle text-zinc-500 text-xs">
-            ${state.tasks.length === 0 ? 'Henüz görev bulunmuyor. "Yeni Görev" ile ekleyebilir veya veritabanını yenileyebilirsiniz.' : 'Bu filtreye uygun tasarım görevi bulunamadı.'}
+            ${state.tasks.length === 0 ? 'Henüz görev eklenmemiş.' : 'Eşleşen görev bulunamadı.'}
           </div>
         `;
         return;
@@ -703,43 +814,43 @@
 
         return `
           <div onclick="selectTask('${task.id}')"
-            style="border-left: 3px solid ${member.color};"
-            class="group relative rounded-xl p-3.5 transition-all cursor-pointer border ${isSelected ? 'bg-zinc-900/90 border-zinc-600' : 'bg-surface hover:bg-surfaceHover border-borderSubtle'}">
+            style="border-left: 2px solid ${member.color};"
+            class="group relative rounded-xl px-3.5 py-3 transition cursor-pointer border ${isSelected ? 'bg-surfaceHover border-zinc-700/80' : 'bg-surface hover:bg-surfaceHover border-borderSubtle'}">
             <div class="flex items-start gap-3">
               <input type="checkbox"
                 ${task.completed ? 'checked' : ''}
                 onclick="toggleTaskComplete(event, '${task.id}')"
                 class="custom-checkbox mt-0.5 shrink-0"
-                title="Tamamlandı olarak işaretle ve çalışma sayfasını aç">
+                title="Durumu değiştir">
 
               <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-obsidian text-zinc-400 border border-borderSubtle">
-                    ${task.category}
-                  </span>
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <span class="text-[10px] font-medium text-zinc-500">${escapeHtml(task.category)}</span>
                   <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] font-mono text-zinc-500">${task.dueDate || ''}</span>
+                    <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(task.dueDate || '')}</span>
                     <button type="button" onclick="deleteTask(event, '${task.id}')" title="Görevi Sil"
-                      class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded hover:bg-rose-950/70 text-zinc-500 hover:text-rose-400 transition cursor-pointer">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      class="opacity-0 group-hover:opacity-100 focus:opacity-100 p-0.5 rounded hover:text-rose-400 text-zinc-500 transition cursor-pointer">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
                   </div>
                 </div>
 
-                <h3 class="text-sm font-medium leading-snug ${task.completed ? 'line-through text-zinc-500' : 'text-zinc-100'}">
+                <h3 class="text-[13px] font-medium leading-snug ${task.completed ? 'line-through text-zinc-500' : 'text-zinc-100'}">
                   ${escapeHtml(task.title)}
                 </h3>
 
-                <div class="mt-2.5 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full" style="background-color: ${member.color}"></span>
-                    <span class="text-xs text-zinc-400">${escapeHtml(member.name)}</span>
-                  </div>
-
-                  <div class="flex items-center gap-2.5 text-[11px] text-zinc-500 font-mono">
-                    ${task.canvaUrl ? `<span class="text-zinc-300">Canva</span>` : ''}
-                    <span>v${vCount}</span>
-                    <span>💬 ${cCount}</span>
+                <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-zinc-500">
+                  <span class="truncate">${escapeHtml(member.name)}</span>
+                  <div class="flex items-center gap-2.5 font-mono text-[10px] shrink-0">
+                    ${task.canvaUrl ? `<span class="text-zinc-400">Canva</span>` : ''}
+                    <span class="inline-flex items-center gap-1" title="Dosya sürümleri">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                      ${vCount}
+                    </span>
+                    <span class="inline-flex items-center gap-1" title="Yorumlar">
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                      ${cCount}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -751,6 +862,7 @@
 
     function selectTask(taskId) {
       state.selectedTaskId = taskId;
+      state.expandedPreviewId = null;
       renderChecklist();
       renderWorkspace();
     }
@@ -762,106 +874,126 @@
       task.completed = !task.completed;
       state.selectedTaskId = taskId;
       saveState();
-      if (task.completed) {
-        showToast('Görev tamamlandı işaretlendi ve çalışma sayfası açıldı.');
-      }
+      showToast(task.completed ? 'Tamamlandı olarak işaretlendi.' : 'Çalışılıyor olarak işaretlendi.');
     }
 
-    // DELETE LOGIC (TASKS & MEMBERS)
+    // DELETE CONFIRMATION (TASKS, VERSIONS, MEMBERS)
     function deleteTask(e, taskId) {
       if (e) e.stopPropagation();
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       pendingDelete = { type: 'task', id: taskId };
-      document.getElementById('deleteModalTitle').textContent = 'Tasarım Görevini Sil';
+      document.getElementById('deleteModalTitle').textContent = 'Görevi Sil';
       document.getElementById('deleteConfirmMessage').innerHTML =
-        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevini, yüklü tüm versiyon geçmişi ve yorumlarıyla birlikte kalıcı olarak silmek istiyor musunuz?`;
-      const modal = document.getElementById('deleteConfirmModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+        `<strong class="text-zinc-100">"${escapeHtml(task.title)}"</strong> görevini tüm sürümleri ve yorumlarıyla silmek istiyor musunuz?`;
+      openModalById('deleteConfirmModal');
+    }
+
+    function deleteVersion(e, taskId, versionId) {
+      if (e) e.stopPropagation();
+      const task = state.tasks.find(t => t.id === taskId);
+      const v = task && (task.versions || []).find(item => item.id === versionId);
+      if (!v) return;
+      pendingDelete = { type: 'version', taskId, id: versionId };
+      document.getElementById('deleteModalTitle').textContent = 'Bağlantıyı Kaldır';
+      document.getElementById('deleteConfirmMessage').innerHTML =
+        `<strong class="text-zinc-100">${escapeHtml(v.versionTag)} · ${escapeHtml(v.fileName)}</strong> kaydını listeden kaldırmak istiyor musunuz?`;
+      openModalById('deleteConfirmModal');
     }
 
     function deleteMember(memberId) {
       if (!isCurrentUserAdmin()) {
-        showToast('Bu işlem için Admin yetkisi gereklidir.');
+        showToast('Bu işlem için Admin yetkisi gerekir.');
         return;
       }
       const member = state.teamMembers.find(m => m.id === memberId);
       if (!member) return;
       const assignedCount = state.tasks.filter(t => t.assigneeId === memberId).length;
       pendingDelete = { type: 'member', id: memberId };
-      document.getElementById('deleteModalTitle').textContent = 'Ekip Üyesini Sil';
+      document.getElementById('deleteModalTitle').textContent = 'Üyeyi Sil';
       document.getElementById('deleteConfirmMessage').innerHTML =
         `<strong class="text-zinc-100">"${escapeHtml(member.name)}"</strong> kişisini ekipten çıkarmak istiyor musunuz?` +
-        (assignedCount > 0 ? `<br><span class="text-zinc-500 mt-1 block">Not: Üzerindeki ${assignedCount} görev silinmez, "Atanmamış" durumuna geçirilir.</span>` : '');
-      const modal = document.getElementById('deleteConfirmModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+        (assignedCount > 0 ? `<br><span class="text-zinc-500 mt-1 block">${assignedCount} görev "Atanmamış" durumuna geçirilir.</span>` : '');
+      openModalById('deleteConfirmModal');
+    }
+
+    function openModalById(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModalById(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
     function closeDeleteModal() {
       pendingDelete = null;
-      const modal = document.getElementById('deleteConfirmModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      closeModalById('deleteConfirmModal');
     }
 
     function confirmDeleteAction() {
       if (!pendingDelete) return;
-      const { type, id } = pendingDelete;
+      const action = pendingDelete;
       closeDeleteModal();
 
-      if (type === 'task') {
-        state.tasks = state.tasks.filter(t => t.id !== id);
-        if (state.selectedTaskId === id) {
+      if (action.type === 'task') {
+        state.tasks = state.tasks.filter(t => t.id !== action.id);
+        if (state.selectedTaskId === action.id) {
           state.selectedTaskId = state.tasks.length > 0 ? state.tasks[0].id : null;
         }
         saveState();
-        showToast('Görev kalıcı olarak silindi.');
-      } else if (type === 'member') {
+        showToast('Görev silindi.');
+      } else if (action.type === 'version') {
+        const task = state.tasks.find(t => t.id === action.taskId);
+        if (task && task.versions) {
+          task.versions = task.versions.filter(v => v.id !== action.id);
+          if (state.expandedPreviewId === action.id) state.expandedPreviewId = null;
+          saveState();
+          showToast('Drive bağlantısı kaldırıldı.');
+        }
+      } else if (action.type === 'member') {
         if (!isCurrentUserAdmin()) return;
-        state.teamMembers = state.teamMembers.filter(m => m.id !== id);
+        state.teamMembers = state.teamMembers.filter(m => m.id !== action.id);
         state.tasks.forEach(t => {
-          if (t.assigneeId === id) t.assigneeId = 'none';
+          if (t.assigneeId === action.id) t.assigneeId = 'none';
         });
-        if (state.filterAssignee === id) state.filterAssignee = 'ALL';
+        if (state.filterAssignee === action.id) state.filterAssignee = 'ALL';
         saveState();
         renderTeamModalList();
-        showToast('Ekip üyesi silindi.');
+        showToast('Üye silindi.');
       }
     }
 
-    // ADMIN TEAM MODAL LOGIC
+    // ADMIN TEAM MODAL
     function openTeamModal() {
       if (!isCurrentUserAdmin()) {
-        showToast('Yalnızca Admin yetkisine sahip kişiler ekip yönetimi yapabilir.');
+        showToast('Yalnızca Admin yetkisine sahip kişiler düzenleyebilir.');
         return;
       }
       state.selectedNewColor = COLOR_PALETTE[state.teamMembers.length % COLOR_PALETTE.length].hex;
       document.getElementById('rootPasswordEditInput').value = state.rootPassword;
       renderColorPalettePicker();
       renderTeamModalList();
-      const modal = document.getElementById('teamModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      openModalById('teamModal');
     }
 
     function closeTeamModal() {
-      const modal = document.getElementById('teamModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      closeModalById('teamModal');
     }
 
     function updateRootPassword() {
       if (!isCurrentUserAdmin()) return;
       const newPw = document.getElementById('rootPasswordEditInput').value.trim();
       if (newPw.length < 4) {
-        showToast('Root şifresi en az 4 karakter olmalıdır.');
+        showToast('Şifre en az 4 karakter olmalıdır.');
         return;
       }
       state.rootPassword = newPw;
       saveState();
-      showToast('Root yönetici şifresi güncellendi.');
+      showToast('Admin şifresi güncellendi.');
     }
 
     function renderColorPalettePicker() {
@@ -871,7 +1003,7 @@
         return `
           <button type="button" onclick="selectNewMemberColor('${c.hex}')" title="${c.name}"
             style="background-color: ${c.hex};"
-            class="w-6 h-6 rounded-full transition cursor-pointer ${selected ? 'ring-2 ring-white ring-offset-2 ring-offset-obsidian scale-110' : 'opacity-70 hover:opacity-100'}">
+            class="w-5 h-5 rounded-full transition cursor-pointer ${selected ? 'ring-2 ring-white ring-offset-2 ring-offset-obsidian' : 'opacity-65 hover:opacity-100'}">
           </button>
         `;
       }).join('');
@@ -891,16 +1023,14 @@
       const isAdmin = document.getElementById('newMemberIsAdmin').value === 'true';
       if (!name || !password) return;
 
-      const newMember = {
+      state.teamMembers.push({
         id: 'u' + Date.now(),
         name,
         role,
         password,
         isAdmin,
         color: state.selectedNewColor
-      };
-
-      state.teamMembers.push(newMember);
+      });
       document.getElementById('newMemberName').value = '';
       document.getElementById('newMemberRole').value = '';
       document.getElementById('newMemberPassword').value = '';
@@ -908,7 +1038,7 @@
       renderColorPalettePicker();
       saveState();
       renderTeamModalList();
-      showToast(`${name} ekibe ve giriş sistemine eklendi.`);
+      showToast(`${name} eklendi.`);
     }
 
     function updateMemberPasswordInline(memberId, newPw) {
@@ -935,16 +1065,16 @@
       document.getElementById('teamCountBadge').textContent = state.teamMembers.length;
 
       if (state.teamMembers.length === 0) {
-        list.innerHTML = `<p class="text-zinc-500 text-center py-4">Henüz kayıtlı ekip üyesi yok.</p>`;
+        list.innerHTML = `<p class="text-zinc-500 text-center py-4">Henüz kayıtlı üye yok.</p>`;
         return;
       }
 
       list.innerHTML = state.teamMembers.map(m => {
         const taskCount = state.tasks.filter(t => t.assigneeId === m.id).length;
         return `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-obsidian border border-borderSubtle">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${m.color}"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-obsidian border border-borderSubtle">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${m.color}"></span>
               <div class="truncate">
                 <div class="flex items-center gap-2">
                   <span class="font-medium text-zinc-100 truncate">${escapeHtml(m.name)}</span>
@@ -953,17 +1083,15 @@
                     ${m.isAdmin ? 'ADMIN' : 'ÜYE'}
                   </button>
                 </div>
-                <div class="text-[11px] text-zinc-500">${escapeHtml(m.role)} • ${taskCount} görev</div>
+                <div class="text-[11px] text-zinc-500">${escapeHtml(m.role)} · ${taskCount} görev</div>
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <div class="flex items-center gap-1 bg-surface border border-borderSubtle rounded-lg px-2 py-1">
-                <span class="text-[10px] text-zinc-500">Şifre:</span>
-                <input type="text" value="${escapeHtml(m.password || '')}" onchange="updateMemberPasswordInline('${m.id}', this.value)"
-                  class="bg-transparent text-zinc-200 font-mono text-[11px] w-20 focus:outline-none">
-              </div>
+              <input type="text" value="${escapeHtml(m.password || '')}" onchange="updateMemberPasswordInline('${m.id}', this.value)"
+                title="Şifreyi düzenle"
+                class="px-2.5 py-1 rounded-lg bg-surface border border-borderSubtle text-zinc-200 font-mono text-[11px] w-24 focus:outline-none focus:border-zinc-500">
               <button type="button" onclick="deleteMember('${m.id}')" title="Üyeyi Sil"
-                class="px-2.5 py-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 text-rose-400 border border-rose-900/60 text-[11px] font-medium transition cursor-pointer">
+                class="px-2.5 py-1 rounded-lg hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 text-[11px] transition cursor-pointer">
                 Sil
               </button>
             </div>
@@ -972,7 +1100,7 @@
       }).join('');
     }
 
-    // WORKSPACE RENDERER
+    // WORKSPACE
     function renderWorkspace() {
       const panel = document.getElementById('workspacePanel');
       const task = state.tasks.find(t => t.id === state.selectedTaskId);
@@ -980,8 +1108,8 @@
       if (!task) {
         panel.innerHTML = `
           <div class="flex-1 flex flex-col items-center justify-center p-12 text-center text-zinc-500">
-            <p class="text-sm font-medium text-zinc-300">${state.isLoadingRemote ? 'Veritabanından veriler bekleniyor...' : 'Aktif görev seçili değil'}</p>
-            <p class="text-xs mt-1 max-w-sm">${state.isLoadingRemote ? 'Google Sheets bağlantısı kontrol ediliyor.' : 'Yeni görev oluşturmak için üstteki "Yeni Görev" butonunu kullanabilir veya veritabanını yenileyebilirsiniz.'}</p>
+            <p class="text-sm font-medium text-zinc-300">${state.dbStatus === 'connecting' ? 'Veri tabanından yükleniyor...' : 'Görev seçili değil'}</p>
+            <p class="text-xs mt-1">${state.dbStatus === 'connecting' ? 'Lütfen bekleyin.' : 'Soldan bir görev seçin veya yeni görev oluşturun.'}</p>
           </div>
         `;
         return;
@@ -990,53 +1118,49 @@
       const member = getMember(task.assigneeId);
 
       panel.innerHTML = `
-        <div class="p-5 sm:p-6 border-b border-borderSubtle bg-obsidian/40" style="border-top: 3px solid ${member.color}">
+        <div class="p-5 sm:p-6 border-b border-borderSubtle" style="border-top: 2px solid ${member.color}">
           <div class="flex flex-wrap items-start justify-between gap-4">
-            <div class="space-y-1.5 flex-1 min-w-[240px]">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-300 border border-borderSubtle">${task.category}</span>
-                <span class="text-xs text-zinc-500 font-mono">Teslim: ${task.dueDate || 'Belirtilmedi'}</span>
-                ${task.completed
-                  ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 text-zinc-950">Tamamlandı</span>'
-                  : '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-900 text-zinc-400 border border-borderSubtle">Çalışılıyor</span>'}
+            <div class="space-y-1 flex-1 min-w-[220px]">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                <span class="text-zinc-300 font-medium">${escapeHtml(task.category)}</span>
+                <span>·</span>
+                <span class="font-mono">${escapeHtml(task.dueDate || 'Tarih yok')}</span>
+                <span>·</span>
+                <span class="${task.completed ? 'text-emerald-400' : 'text-zinc-400'}">${task.completed ? 'Tamamlandı' : 'Devam Ediyor'}</span>
               </div>
-              <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight">${escapeHtml(task.title)}</h2>
-              <p class="text-xs text-zinc-500 font-mono">${escapeHtml(task.specs || 'Standart Tasarım Ölçüsü')}</p>
+              <h2 class="text-lg font-semibold text-zinc-100 tracking-tight">${escapeHtml(task.title)}</h2>
+              ${task.specs ? `<p class="text-[11px] text-zinc-500 font-mono">${escapeHtml(task.specs)}</p>` : ''}
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex items-center gap-2 bg-obsidian p-2 rounded-xl border border-borderSubtle">
-                <span class="w-2.5 h-2.5 rounded-full ml-1" style="background-color: ${member.color}"></span>
-                <select onchange="changeTaskAssignee('${task.id}', this.value)" class="bg-transparent text-xs font-medium text-zinc-200 focus:outline-none pr-2 cursor-pointer">
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 bg-obsidian px-2.5 py-1.5 rounded-lg border border-borderSubtle">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${member.color}"></span>
+                <select onchange="changeTaskAssignee('${task.id}', this.value)" class="bg-transparent text-xs text-zinc-200 focus:outline-none pr-1 cursor-pointer">
                   <option value="none" class="bg-zinc-900" ${task.assigneeId === 'none' ? 'selected' : ''}>Atanmamış</option>
-                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${escapeHtml(m.name)} (${escapeHtml(m.role)})</option>`).join('')}
+                  ${state.teamMembers.map(m => `<option value="${m.id}" class="bg-zinc-900" ${m.id === task.assigneeId ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}
                 </select>
               </div>
 
-              <button type="button" onclick="deleteTask(event, '${task.id}')" title="Bu Görevi Sil"
-                class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-obsidian hover:bg-rose-950/60 text-zinc-400 hover:text-rose-400 border border-borderSubtle hover:border-rose-800/60 transition cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                <span>Sil</span>
+              <button type="button" onclick="deleteTask(event, '${task.id}')" title="Görevi Sil"
+                class="p-1.5 rounded-lg bg-obsidian hover:bg-rose-950/60 text-zinc-500 hover:text-rose-400 border border-borderSubtle hover:border-rose-900/60 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
           </div>
 
-          <div class="mt-4">
-            <label class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1">Tasarım Detayları & Brief</label>
-            <textarea onchange="updateTaskDescription('${task.id}', this.value)" rows="2"
-              class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-300 focus:outline-none focus:border-zinc-500 resize-none">${escapeHtml(task.description || '')}</textarea>
-          </div>
+          <textarea onchange="updateTaskDescription('${task.id}', this.value)" rows="2" placeholder="Kısa brief veya açıklama ekleyin..."
+            class="mt-4 w-full px-3 py-2 rounded-lg bg-obsidian/70 border border-transparent hover:border-borderSubtle focus:border-zinc-600 focus:bg-obsidian text-xs text-zinc-300 placeholder-zinc-600 focus:outline-none resize-none transition">${escapeHtml(task.description || '')}</textarea>
         </div>
 
-        <div class="flex items-center gap-1 px-5 pt-3 border-b border-borderSubtle bg-surface">
-          <button onclick="switchTab('versions')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'versions' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
-            Dosyalar & Versiyonlar (${task.versions ? task.versions.length : 0})
+        <div class="flex items-center gap-5 px-6 border-b border-borderSubtle">
+          <button onclick="switchTab('versions')" class="py-3 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'versions' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Dosyalar <span class="ml-1 font-mono text-[10px] opacity-60">${task.versions ? task.versions.length : 0}</span>
           </button>
-          <button onclick="switchTab('canva')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'canva' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
-            Canva Linki & Önizleme
+          <button onclick="switchTab('canva')" class="py-3 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'canva' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Canva
           </button>
-          <button onclick="switchTab('comments')" class="px-4 py-2.5 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'comments' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
-            Ekip Yorumları (${task.comments ? task.comments.length : 0})
+          <button onclick="switchTab('comments')" class="py-3 text-xs font-medium border-b-2 transition cursor-pointer ${state.activeTab === 'comments' ? 'border-zinc-100 text-zinc-100' : 'border-transparent text-zinc-500 hover:text-zinc-300'}">
+            Yorumlar <span class="ml-1 font-mono text-[10px] opacity-60">${task.comments ? task.comments.length : 0}</span>
           </button>
         </div>
 
@@ -1058,7 +1182,7 @@
       if (!task) return;
       task.assigneeId = newAssigneeId;
       saveState();
-      showToast('Görev sorumlusu ve şerit rengi güncellendi.');
+      showToast('Sorumlu güncellendi.');
     }
 
     function updateTaskDescription(taskId, desc) {
@@ -1066,112 +1190,141 @@
       if (!task) return;
       task.description = desc;
       saveState();
-      showToast('Brief güncellendi.');
+      showToast('Brief kaydedildi.');
     }
 
-    // VERSIONS TAB (GOOGLE DRIVE STORAGE + PREVIEW & DOWNLOAD)
+    // VERSIONS TAB (GOOGLE DRIVE LINK + LIVE PREVIEW)
     function renderVersionsTab(task) {
       const versions = task.versions || [];
       const nextVersionNum = `v${versions.length + 1}.0`;
-      const uploaderDisplay = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
 
       return `
         <div class="space-y-6">
-          <form onsubmit="handleUploadVersion(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-zinc-200">Yeni Tasarım Dosyasını Google Drive'a Yükle</span>
-              <span class="text-[11px] font-mono text-zinc-400">Yükleyen: <strong class="text-zinc-200">${escapeHtml(uploaderDisplay)}</strong></span>
+          <form onsubmit="handleAddDriveLink(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-200">Google Drive Linki Ekle</span>
+              <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(state.currentUser ? state.currentUser.name : '')}</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
               <div class="sm:col-span-3">
                 <input type="text" id="versionTagInput" value="${nextVersionNum}" required placeholder="v1.0"
-                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none">
+                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-zinc-100 focus:outline-none focus:border-zinc-500">
               </div>
               <div class="sm:col-span-9">
-                <input type="text" id="versionNoteInput" required placeholder="Bu versiyonda neler değişti? (Örn: Font büyütüldü, sponsor logosu eklendi)"
-                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
+                <input type="text" id="versionFileNameInput" placeholder="Dosya / çalışma adı (opsiyonel)"
+                  class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-              <input type="file" id="versionFileInput" accept="image/*,.pdf,.ai,.psd,.fig,.zip,.svg,.webp" required
-                class="text-xs text-zinc-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-borderSubtle file:text-xs file:font-medium file:bg-zinc-900 file:text-zinc-200 hover:file:bg-zinc-800 cursor-pointer">
-              <button type="submit" ${state.isUploadingFile ? 'disabled' : ''}
-                class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white disabled:opacity-50 text-zinc-950 text-xs font-medium transition cursor-pointer shrink-0">
-                ${state.isUploadingFile ? "Drive'a Yükleniyor..." : "+ Drive'a Yükle"}
+            <div class="space-y-1">
+              <input type="url" id="versionDriveUrlInput" required oninput="handleDriveUrlInput(this.value)"
+                placeholder="https://drive.google.com/file/d/.../view"
+                class="w-full px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 font-mono focus:outline-none focus:border-zinc-500">
+              <p id="driveLinkHint" class="text-[11px] text-zinc-500">
+                Paylaşım iznini "Bağlantıya sahip olan herkes görüntüleyebilir" yaparsanız önizleme doğrudan açılır.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="versionNoteInput" placeholder="Kısa değişiklik notu (opsiyonel)"
+                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
+              <button type="submit"
+                class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium transition cursor-pointer shrink-0">
+                Linki Ekle
               </button>
             </div>
           </form>
 
-          <div class="space-y-3">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Versiyon Geçmişi (${versions.length})</h4>
+          <div class="space-y-2.5">
             ${versions.length === 0 ? `
-              <div class="text-center py-8 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
-                Henüz bu tasarım için Drive'a dosya yüklenmedi. Yukarıdan ilk versiyonu (v1.0) yükleyebilirsiniz.
+              <div class="text-center py-10 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
+                Henüz Drive bağlantısı eklenmemiş.
               </div>
             ` : [...versions].reverse().map((v, idx) => {
-              const isImage = (v.fileType || '').startsWith('image/');
-              const thumbSrc = v.imageThumbUrl || v.previewUrl || '';
-              const previewSrc = isImage ? (v.imageThumbUrl || v.viewUrl || v.previewUrl) : (v.previewUrl || v.viewUrl);
-              const downloadHref = v.downloadUrl || v.viewUrl || '#';
+              const meta = getVersionLinkMeta(v);
+              const kindLabel = getDriveKindLabel(meta.kind);
+              const isExpanded = state.expandedPreviewId === v.id;
 
               return `
-                <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-start">
-                  <div class="w-full sm:w-44 h-28 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group">
-                    ${isImage && thumbSrc ? `
-                      <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(v.fileName)}"
-                        onclick="openFilePreview('${escapeHtml(v.fileName)}', '${escapeHtml(previewSrc)}', '${escapeHtml(downloadHref)}', true)"
-                        class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition">
-                    ` : `
-                      <div class="text-center p-2 space-y-1">
-                        <span class="text-[11px] font-mono text-zinc-200 block truncate max-w-[150px]">${escapeHtml(v.fileName)}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-borderSubtle inline-block">Google Drive</span>
-                      </div>
-                    `}
-                    ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[10px] font-bold">GÜNCEL</span>' : ''}
-                  </div>
-
-                  <div class="flex-1 min-w-0 space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-xs font-semibold">${escapeHtml(v.versionTag)}</span>
-                        <span class="text-xs font-medium text-zinc-300 truncate">${escapeHtml(v.fileName)}</span>
-                      </div>
-                      <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(v.uploadedAt)}</span>
-                    </div>
-
-                    <div class="text-[11px] text-zinc-400 flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                      <span><strong class="text-zinc-200">${escapeHtml(v.uploadedBy || 'Ekip Üyesi')}</strong> tarafından yüklendi</span>
-                    </div>
-
-                    <p class="text-xs text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(v.note)}</p>
-
-                    <div class="pt-1.5 flex flex-wrap items-center gap-2.5">
-                      ${previewSrc ? `
-                        <button type="button"
-                          onclick="openFilePreview('${escapeHtml(v.fileName)}', '${escapeHtml(previewSrc)}', '${escapeHtml(downloadHref)}', ${isImage})"
-                          class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-medium transition cursor-pointer">
-                          Önizle
-                        </button>
-                      ` : ''}
-                      ${v.driveStored && downloadHref !== '#' ? `
-                        <a href="${escapeHtml(downloadHref)}" target="_blank" rel="noopener noreferrer"
-                          class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-[11px] font-medium transition">
-                          İndir ↓
-                        </a>
+                <div class="bg-obsidian border border-borderSubtle rounded-xl overflow-hidden transition">
+                  <div class="p-3.5 flex flex-col sm:flex-row gap-3.5 items-start">
+                    <!-- Thumbnail / Preview Trigger -->
+                    <div onclick="${meta.previewUrl ? `openVersionPreview('${task.id}', '${v.id}')` : `window.open('${escapeHtml(meta.viewUrl)}', '_blank', 'noopener,noreferrer')`}"
+                      class="w-full sm:w-40 h-24 rounded-lg bg-zinc-950 border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center relative group cursor-pointer">
+                      ${meta.imageThumbUrl ? `
+                        <img src="${escapeHtml(meta.imageThumbUrl)}" alt="${escapeHtml(v.fileName)}"
+                          referrerpolicy="no-referrer" loading="lazy"
+                          class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full flex flex-col items-center justify-center gap-1 text-zinc-500 p-2">
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                          <span class="text-[10px] font-mono">${escapeHtml(kindLabel)}</span>
+                        </div>
                       ` : `
-                        <span class="text-[11px] text-zinc-500">Drive bağlantısı için Apps Script URL'sini bağlayın</span>
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-1 text-zinc-500 p-2">
+                          ${meta.kind === 'folder'
+                            ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>`
+                            : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`}
+                          <span class="text-[10px] font-mono">${escapeHtml(kindLabel)}</span>
+                        </div>
                       `}
-                      ${v.viewUrl ? `
-                        <a href="${escapeHtml(v.viewUrl)}" target="_blank" rel="noopener noreferrer"
-                          class="text-[11px] text-zinc-400 hover:text-zinc-200 underline">
-                          Drive'da Aç ↗
-                        </a>
-                      ` : ''}
+                      ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-950 text-[9px] font-bold tracking-wide">GÜNCEL</span>' : ''}
+                    </div>
+
+                    <!-- Content -->
+                    <div class="flex-1 min-w-0 space-y-1.5 w-full">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                          <span class="px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-borderSubtle font-mono text-[11px] font-medium shrink-0">${escapeHtml(v.versionTag)}</span>
+                          <span class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(v.fileName)}</span>
+                        </div>
+                        <button type="button" onclick="deleteVersion(event, '${task.id}', '${v.id}')" title="Bağlantıyı Kaldır"
+                          class="p-1 rounded hover:text-rose-400 text-zinc-600 transition cursor-pointer shrink-0">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                        <span>${escapeHtml(v.uploadedBy || 'Ekip Üyesi')}</span>
+                        <span>·</span>
+                        <span class="font-mono text-[10px]">${escapeHtml(v.uploadedAt)}</span>
+                      </div>
+
+                      ${v.note ? `<p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(v.note)}</p>` : ''}
+
+                      <div class="pt-1 flex flex-wrap items-center gap-2">
+                        ${meta.previewUrl ? `
+                          <button type="button" onclick="openVersionPreview('${task.id}', '${v.id}')"
+                            class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-medium transition cursor-pointer">
+                            Önizle
+                          </button>
+                          <button type="button" onclick="toggleInlinePreview('${v.id}')"
+                            class="px-2.5 py-1 rounded-md bg-surface hover:bg-surfaceHover border border-borderSubtle text-zinc-300 text-[11px] transition cursor-pointer">
+                            ${isExpanded ? 'Gizle' : 'Satır İçi'}
+                          </button>
+                        ` : ''}
+                        ${meta.downloadUrl ? `
+                          <a href="${escapeHtml(meta.downloadUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-white text-zinc-950 text-[11px] font-medium transition">
+                            İndir ↓
+                          </a>
+                        ` : ''}
+                        ${meta.viewUrl ? `
+                          <a href="${escapeHtml(meta.viewUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="text-[11px] text-zinc-400 hover:text-zinc-200 transition ml-0.5">
+                            Aç ↗
+                          </a>
+                        ` : ''}
+                      </div>
                     </div>
                   </div>
+
+                  ${isExpanded && meta.previewUrl ? `
+                    <div class="border-t border-borderSubtle bg-zinc-950 p-2.5">
+                      <iframe src="${escapeHtml(meta.previewUrl)}" class="w-full h-[380px] rounded-lg border border-borderSubtle bg-zinc-950" allow="autoplay" loading="lazy"></iframe>
+                    </div>
+                  ` : ''}
                 </div>
               `;
             }).join('')}
@@ -1180,182 +1333,145 @@
       `;
     }
 
-        function uploadViaIframe(url, payloadObj, timeoutMs = 45000) {
-      return new Promise((resolve, reject) => {
-        const frameName = 'driveUploadFrame_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        const iframe = document.createElement('iframe');
-        iframe.name = frameName;
-        iframe.style.display = 'none';
-
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = url + (url.includes('?') ? '&' : '?') + 'transport=iframe';
-        form.target = frameName;
-        form.style.display = 'none';
-
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = 'payload';
-        input.value = JSON.stringify(payloadObj);
-        form.appendChild(input);
-
-        let settled = false;
-        const cleanup = () => {
-          window.removeEventListener('message', onMessage);
-          clearTimeout(timer);
-          setTimeout(() => {
-            form.remove();
-            iframe.remove();
-          }, 500);
-        };
-
-        const onMessage = (event) => {
-          const data = event.data;
-          if (!data || typeof data !== 'object') return;
-          if (data.uploadId && payloadObj.uploadId && data.uploadId !== payloadObj.uploadId) return;
-          if (data.status === 'uploaded' && !settled) {
-            settled = true;
-            cleanup();
-            resolve(data);
-          }
-        };
-
-        const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            cleanup();
-            reject(new Error('Drive yükleme zaman aşımına uğradı'));
-          }
-        }, timeoutMs);
-
-        window.addEventListener('message', onMessage);
-        document.body.appendChild(iframe);
-        document.body.appendChild(form);
-        form.submit();
-      });
+    function handleDriveUrlInput(val) {
+      const hint = document.getElementById('driveLinkHint');
+      if (!hint) return;
+      const trimmed = val.trim();
+      if (!trimmed) {
+        hint.className = 'text-[11px] text-zinc-500';
+        hint.textContent = 'Paylaşım iznini "Bağlantıya sahip olan herkes görüntüleyebilir" yaparsanız önizleme doğrudan açılır.';
+        return;
+      }
+      const parsed = parseDriveLink(trimmed);
+      if (!parsed.valid) {
+        hint.className = 'text-[11px] text-rose-400';
+        hint.textContent = 'Geçerli bir https:// bağlantısı girin.';
+      } else if (parsed.kind === 'folder') {
+        hint.className = 'text-[11px] text-emerald-400';
+        hint.textContent = 'Google Drive klasör bağlantısı algılandı.';
+      } else if (parsed.kind !== 'external') {
+        hint.className = 'text-[11px] text-emerald-400';
+        hint.textContent = 'Önizlenebilir Google Drive bağlantısı algılandı.';
+      } else {
+        hint.className = 'text-[11px] text-zinc-400';
+        hint.textContent = 'Harici bağlantı olarak kaydedilecek.';
+      }
     }
 
-    async function handleUploadVersion(e, taskId) {
+    function handleAddDriveLink(e, taskId) {
       e.preventDefault();
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
 
-      if (!state.appsScriptUrl) {
-        showToast('Önce Google Apps Script Web App URL\'sini bağlayın.');
-        openSheetsModal();
-        return;
-      }
-
       const versionTag = document.getElementById('versionTagInput').value.trim();
+      const customName = document.getElementById('versionFileNameInput').value.trim();
+      const rawUrl = document.getElementById('versionDriveUrlInput').value.trim();
       const note = document.getElementById('versionNoteInput').value.trim();
-      const fileInput = document.getElementById('versionFileInput');
-      const file = fileInput.files[0];
-      if (!file) return;
 
-      if (file.size > 20 * 1024 * 1024) {
-        showToast('Dosya 20 MB sınırını aşıyor. Daha küçük bir dosya seçin.');
+      const info = parseDriveLink(rawUrl);
+      if (!info.valid) {
+        showToast('Geçerli bir Drive bağlantısı girin.');
         return;
       }
 
-      state.isUploadingFile = true;
-      renderWorkspace();
-      showToast('Dosya Google Drive\'a yükleniyor...');
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const uploaderName = state.currentUser ? state.currentUser.name : 'Ekip Üyesi';
 
-      try {
-        const base64Data = await fileToBase64(file);
-        const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      if (!task.versions) task.versions = [];
+      task.versions.push({
+        id: 'v' + Date.now(),
+        versionTag,
+        fileName: customName || getDriveKindLabel(info.kind),
+        driveKind: info.kind,
+        fileId: info.fileId,
+        viewUrl: info.viewUrl,
+        previewUrl: info.previewUrl,
+        downloadUrl: info.downloadUrl,
+        imageThumbUrl: info.imageThumbUrl,
+        uploadedAt: formattedDate,
+        uploadedBy: uploaderName,
+        note
+      });
 
-        const uploadResult = await uploadViaIframe(state.appsScriptUrl, {
-          action: 'uploadDriveFile',
-          uploadId,
-          fileName: file.name,
-          mimeType: file.type || 'application/octet-stream',
-          base64Data
-        });
-
-        const now = new Date();
-        const formattedDate = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-        const uploaderName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
-
-        if (!task.versions) task.versions = [];
-        task.versions.push({
-          id: 'v' + Date.now(),
-          versionTag,
-          fileName: uploadResult.fileName || file.name,
-          fileType: file.type || 'application/octet-stream',
-          driveStored: true,
-          fileId: uploadResult.fileId,
-          viewUrl: uploadResult.viewUrl,
-          previewUrl: uploadResult.previewUrl,
-          downloadUrl: uploadResult.downloadUrl,
-          imageThumbUrl: uploadResult.imageThumbUrl,
-          uploadedAt: formattedDate,
-          uploadedBy: uploaderName,
-          note
-        });
-
-        state.isUploadingFile = false;
-        saveState(true);
-        showToast(`${versionTag} Google Drive'a yüklendi.`);
-      } catch (err) {
-        console.error(err);
-        state.isUploadingFile = false;
-        renderWorkspace();
-        showToast('Drive yüklemesi başarısız. Apps Script dağıtım izinlerini kontrol edin.');
-      }
+      state.expandedPreviewId = null;
+      saveState(true);
+      showToast(`${versionTag} bağlantısı eklendi.`);
     }
 
+    function toggleInlinePreview(versionId) {
+      state.expandedPreviewId = state.expandedPreviewId === versionId ? null : versionId;
+      renderWorkspace();
+    }
 
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          const commaIndex = result.indexOf(',');
-          resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    function openVersionPreview(taskId, versionId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      const v = task && (task.versions || []).find(item => item.id === versionId);
+      if (!v) return;
+
+      const meta = getVersionLinkMeta(v);
+      const tagEl = document.getElementById('previewModalTag');
+      tagEl.textContent = v.versionTag || '';
+      tagEl.classList.toggle('hidden', !v.versionTag);
+      document.getElementById('previewModalTitle').textContent = v.fileName || 'Önizleme';
+
+      const openBtn = document.getElementById('previewModalOpenBtn');
+      openBtn.href = meta.viewUrl || '#';
+      openBtn.classList.toggle('hidden', !meta.viewUrl);
+
+      const dlBtn = document.getElementById('previewModalDownloadBtn');
+      dlBtn.href = meta.downloadUrl || '#';
+      dlBtn.classList.toggle('hidden', !meta.downloadUrl);
+
+      const body = document.getElementById('previewModalBody');
+      if (meta.previewUrl) {
+        body.innerHTML = `<iframe src="${escapeHtml(meta.previewUrl)}" class="w-full h-[70vh] rounded-xl border border-borderSubtle bg-zinc-950" allow="autoplay"></iframe>`;
+      } else {
+        body.innerHTML = `<p class="text-xs text-zinc-400">Bu bağlantı için yerleşik önizleme yok. Sağ üstten açabilirsiniz.</p>`;
+      }
+
+      openModalById('previewModal');
+    }
+
+    function closePreviewModal() {
+      closeModalById('previewModal');
+      document.getElementById('previewModalBody').innerHTML = '';
     }
 
     // CANVA TAB
     function renderCanvaTab(task) {
       const embedUrl = formatCanvaEmbedUrl(task.canvaUrl);
+      const safeCanvaUrl = sanitizeUrl(task.canvaUrl);
 
       return `
         <div class="space-y-4">
-          <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-3">
-            <label class="block text-xs font-semibold text-zinc-200">Canva Tasarım Bağlantısı</label>
+          <div class="bg-obsidian border border-borderSubtle rounded-xl p-4 space-y-2.5">
+            <label class="block text-xs font-medium text-zinc-200">Canva Bağlantısı</label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="url" id="canvaLinkInput" value="${escapeHtml(task.canvaUrl || '')}"
-                placeholder="https://www.canva.com/design/DAF.../view veya /edit linkini yapıştırın"
-                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none focus:border-zinc-500">
-              <button onclick="saveCanvaLink('${task.id}')" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer">
-                Linki Kaydet & Önizle
+                placeholder="https://www.canva.com/design/.../view"
+                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
+              <button onclick="saveCanvaLink('${task.id}')" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer shrink-0">
+                Kaydet
               </button>
             </div>
-            <p class="text-[11px] text-zinc-500">
-              İpucu: Canva'da <strong>Paylaş &gt; Bağlantıyı Kopyala</strong> seçeneğini kullanarak linki buraya yapıştırabilirsiniz.
-            </p>
           </div>
 
-          ${task.canvaUrl ? `
+          ${safeCanvaUrl ? `
             <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-zinc-400">Canlı Canva Önizlemesi</span>
-                <a href="${escapeHtml(task.canvaUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-200 hover:underline flex items-center gap-1">
-                  Canva'da Düzenle ↗
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-500">Canlı Önizleme</span>
+                <a href="${escapeHtml(safeCanvaUrl)}" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white">
+                  Canva'da Aç ↗
                 </a>
               </div>
-              <div class="w-full h-[380px] rounded-xl overflow-hidden border border-borderSubtle bg-obsidian relative">
+              <div class="w-full h-[420px] rounded-xl overflow-hidden border border-borderSubtle bg-obsidian">
                 <iframe src="${escapeHtml(embedUrl)}" class="w-full h-full border-0" allowfullscreen loading="lazy"></iframe>
               </div>
             </div>
           ` : `
-            <div class="h-64 rounded-xl border border-dashed border-borderSubtle flex flex-col items-center justify-center text-center p-6 text-zinc-500">
-              <p class="text-xs font-medium text-zinc-300">Henüz Canva bağlantısı eklenmemiş</p>
-              <p class="text-[11px] mt-1">Yukarıdaki alana Canva linkini yapıştırdığınızda tasarımın önizlemesi burada açılır.</p>
+            <div class="h-56 rounded-xl border border-dashed border-borderSubtle flex items-center justify-center text-xs text-zinc-500">
+              Henüz Canva bağlantısı eklenmemiş.
             </div>
           `}
         </div>
@@ -1363,17 +1479,13 @@
     }
 
     function formatCanvaEmbedUrl(url) {
-      if (!url) return '';
-      try {
-        const cleanUrl = url.split('?')[0];
-        if (cleanUrl.includes('canva.com/design/')) {
-          const base = cleanUrl.replace(/\/(edit|view).*$/, '/view');
-          return `${base}?embed`;
-        }
-        return url;
-      } catch {
-        return url;
+      const safe = sanitizeUrl(url);
+      if (!safe) return '';
+      const cleanUrl = safe.split('?')[0];
+      if (cleanUrl.includes('canva.com/design/')) {
+        return `${cleanUrl.replace(/\/(edit|view).*$/, '/view')}?embed`;
       }
+      return safe;
     }
 
     function saveCanvaLink(taskId) {
@@ -1387,40 +1499,34 @@
     // COMMENTS TAB
     function renderCommentsTab(task) {
       const comments = task.comments || [];
-      const currentName = state.currentUser ? `${state.currentUser.name} (${state.currentUser.role})` : 'Ekip Üyesi';
 
       return `
         <div class="space-y-4">
-          <div class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+          <div class="space-y-2 max-h-[360px] overflow-y-auto pr-1">
             ${comments.length === 0 ? `
-              <div class="text-center py-8 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
-                Bu tasarım hakkında henüz yorum yapılmamış. İlk geri bildirimi siz bırakın.
+              <div class="text-center py-10 border border-dashed border-borderSubtle rounded-xl text-xs text-zinc-500">
+                Henüz yorum yok.
               </div>
             ` : comments.map(c => `
               <div class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold text-zinc-200">${escapeHtml(c.author)}</span>
-                    ${c.role ? `<span class="text-[10px] text-zinc-500">• ${escapeHtml(c.role)}</span>` : ''}
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-medium text-zinc-200">${escapeHtml(c.author)}</span>
+                    ${c.role ? `<span class="text-[10px] text-zinc-500">${escapeHtml(c.role)}</span>` : ''}
                   </div>
-                  <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(c.time)}</span>
+                  <span class="text-[10px] font-mono text-zinc-500">${escapeHtml(c.time)}</span>
                 </div>
                 <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(c.text)}</p>
               </div>
             `).join('')}
           </div>
 
-          <form onsubmit="handleAddComment(event, '${task.id}')" class="bg-obsidian border border-borderSubtle rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Yorum yazan: <strong class="text-zinc-200">${escapeHtml(currentName)}</strong></span>
-            </div>
-            <div class="flex gap-2">
-              <input type="text" id="commentTextInput" required placeholder="Revize notunuzu veya onay mesajınızı yazın..."
-                class="flex-1 px-3 py-2 rounded-lg bg-surface border border-borderSubtle text-xs text-zinc-100 focus:outline-none">
-              <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer">
-                Gönder
-              </button>
-            </div>
+          <form onsubmit="handleAddComment(event, '${task.id}')" class="flex gap-2">
+            <input type="text" id="commentTextInput" required placeholder="Yorum veya revize notu yazın..."
+              class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-500">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer shrink-0">
+              Gönder
+            </button>
           </form>
         </div>
       `;
@@ -1449,13 +1555,11 @@
       const select = document.getElementById('newTaskAssignee');
       select.innerHTML = `<option value="none">Atanmamış</option>` +
         state.teamMembers.map(m => `<option value="${m.id}">${escapeHtml(m.name)} — ${escapeHtml(m.role)}</option>`).join('');
-      document.getElementById('newTaskModal').classList.remove('hidden');
-      document.getElementById('newTaskModal').classList.add('flex');
+      openModalById('newTaskModal');
     }
 
     function closeNewTaskModal() {
-      document.getElementById('newTaskModal').classList.add('hidden');
-      document.getElementById('newTaskModal').classList.remove('flex');
+      closeModalById('newTaskModal');
     }
 
     function handleCreateTask(e) {
@@ -1479,54 +1583,17 @@
       saveState();
       closeNewTaskModal();
       e.target.reset();
-      showToast('Yeni tasarım görevi ve çalışma sayfası oluşturuldu.');
+      showToast('Görev oluşturuldu.');
     }
 
-    // GOOGLE SHEETS & DRIVE SYNC
-    function openSheetsModal() {
-      document.getElementById('appsScriptUrlInput').value = state.appsScriptUrl;
-      document.getElementById('sheetsModal').classList.remove('hidden');
-      document.getElementById('sheetsModal').classList.add('flex');
-    }
-
-    function closeSheetsModal() {
-      document.getElementById('sheetsModal').classList.add('hidden');
-      document.getElementById('sheetsModal').classList.remove('flex');
-    }
-
-    function saveAppsScriptUrl() {
-      const url = document.getElementById('appsScriptUrlInput').value.trim();
-      state.appsScriptUrl = url;
-      localStorage.setItem('etkinlik_sheets_url', url);
-      updateSyncStatusUI();
-      closeSheetsModal();
-      if (url) {
-        fetchFromGoogleSheets(true);
-      } else {
-        showToast('Yerel mod aktif edildi.');
-      }
-    }
-
-    function updateSyncStatusUI() {
-      const dot = document.getElementById('syncDot');
-      const label = document.getElementById('syncLabel');
-      if (state.isLoadingRemote || state.isUploadingFile) {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        label.textContent = state.isUploadingFile ? 'Drive\'a Yükleniyor...' : 'Yükleniyor...';
-      } else if (state.appsScriptUrl) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = 'Sheets & Drive Bağlı';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
-        label.textContent = 'Sheets & Kurulum';
-      }
-    }
-
-    async function syncToGoogleSheets() {
-      if (!state.appsScriptUrl) return;
+    // DATABASE SYNC
+    async function syncToDatabase() {
+      if (!DB_ENDPOINT) return;
       try {
-        await fetch(state.appsScriptUrl, {
+        await fetch(DB_ENDPOINT, {
           method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'saveBoard',
             tasks: state.tasks,
@@ -1534,61 +1601,52 @@
             rootPassword: state.rootPassword
           })
         });
-      } catch (err) {
-        console.error('Sheets senkronizasyon hatası:', err);
-      }
-    }
-
-    async function fetchFromGoogleSheets(notify = false) {
-      if (!state.appsScriptUrl) return;
-      state.isLoadingRemote = true;
-      renderAll();
-      try {
-        if (notify) showToast('Google Sheets ile senkronize ediliyor...');
-        const res = await fetch(state.appsScriptUrl);
-        const json = await res.json();
-        if (json.status === 'ok' && json.data) {
-          state.tasks = Array.isArray(json.data.tasks) ? json.data.tasks : [];
-          state.teamMembers = Array.isArray(json.data.teamMembers) ? json.data.teamMembers : [];
-          if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
-          state.isLoadingRemote = false;
-          saveState(false);
-          if (notify) showToast('Google Sheets verileri güncellendi.');
-        } else {
-          state.isLoadingRemote = false;
-          renderAll();
-          if (notify) showToast('Google Sheets veritabanı boş veya ilk kurulum aşamasında.');
+        if (state.dbStatus !== 'connected') {
+          state.dbStatus = 'connected';
+          updateDbStatusUI();
         }
       } catch (err) {
-        state.isLoadingRemote = false;
+        console.error('Veri tabanı senkronizasyon hatası:', err);
+        state.dbStatus = 'error';
+        updateDbStatusUI();
+      }
+    }
+
+    async function fetchFromDatabase(notify = false) {
+      if (!DB_ENDPOINT) {
+        state.dbStatus = 'error';
+        updateDbStatusUI();
+        return;
+      }
+      state.dbStatus = 'connecting';
+      updateDbStatusUI();
+      try {
+        if (notify) showToast('Veri tabanı güncelleniyor...');
+        const sep = DB_ENDPOINT.includes('?') ? '&' : '?';
+        const res = await fetch(`${DB_ENDPOINT}${sep}_t=${Date.now()}`);
+        const json = await res.json();
+        if (json.status === 'ok') {
+          state.dbStatus = 'connected';
+          if (json.data) {
+            state.tasks = Array.isArray(json.data.tasks) ? json.data.tasks : [];
+            state.teamMembers = Array.isArray(json.data.teamMembers) ? json.data.teamMembers : [];
+            if (json.data.rootPassword) state.rootPassword = json.data.rootPassword;
+            saveState(false);
+            if (notify) showToast('Veriler güncellendi.');
+          } else {
+            renderAll();
+            if (notify) showToast('Veri Tabanı Aktif.');
+          }
+        } else {
+          state.dbStatus = 'error';
+          renderAll();
+          if (notify) showToast('Veri tabanı bağlantısı doğrulanamadı.');
+        }
+      } catch (err) {
+        state.dbStatus = 'error';
         renderAll();
-        if (notify) showToast('Veritabanı bağlantısı kontrol edilemedi.');
+        if (notify) showToast('Veri tabanı bağlantısı kurulamadı.');
       }
-    }
-
-    // PREVIEW MODAL & UTILS
-    function openFilePreview(fileName, previewSrc, downloadHref, isImage) {
-      document.getElementById('previewModalTitle').textContent = fileName || 'Dosya Önizleme';
-      const dlBtn = document.getElementById('previewModalDownloadBtn');
-      dlBtn.href = downloadHref && downloadHref !== '#' ? downloadHref : previewSrc;
-
-      const body = document.getElementById('previewModalBody');
-      if (isImage) {
-        body.innerHTML = `<img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(fileName)}" class="max-w-full max-h-[72vh] rounded-xl border border-zinc-800 shadow-xl">`;
-      } else {
-        body.innerHTML = `<iframe src="${escapeHtml(previewSrc)}" class="w-full h-[68vh] rounded-xl border border-borderSubtle bg-zinc-950" allow="autoplay"></iframe>`;
-      }
-
-      const modal = document.getElementById('previewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closePreviewModal() {
-      const modal = document.getElementById('previewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.getElementById('previewModalBody').innerHTML = '';
     }
 
     function escapeHtml(str) {
@@ -1598,8 +1656,8 @@
 
     // INIT
     renderAll();
-    if (state.appsScriptUrl) {
-      fetchFromGoogleSheets(false);
+    if (DB_ENDPOINT) {
+      fetchFromDatabase(false);
     }
   </script>
 </body>
